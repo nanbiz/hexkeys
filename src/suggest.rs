@@ -443,8 +443,10 @@ impl Lexicon {
     /// order. A German sentence with a few English words in it, which English
     /// may lead, still offers ä before Spanish á.
     pub fn accents_in_context(&self) -> Result<HashMap<char, Vec<char>>, Error> {
+        // A language picked, and those the last words show; a guess left over
+        // from words written before, as in another field, does not count.
         let mut preferred: Vec<usize> =
-            self.ranking().into_iter().filter(|&d| Some(d) == self.language() || self.boost(d) > 0.0).collect();
+            self.ranking().into_iter().filter(|&d| Some(d) == self.pinned || self.boost(d) > 0.0).collect();
         // Then the other languages in the order they were chosen in: German
         // words typed in an English text, which writes no accents of its own,
         // offer ä ahead of the á of a language added later.
@@ -1028,6 +1030,12 @@ mod tests {
         lexicon.set_context("TIL die UN will Israel ");
         assert_eq!(lexicon.language(), Some(1));
         assert_eq!(lexicon.accents_in_context().unwrap()[&'o'][0], 'ö');
+        // Words no dictionary has leave the guess standing, but not over the accents.
+        lexicon.set_context("qué más ");
+        assert_eq!(lexicon.language(), Some(2));
+        lexicon.set_context("heiratsmarkt rum");
+        assert_eq!(lexicon.language(), Some(2), "the guess stands");
+        assert_eq!(lexicon.accents_in_context().unwrap()[&'o'][0], 'ö', "the chosen languages' order decides");
         // A tie keeps the guess there was.
         lexicon.set_context("til ");
         lexicon.set_context("til die ");
