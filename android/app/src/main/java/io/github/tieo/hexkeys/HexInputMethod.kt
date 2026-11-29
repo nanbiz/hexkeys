@@ -184,7 +184,7 @@ class HexInputMethod : InputMethodService() {
             }
             for (file in files) Dictionaries.downloadContexts(this, file)
             val fresh = Core.lexiconCreate()
-            val added = files.filter { file -> Dictionaries.read(this, file)?.let { Core.lexiconAdd(fresh, it) } == true }
+            val added = Dictionaries.ordered(this, files).filter { file -> Dictionaries.read(this, file)?.let { Core.lexiconAdd(fresh, it) } == true }
             for ((word, times) in words) Core.lexiconLearn(fresh, word, times)
             // Spellings told apart by context, for the languages that have counts.
             for ((index, file) in added.withIndex()) {
