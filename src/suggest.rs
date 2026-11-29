@@ -248,7 +248,7 @@ const MAX_ACCENTS: usize = 7;
 
 /// The key a letter the keys do not have is held on: the first plain letter
 /// it is written with, "e" for "é" and "ə", "t" for "þ".
-fn plain(c: char) -> Option<char> {
+pub fn plain(c: char) -> Option<char> {
     if c.is_ascii() {
         return None;
     }
@@ -325,7 +325,9 @@ impl Lexicon {
             complete.rsplit(|c: char| !in_word(c)).filter(|word| !word.is_empty()).take(CONTEXT_WORDS).collect();
         let mut counts = vec![0f32; self.dictionaries.len()];
         for word in words {
-            let lower = word.to_lowercase();
+            // A word written in capitals is an abbreviation, as typed: UN is not Spanish un.
+            let capitals = word.chars().filter(|c| c.is_alphabetic()).count() >= 2 && !word.chars().any(char::is_lowercase);
+            let lower = if capitals { word.to_owned() } else { word.to_lowercase() };
             let knowing: Vec<(usize, u8)> = (0..self.dictionaries.len())
                 .filter_map(|d| {
                     [word, lower.as_str()]
@@ -353,8 +355,11 @@ impl Lexicon {
         self.boosts = counts.iter().map(|count| if total > 0.0 { LANGUAGE_BOOST * count / total } else { 0.0 }).collect();
         self.sure = (0..counts.len()).find(|&d| counts[d] >= SURE_WORDS && counts[d] >= 3.0 * (total - counts[d]));
         // A new guess needs words for it; without any the last one stands.
+        // A tie keeps the guess standing, or else the first language tied.
         if total > 0.0 {
-            self.guess = (0..counts.len()).max_by(|&a, &b| counts[a].total_cmp(&counts[b]));
+            let most = counts.iter().copied().fold(0.0, f32::max);
+            let tied = |d: usize| counts[d] == most;
+            self.guess = self.guess.filter(|&d| d < counts.len() && tied(d)).or_else(|| (0..counts.len()).find(|&d| tied(d)));
         }
     }
 
@@ -434,11 +439,17 @@ impl Lexicon {
 
     /// [`Lexicon::accents`] for the text written: the accents of the language
     /// in use first, then those of every other language the last words are
-    /// in, by how many of them it has. A German sentence with a few English
-    /// words in it, which English may lead, still offers ä before Spanish á.
+    /// in, by how many of them it has, then the rest in the dictionaries'
+    /// order. A German sentence with a few English words in it, which English
+    /// may lead, still offers ä before Spanish á.
     pub fn accents_in_context(&self) -> Result<HashMap<char, Vec<char>>, Error> {
-        let preferred: Vec<usize> =
+        let mut preferred: Vec<usize> =
             self.ranking().into_iter().filter(|&d| Some(d) == self.language() || self.boost(d) > 0.0).collect();
+        // Then the other languages in the order they were chosen in: German
+        // words typed in an English text, which writes no accents of its own,
+        // offer ä ahead of the á of a language added later.
+        let rest: Vec<usize> = (0..self.dictionaries.len()).filter(|d| !preferred.contains(d)).collect();
+        preferred.extend(rest);
         self.accents_preferring(&preferred)
     }
 
@@ -1005,6 +1016,22 @@ mod tests {
         // Spanish written, its accents come first.
         lexicon.set_context("qué más está ");
         assert_eq!(lexicon.accents_in_context().unwrap()[&'a'][0], 'á');
+    }
+
+    #[test]
+    fn a_word_in_capitals_tells_the_language_only_as_typed_and_a_tie_keeps_the_guess() {
+        let english = Dictionary::new(encode(&[("die", 129), ("will", 165), ("UN", 1), ("til", 88)], &[])).unwrap();
+        let german = Dictionary::new(encode(&[("die", 252), ("will", 186), ("UN", 111), ("auslösen", 150)], &[])).unwrap();
+        let spanish = Dictionary::new(encode(&[("un", 199), ("más", 240), ("acción", 200)], &[])).unwrap();
+        let mut lexicon = Lexicon::new(vec![english, german, spanish]);
+        // As on the phone: UN counted as Spanish un and tied the guess over to Spanish.
+        lexicon.set_context("TIL die UN will Israel ");
+        assert_eq!(lexicon.language(), Some(1));
+        assert_eq!(lexicon.accents_in_context().unwrap()[&'o'][0], 'ö');
+        // A tie keeps the guess there was.
+        lexicon.set_context("til ");
+        lexicon.set_context("til die ");
+        assert_eq!(lexicon.language(), Some(0), "English stands at one each");
     }
 
     #[test]

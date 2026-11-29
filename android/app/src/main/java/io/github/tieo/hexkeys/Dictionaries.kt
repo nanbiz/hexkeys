@@ -92,6 +92,17 @@ object Dictionaries {
         return chosen
     }
 
+    /**
+     * The chosen dictionaries in a steady order, which ranks their accents
+     * where the text tells no language: the phone's own languages first, as
+     * the phone lists them, then the others as the catalog does.
+     */
+    fun ordered(context: Context, files: Set<String>): List<String> {
+        val device = deviceLanguages(context).toList()
+        val catalog = catalog(context).map { it.file }
+        return files.sortedWith(compareBy<String>({ file -> device.indexOf(file).let { if (it < 0) Int.MAX_VALUE else it } }, { catalog.indexOf(it) }))
+    }
+
     /** Whether languages have been chosen yet, or the phone's are still to be taken. */
     fun chosen(context: Context) = preferences(context).contains(ENABLED)
 
