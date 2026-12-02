@@ -640,7 +640,21 @@ class HexInputMethod : InputMethodService() {
                 decoding = true
                 Core.words.execute {
                     val words = if (lexicon == 0L || letters == 0L) emptyArray() else Core.decodeSwipe(lexicon, letters, path, before)
-                    mainExecutor.execute { swiped(words, field) }
+                    // The swipe's text tells the language too, which the strip it keeps does not show.
+                    val language = if (lexicon == 0L) "" else Core.lexiconLanguage(lexicon)
+                    val accents = if (lexicon == 0L) "" else Core.lexiconAccents(lexicon)
+                    mainExecutor.execute {
+                        swiped(words, field)
+                        if (field == fields && language.isNotEmpty()) {
+                            val (index, order) = language.split(";")
+                            ranking = order.split(',').mapNotNull { it.toIntOrNull() }
+                            showLanguage(index.toIntOrNull()?.takeIf { it >= 0 })
+                            if (accents != this.accents) {
+                                this.accents = accents
+                                keyboard?.accents = accents
+                            }
+                        }
+                    }
                 }
             }
             "commit" -> {
