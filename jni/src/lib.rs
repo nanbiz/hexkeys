@@ -589,6 +589,17 @@ pub extern "system" fn Java_io_github_tieo_hexkeys_Core_swiped(env: JNIEnv, _cla
 
 /// The words a swiped path, as `swiped` gives it, spells after `before`,
 /// best first.
+/// The language the text last given to the lexicon is taken to be in, as
+/// "index;ranking" with -1 for none and the ranking comma separated, as the
+/// strip has them.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_io_github_tieo_hexkeys_Core_lexiconLanguage(env: JNIEnv, _class: JClass, handle: jlong) -> jstring {
+    let lexicon = lexicon(handle);
+    let language = lexicon.language().map_or(-1, |index| index as i64);
+    let ranking = lexicon.ranking().iter().map(usize::to_string).collect::<Vec<_>>().join(",");
+    env.new_string(format!("{language};{ranking}")).expect("string").into_raw()
+}
+
 #[unsafe(no_mangle)]
 pub extern "system" fn Java_io_github_tieo_hexkeys_Core_decodeSwipe(
     mut env: JNIEnv,

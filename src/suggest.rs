@@ -325,6 +325,11 @@ impl Lexicon {
             complete.rsplit(|c: char| !in_word(c)).filter(|word| !word.is_empty()).take(CONTEXT_WORDS).collect();
         let mut counts = vec![0f32; self.dictionaries.len()];
         for word in words {
+            // A word of one letter tells no language: u is English shorthand and
+            // Spanish "or" alike, a is in both.
+            if word.chars().count() < 2 {
+                continue;
+            }
             // A word written in capitals is an abbreviation, as typed: UN is not Spanish un.
             let capitals = word.chars().filter(|c| c.is_alphabetic()).count() >= 2 && !word.chars().any(char::is_lowercase);
             let lower = if capitals { word.to_owned() } else { word.to_lowercase() };
@@ -1040,6 +1045,17 @@ mod tests {
         lexicon.set_context("til ");
         lexicon.set_context("til die ");
         assert_eq!(lexicon.language(), Some(0), "English stands at one each");
+    }
+
+    #[test]
+    fn a_word_of_one_letter_tells_no_language() {
+        let english = Dictionary::new(encode(&[("need", 143), ("to", 215)], &[])).unwrap();
+        let spanish = Dictionary::new(encode(&[("u", 140), ("más", 240)], &[])).unwrap();
+        let mut lexicon = Lexicon::new(vec![english, spanish]);
+        lexicon.set_context("u ");
+        assert_eq!(lexicon.language(), None, "as on the phone, u alone made it Spanish");
+        lexicon.set_context("u need ");
+        assert_eq!(lexicon.language(), Some(0));
     }
 
     #[test]

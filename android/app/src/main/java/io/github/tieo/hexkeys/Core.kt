@@ -21,6 +21,9 @@ object Core {
     /** The last swipe's path as x, y pairs and a last 1 when it starts with a capital, else 0; empty without one. */
     external fun swiped(handle: Long): FloatArray
 
+    /** The language the text last given to the lexicon is taken to be in and the ranking, as "index;i,j,k", -1 for none. */
+    external fun lexiconLanguage(lexicon: Long): String
+
     /** The words a path from [swiped] spells after [before], best first. */
     external fun decodeSwipe(lexicon: Long, letters: Long, path: FloatArray, before: String): Array<String>
 
