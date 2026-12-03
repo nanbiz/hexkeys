@@ -13,6 +13,10 @@ CLDR annotates apart from Brazilian Portuguese, and the _zz script entries (hi_z
 sr_zz), which are the Latin-script locales. The base annotations come first and the
 derived ones (sequences, skin tones) only fill emoji the base lacks. Languages naming
 fewer than a tenth of the emoji are left out.
+
+English adds emojilib's keywords after CLDR's: CLDR keeps a few words per emoji, while
+emojilib carries the words people search by ("wide" for the flushed face and the eyes,
+"wide-eyed" for the distorted face), the way other keyboards' emoji search finds them.
 """
 
 import json
@@ -25,6 +29,7 @@ TAG = "48.2.3"
 BASE = f"https://raw.githubusercontent.com/unicode-org/cldr-json/{TAG}/cldr-json/"
 ASSETS = pathlib.Path(__file__).resolve().parent.parent / "android/app/src/main/assets"
 OUT = ASSETS / "emoji-names"
+EMOJILIB = "https://raw.githubusercontent.com/muan/emojilib/v4.0.3/dist/emoji-en-US.json"
 
 # Catalog locales whose CLDR locale is not the locale itself.
 CLDR = {"nb": "no", "tl": "fil", "hi_zz": "hi-Latn", "sr_zz": "sr-Latn", "pt_pt": "pt-PT"}
@@ -62,6 +67,9 @@ for row in (ASSETS / "emoji.tsv").read_text(encoding="utf-8").splitlines():
     for emoji in row.split("\t")[1].split():
         wanted[emoji.replace(VS16, "")] = emoji
 
+with urllib.request.urlopen(EMOJILIB) as response:
+    emojilib = {k.replace(VS16, ""): v for k, v in json.load(response).items()}
+
 OUT.mkdir(exist_ok=True)
 for old in OUT.glob("*.tsv"):
     old.unlink()
@@ -82,8 +90,9 @@ for name, locale in sorted(targets.items()):
             missing += 1
             continue
         words: list[str] = []
-        for word in entry.get("tts", []) + entry.get("default", []):
-            word = clean(word)
+        extra = emojilib.get(key, []) if name == "en" else []
+        for word in entry.get("tts", []) + entry.get("default", []) + extra:
+            word = clean(word.replace("_", " "))
             if word and word not in words:
                 words.append(word)
         out.append(f"{emoji}\t{'|'.join(words)}\n")
