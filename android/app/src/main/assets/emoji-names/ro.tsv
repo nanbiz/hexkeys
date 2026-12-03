@@ -83,6 +83,7 @@
 😯	față amuțită|amuțit|epic|față|gură deschisă|împietrit|încremenit|înmărmurit|omg|șocat|surprins|surpriză|tăcere|uau|uimit|wow
 😲	față uimită|față|fugi de aici|mirare|mirat|nu se poate|omfg|omg|șoc|șocat|surprins|uimire|uimit|uluire|wtf
 😳	față îmbujorată|buimac|cald|căldură|caniculă|ce|doamne ferește|față|îmbujorat|îmbujorată|impresionat|jenat|nu-mi vine să cred|rușinat|rușine|stânjenit|stânjenitor|uau|wow
+🫪	față distorsionată|anxietate|balonat|balonată|panică|șocat|șocată|suprins|suprinsă|vulnerabil|vulnerabilă
 🥺	față rugătoare|de ce nu|față|față miloagă|implor|implora|implorare|milă|ochi de cățel|ochi de cățeluș|ochi mari|ruga|rugă|te rog|te rog din suflet|te rog frumos|trist|tristețe
 🥹	față cu lacrimi în ochi|lacrimi în ochi|mândrie|plâns|recunoștință|rezistență|sentimente|supărare|tristețe
 😦	față tristă cu gura deschisă|ce|față|față încruntată cu gura deschisă|gură deschisă|încruntare|încruntat|întristare|panică|panicat|poftim|spaimă|speriat|surprins|surpriză|uau|wow
@@ -156,6 +157,7 @@
 💋	urme de buze|buze|emoție|inimă|întâlnire|romantic|roșu|sărut|sentiment|sexy|urmă de sărut
 💯	o sută de puncte|100|adevărat|clar|complet|corect|de acord|exact|maxim|notă|notă maximă|scor|scor perfect|soto|suntă-n sută|sută la sută
 💢	simbol mânie|bandă desenată|benzi desenate|comic|desen|desene|furie|furios|semn al furiei|simbol furie|supărare|supărat
+🫯	nor de bătaie|bătaie|ceartă|dezacord|luptă|scandal|tărăboi|wrestling
 💥	coliziune|a exploda|bandă desenată|benzi desenate|bombă|bum|ciocnire|comic|desen|desene|explozie|impact|izbitură|lovitură
 💫	amețit|amețeală|bandă desenată|benzi desenate|comic|desene|stea căzătoare|stele|steluțe|strălucire|strălucitor
 💦	picături de transpirație|amuzant|apă|bandă desenată|benzi desenate|comic|desene|efort|picătură|picături|sală|sport|stropi|stropit|sudoare|transpirație
@@ -400,6 +402,7 @@
 🧟‍♂️	bărbat zombi|morți vii|strigoi
 🧟‍♀️	femeie zombi|morți vii|strigoi
 🧌	trol|basm|fantezie|monstru|poveste
+🫈	creatură păroasă|bigfoot|criptid|gigant|pădure|păros|sasquatch|yeti
 💆	persoană care primește un masaj facial|durere de cap|față|masaj|masaj facial|persoană care primește un masaj|relaxare|salon|spa|tensiune|terapie|tratament
 💆‍♂️	bărbat care primește un masaj facial|bărbat|bărbat primește masaj facial|durere de cap|față|masaj facial|relaxant|relaxare|salon|tensiune
 💆‍♀️	femeie care primește un masaj facial|față|femeie|masaj facial
@@ -445,6 +448,7 @@
 🏃‍➡️	persoană care aleargă: orientate spre dreapta|alergare|cursă|dreapta|fugă|grabă|grăbește-te|maraton|orientate|persoană|persoană care aleargă|rapid|repede|sport|spre|vin|viteză
 🏃‍♀️‍➡️	femeie care aleargă: orientate spre dreapta|alergare|alergător|dreapta|femeie|femeie alergând|femeie care aleargă|femeie care fuge|femeie fugind|fugă|grabă|grăbește-te|maraton|orientate|rapid|repede|spre|vin|viteză
 🏃‍♂️‍➡️	bărbat care aleargă: orientate spre dreapta|alergare|bărbat|bărbat care aleargă|dreapta|fugă|maraton|orientate|spre
+🧑‍🩰	balerin sau balerină|balet|dansatoare|dansator
 💃	dansatoare|dans|dansator|elegant|femeie|festiv|flamenco|hai la dans|pasiune|persoană|ritm|salsa|tango
 🕺	dansator|bărbat|bărbat care dansează|dans|elegant|femeie|festiv|flamenco|hai la dans|ritm|salsa|tango
 🕴️	persoană în costum, levitând|afaceri|costum|om de afaceri|persoană|persoană în costum, care levitează|persoană în costum, care plutește|persoană la costum|persoană la costum, levitând
@@ -653,6 +657,7 @@
 🐳	balenă împroșcând apă|animal|apă|balenă|jet|ocean|plajă
 🐋	balenă|acvatic|animal|mamifer|ocean|plajă|uriaș
 🐬	delfin|animal|mamifer acvatic|ocean
+🫍	orca|balenă|marin|ocean
 🦭	focă|animal|leu de mare|ocean
 🐟	pește|animal|cină|horoscop|pescuit|pești|zodiac|zodie
 🐠	pește tropical|animal|exotic|pește|pești|tropical
@@ -852,6 +857,7 @@
 🧭	busolă|compas|direcție|magnetic|navigație|orientare|pol
 🏔️	vârf de munte înzăpezit|culme|frig|munte|vârf|vârf înzăpezit|versant|zăpadă
 ⛰️	munte|masiv|pisc|stâncă|vârf
+🛘	alunecare de teren|avalanșă|căderi de pietre|cutremur|dezastru|munte|pericol|stânci
 🌋	vulcan|erupție|lavă|munte|natură
 🗻	muntele fuji|fuji|munte|natură
 🏕️	camping|a merge cu cortul|cort|la cort
@@ -1212,10 +1218,11 @@
 🎧	cască audio|cască|cască extraauriculară|cască intraauriculară|căști|sunet
 📻	radio|divertisment|tbt|video
 🎷	saxofon|instrument|jazz|muzică
+🎺	trompetă|instrument|muzică
+🪊	trombon|alămuri|culisă|instrument|jazz|muzică|suflat|trist
 🪗	acordeon|armonică|burduf|concertină|instrument|muzică
 🎸	chitară|instrument|instrument muzical|muzică|strat
 🎹	claviatură muzicală|clape|claviatură|instrument|instrument muzical|muzică|pian
-🎺	trompetă|instrument|muzică
 🎻	vioară|instrument|instrument muzical|muzică
 🪕	banjo|coarde|corzi|instrument|muzică|strune
 🥁	tobă|bețe de tobă|muzică
@@ -1276,8 +1283,9 @@
 📑	marcatoare de pagini|hârtie|marcaj|marcator|semn|semn de carte
 🔖	semn de carte|carte|marcator|pagină|semn
 🏷️	etichetă
-💰	sac cu bani|bancă|bani|bogat|bogăție|cash|câștig|câștigat|dolar|dolari|miliard|milion|numerar|pariu|plată|plătit|preț|pungă|pungă cu bani|sac
 🪙	monedă|argint|aur|bani|bogăție|comoară|dolar|euro|metal
+💰	sac cu bani|bancă|bani|bogat|bogăție|cash|câștig|câștigat|dolar|dolari|miliard|milion|numerar|pariu|plată|plătit|preț|pungă|pungă cu bani|sac
+🪎	cufăr de comori|argint|aur|bani|bijuterii|bogăție|nestemate|pradă|premiu|valori
 💴	bancnotă yen|bancnotă|bani|cash|hârtie|monedă|monedă de schimb|valută|yen
 💵	bancnotă dolar|bancă|bancnotă|bani|dolar|dolari|hârtie|monedă|monedă de schimb|valută
 💶	bancnotă euro|100|bancă|bancnotă|bani|bogat|cash|euro|hârtie|monedă|o sută|valută

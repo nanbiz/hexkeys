@@ -83,6 +83,7 @@
 😯	iznenađeno lice|iznenađenje|lice|ućutkano|zapanjeno
 😲	zapanjeno lice|lice|šok|zapanjenost
 😳	zajapureno lice|lice|nesigurnost|rumenilo
+🫪	iskrivljeno lice|anksioznost|iznenađen|naduveno|panika|ranjiv|šok
 🥺	molećivo lice|lice|milost|moliti|pseće oči|velike oči
 🥹	lice zadržava suze|divljenje|ljut|molim te|osećanja|plač|ponos|ponosan|postiđen|suze radnosnice|tuga|tužan|tužno|zahvalan|zahvalnost|žalostan
 😦	začuđeno lice|lice|otvoreno|usta|začuđenost
@@ -156,6 +157,7 @@
 💋	otisak poljupca|emocija|ljubljenje|otisak|poljubac|romantika|seksi|srce|usne
 💯	sto poena|100|poeni|potpuno|rezultat|savršeno|sto
 💢	simbol ljutnje|bes|ljuto|simbol|strip|uznemirenost
+🫯	oblak tuče|debata|lom|neslaganje|rasprava|rvanje|svađa|tuča
 💥	sudar|bomba|bum|eksplozija|strip
 💫	vrtoglavica|padanje|sijanje|strip|zvezda|zvezde
 💦	kapljice znoja|kapljica|kapljice|prskanje|strip|trening|vežbanje|voda|znoj
@@ -400,6 +402,7 @@
 🧟‍♂️	muškarac zombi|hodajuća mrtvakinja|povampirena
 🧟‍♀️	žena zombi|hodajući mrtvac|povampiren
 🧌	trol|bajka|čudovište|fantazija|trolovanje
+🫈	dlakavo stvorenje|bigfut|dlakav|džin|jeti|kriptid|šuma
 💆	masaža lica|glavobolja|lice|masaža|opuštanje|opustiti|osoba|salon|spa|tenzija|tretman
 💆‍♂️	muška masaža lica|glavobolja|lice|masaža|muškarac|opuštanje|opustiti|salon|spa|tenzija|tretman
 💆‍♀️	ženska masaža lica|lice|masaža|salon|žena
@@ -445,6 +448,7 @@
 🏃‍➡️	trkač: gleda udesno|brzina|brzo|dolazak|gleda|hitro|jurnjava|kretanje|maraton|osoba|trčanje|trka|trkač|udesno|žurba
 🏃‍♀️‍➡️	žena trči: gleda udesno|gleda|maraton|trčanje|trka|udesno|žena|žurba
 🏃‍♂️‍➡️	muškarac trči: gleda udesno|gleda|maraton|muškarac|muškarac trči|trčanje|trka|udesno
+🧑‍🩰	baletan|balet|plesač
 💃	plesačica|elegantno|flamenko|ples|plesanje|salsa|tango|žena
 🕺	plesač|čovek|elegantno|flamenko|ples|plesanje|salsa|tango
 🕴️	muškarac u poslovnom odelu koji lebdi|lebdenje|odelo|osoba|posao
@@ -653,6 +657,7 @@
 🐳	kit koji prska|kit|lice|mlaz|okean|plaža|životinja
 🐋	kit|okean|plaža|životinja
 🐬	delfin|okean|peraje|plaža|životinja
+🫍	orka|kit|morski|okean
 🦭	foka|lav|morski|okean|životinja
 🐟	riba|ribe|večera|životinja|zodijak
 🐠	tropska riba|riba|ribe|tropsko|životinja
@@ -852,6 +857,7 @@
 🧭	kompas|magnetni|navigacija|orijentacija
 🏔️	snežni vrh planine|hladno|planina|sneg|vrh
 ⛰️	planina
+🛘	odron|kamenje|katastrofa|klizište|lavina|opasnost|planina|zemljotres
 🌋	vulkan|erupcija|planina|priroda
 🗻	planina fudži|fudži|planina|priroda
 🏕️	kampovanje
@@ -1212,10 +1218,11 @@
 🎧	slušalica|slušalice|zvuk
 📻	radio|video|zabava
 🎷	saksofon|instrument|muzika
+🎺	truba|instrument|muzika
+🪊	trombon|duvački|džez|instrument|muzika|tužno
 🪗	harmonika|instrument
 🎸	gitara|instrument|muzika
 🎹	klavijatura|instrument|klavir|muzika
-🎺	truba|instrument|muzika
 🎻	violina|instrument|muzika
 🪕	bendžo|muzika|žice
 🥁	doboš|bubanj|muzika|palice
@@ -1276,8 +1283,9 @@
 📑	stranice sa beleškama|marker|obeleživač stranica|oznaka|traka za obeležavanje
 🔖	obeleživač stranica u knjizi|obeleživač stranica|oznaka
 🏷️	oznaka
-💰	vreća novca|dolar|novac|vreća
 🪙	novčić|blago|bogatstvo|dolar|evro|metal|novac|srebro|zlato
+💰	vreća novca|dolar|novac|vreća
+🪎	kovčeg s blagom|bogatstvo|drago kamenje|dragocenosti|dragulj|nagrada|novac|plen|srebro|zlato
 💴	novčanica sa znakom jena|banka|jen|novac|novčanica|valuta
 💵	novčanica sa znakom dolara|banka|dolar|novac|novčanica|valuta
 💶	novčanica sa znakom evra|banka|evro|novac|novčanica|valuta

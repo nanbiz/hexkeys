@@ -83,6 +83,7 @@
 😯	pārsteigta seja|apklusināt|pārsteigt|seja
 😲	šokēta seja|oho|pārsteigts|seja|šokēts
 😳	nosarkusi seja|apmulsis|kauns|nosarkt|seja|vainīgs
+🫪	sašķobīta seja|ievainojams|izbrīnīts|lielīgs|panika|šokēts|trauksme
 🥺	lūdzoša seja|kucēna acis|lūgšanās|žēlastība
 🥹	seja ar aizturētām asarām|dusmīgs|lepns|lūdzošs|pretoties|prieka asaras|raudāt|skumji
 😦	bēdīga seja ar atvērtu muti|atvērts|bailes|bēdas|mulsums|mute|pārsteigums|seja
@@ -156,6 +157,7 @@
 💋	skūpsta nospiedums|lūpas|lūpukrāsa|nospiedums|skūpsts
 💯	simt punktu|100|noteikti|piekrītu|simt|simts
 💢	dusmu simbols|dusmas|dusmīgs|komikss
+🫯	juceklis|cīkstēšanās|cīņa|debates|domstarpības|ķīviņš|strīds|tracis
 💥	sadursme|bums|sprādziens|troksnis
 💫	apdullis|krītoša|zvaigzne
 💦	sviedru lāses|lāses|sviedri|ūdens|vingrošana
@@ -400,6 +402,7 @@
 🧟‍♂️	zombijvīrietis|nemirstīgs|staigājošais mironis|vīrietis zombijs
 🧟‍♀️	zombijsieviete|nemirstīgs|sieviete zombijs|staigājošais mironis
 🧌	trollis|briesmonis|fantāzija|pasaka
+🫈	matiem noaudzis radījums|jetijs|kriptīds|matiem noaudzis|meža briesmonis|mežonis|mežs|milzis|sniega cilvēks
 💆	sejas masāža|atpūta|atslābināšanās|cilvēks|galvassāpes|masāža|nomierinošs|salons|saspringums|seja
 💆‍♂️	vīrietim masē seju|galvassāpes|masāža|seja|spriedze|vīrietis
 💆‍♀️	sievietei masē seju|masāža|seja|sieviete
@@ -445,6 +448,7 @@
 🏃‍➡️	skrējējs: skatās pa labi|ātrums|cilvēks|labi|maratons|pa|sacīkstes|skatās|skrējējs|skriešana|sportists
 🏃‍♀️‍➡️	sieviete skrien: skatās pa labi|ātri|cilvēks|labi|maratons|pa|persona|sacīkstes|sieviete|sieviete skrien|skatās|skrējiens|steigties
 🏃‍♂️‍➡️	vīrietis skrien: skatās pa labi|labi|maratons|pa|sacīkstes|skatās|skrējiens|vīrietis|vīrietis skrien
+🧑‍🩰	baletdejotājs|baleta|dejotājs
 💃	sieviete dejo|cilvēks|deja|dejotāja|sieviete|uzdejojam
 🕺	vīrietis dejo|cilvēks|deja|flamenko|tango|vīrietis
 🕴️	levitējošs cilvēks uzvalkā|lidināties|uzvalks|vīrietis
@@ -653,6 +657,7 @@
 🐳	valis šļāc ūdeni|dzīvnieks|šļakatas|ūdens|valis
 🐋	valis|dzīvnieks|okeāns|pludmale
 🐬	delfīns|dzīvnieks|okeāns|peldpleznas|pludmale
+🫍	zobenvalis|jūra|okeāns|valis
 🦭	ronis|dzīvnieks|jūras lauva|okeāns
 🐟	zivs|dzīvnieks|zivis|zodiaks
 🐠	tropu zivs|dzīvnieks|tropi|zivs
@@ -852,6 +857,7 @@
 🧭	kompass|magnētisks|navigācija|orientēšanās|virziens
 🏔️	sniegoti kalni|auksts|daba|kalni|sniegs
 ⛰️	kalns|daba
+🛘	nogruvums|bīstamība|briesmas|dubļu nogruvums|kalns|klintis|lavīna|zemestrīce
 🌋	vulkāns|daba|izvirdums|kalns
 🗻	fudzi kalns|daba|fudzi|kalns
 🏕️	kempings|nometne|pārgājiens|telts
@@ -1212,10 +1218,11 @@
 🎧	austiņas|ieauši|skaņa
 📻	radio|izklaide|video
 🎷	saksofons|instruments|mūzika
+🎺	trompete|instruments|mūzika|taure
+🪊	trombons|džezs|instruments|mūzika|pāreja|pūšamais instruments|skumjas
 🪗	akordeons|instruments|koncertīna|mūzika|mūzikas instruments|rokas armoņikas|rokas ermoņikas
 🎸	ģitāra|instruments|mūzika
 🎹	klavieru taustiņi|instruments|klaviatūra|klavieres|mūzika|taustiņi
-🎺	trompete|instruments|mūzika|taure
 🎻	vijole|instruments|mūzika|stradivāri
 🪕	bandžo|mūzika|stīgu
 🥁	bungas|bungu vālītes|mūzika
@@ -1276,8 +1283,9 @@
 📑	līmkarodziņi|grāmatzīme|zīme
 🔖	grāmatzīme|zīme
 🏷️	atzīme|birka|etiķete
-💰	naudas maiss|dolārs|maiss|miljons|nauda
 🪙	monēta|bagātība|eiro|metāls|nauda|sudrabs|zelts
+💰	naudas maiss|dolārs|maiss|miljons|nauda
+🪎	dārgumu lāde|bagātība|balva|dārgakmens|laupījums|nauda|rotaslietas|sudrabs|vērtslietas|zelts
 💴	jenas banknote|banknote|jena|nauda|valūta
 💵	dolāra banknote|banknote|dolārs|nauda|valūta
 💶	eiro banknote|100|banknote|eiro|nauda|valūta

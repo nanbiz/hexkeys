@@ -83,6 +83,7 @@
 😯	verstomd gezicht|geschokt|gezicht|omg|smiley|verbaasd|verrast|verstomd|wauw|wow
 😲	verbaasd gezicht|geschokt|gezicht|kosten|nee|omg|totaal|verbaasd
 😳	blozend gezicht|beschaamd|blozend|dood|gek|gezicht|heet|hitte|jeetje|onder de indruk|ongeloof|ongemakkelijk|sjonge|verbaasd|verbijsterd|wat|wauw
+🫪	verwrongen gezicht|geschokt|kwetsbaar|onrust|opgeblazen|paniek|verrast
 🥺	smekend gezicht|alsjeblieft|genade|gezicht|grote ogen|smeken|smekende blik|smiley|verdrietig|waarom niet|zielig gezicht
 🥹	gezicht dat tranen tegenhoudt|alsjeblieft|aww|beschaamd|bewondering|dankbaar|dankbaarheid|gevoelens|gezicht|houden|huilen|tegen|tranen|trots|verdrietig|vreugde|weerstaan
 😦	fronsend gezicht met open mond|bang|betrapt|eng|frons|fronsen|gezicht|hoede|mond|open|verrassing|wat|wauw
@@ -156,6 +157,7 @@
 💋	lipafdruk|afdruk|daten|emotie|kus|kusafdruk|liefde|lippen|romantiek|sexy|zoen
 💯	maximumscore|100|100 punten|beste|cijfer|fantastisch|foutloos|getal|geweldig|score|top|zeker
 💢	woedesymbool|boos|cartoonesk|kwaad|ontdaan|strip|symbool|teken|woede
+🫯	vechtwolk|debat|onenigheid|ruzie|tumult|vechtpartij|woordenwisseling|worsteling
 💥	botsing|boem|bom|botsen|ontploffen|strip
 💫	duizelig|cartoonesk|ster|strip|vallende ster
 💦	zweetdruppels|druppels|spetteren|sporten|strip|water|work-out|zweet
@@ -400,6 +402,7 @@
 🧟‍♂️	mannelijke zombie|lopende dode|ondode
 🧟‍♀️	vrouwelijke zombie|lopende dode|ondode
 🧌	trol|fantasie|monster|trollen
+🫈	harig wezen|bigfoot|cryptide|harig|reus|sasquatch|wildeman|woud|yeti
 💆	persoon die hoofdmassage krijgt|gespannen|gezicht|gezichtsmassage|hoofdpijn|massage|ontspannen|persoon|relaxen|salon|spa|spanning
 💆‍♂️	man die hoofdmassage krijgt|geduld|gezicht|gezichtmassage|man|man krijgt gezichtsmassage|massage|masseren|ontspannen|ontspannend|persoon|relaxen|relaxing
 💆‍♀️	vrouw die hoofdmassage krijgt|gezicht|massage|vrouw
@@ -445,6 +448,7 @@
 🏃‍➡️	hardloper: naar rechts gericht|gericht|hardlopen|hardloper|hollen|joggen|man|marathon|naar|persoon|rechts|rennen|snel|sport
 🏃‍♀️‍➡️	rennende vrouw: naar rechts gericht|atleet|baan|beroep|gericht|haasten|hardlopen|kom eraan|marathon|naar|persoon|rechts|rennen|rennende vrouw|snel|sport|vlug|vrouw|werk
 🏃‍♂️‍➡️	rennende man: naar rechts gericht|gericht|hardlopen|man|marathon|naar|rechts|rennen|rennende man
+🧑‍🩰	balletdanser|ballet|danser
 💃	dansende vrouw|dansen|dansende vrouw met rode jurk|danseres|elegant|feest|flamenco|persoon|salsa|tango|vrouw
 🕺	dansende man|dansen|disco|feest|festival|flamenco|man|persoon|salsa|tango
 🕴️	zwevende man in pak|pak|persoon|zaken|zwevend
@@ -653,6 +657,7 @@
 🐳	spuitende walvis|dier|gezicht|oceaan|spuitend|strand|walvis
 🐋	walvis|dier|oceaan|strand
 🐬	dolfijn|dier|flipper|oceaan|strand
+🫍	orka|oceaan|walvis|zee
 🦭	zeehond|dier|leeuw|oceaan|zee
 🐟	vis|dier|eten|pisces|sterrenbeeld|vissen
 🐠	tropische vis|dier|tropisch|vis|vissen
@@ -852,6 +857,7 @@
 🧭	kompas|magnetisch|navigatie|oriëntatielopen|oriënteringslopen|richting
 🏔️	berg met besneeuwde toppen|berg|koud|sneeuw
 ⛰️	berg
+🛘	aardverschuiving|aardbeving|berg|gevaar|lawine|modderlawine|ramp|stenen
 🌋	vulkaan|berg|lava|magma|natuur|vulkaanuitbarsting
 🗻	berg fuji|berg|fuji|natuur|vulkaan
 🏕️	kamperen|camping|tent
@@ -1212,10 +1218,11 @@
 🎧	hoofdtelefoon|geluid|koptelefoon|oordopje
 📻	radio|entertainment|muziek
 🎷	saxofoon|instrument|muziek|muziekinstrument|sax
+🎺	trompet|instrument|muziek|muziekinstrument
+🪊	trombone|droevig|instrument|jazz|koper|muziek|schuiven
 🪗	accordeon|bandoneon|concertina|instrument|muziek|trek|trekzak
 🎸	gitaar|instrument|muziek|muziekinstrument|strat|stratocaster
 🎹	piano|instrument|keyboard|muziek|muziekinstrument
-🎺	trompet|instrument|muziek|muziekinstrument
 🎻	viool|instrument|muziek|muziekinstrument|stradivarius
 🪕	banjo|besnaard|instrument|muziek|snaarinstrument|spelen
 🥁	trommel|drummen|drums|drumsticks|muziek|muziekinstrument|trommelen|trommelstokken
@@ -1276,8 +1283,9 @@
 📑	bladwijzertabs|bladwijzer|bladwijzers|markering|tabbladen|tabs
 🔖	bladwijzer|markering
 🏷️	label
-💰	zak met geld|dollar|geld|geldzak|rijk|zak
 🪙	munt|dollar|euro|geld|goud|metaal|rijk|schat|zilver
+💰	zak met geld|dollar|geld|geldzak|rijk|zak
+🪎	schatkist|buit|edelsteen|geld|goud|juwelen|kostbaarheden|prijs|rijkdom|zilver
 💴	yenbiljet|bankbiljet|biljet|briefgeld|briefje|geld|valuta|yen
 💵	dollarbiljet|bankbiljet|biljet|briefgeld|briefje|dollar|geld|valuta
 💶	eurobiljet|bankbiljet|biljet|briefgeld|briefje|euro|geld|valuta

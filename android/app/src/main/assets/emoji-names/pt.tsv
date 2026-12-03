@@ -83,6 +83,7 @@
 😯	rosto surpreso|espantado|rosto|surpreso|uau
 😲	rosto espantado|chocado|estupefato|rosto|totalmente chocado
 😳	rosto ruborizado|atordoado|deslumbrado|horrorizado|impressionado|rosto|ruborizado|vergonha
+🫪	rosto distorcido|ansiedade|chocado|inchado|pânico|surpreso|vulnerável
 🥺	rosto implorando|implorando|olhar de cachorrinho|olhos grandes|perdão|por favor|por que não|pq não|rosto|triste
 🥹	rosto segurando as lágrimas|admiração|alegria|chorar|com raiva|emoção|gratidão|iti malia|lágrimas|orgulho|por favor|resistir|tristeza
 😦	rosto franzido com boca aberta|aberta|assustado|boca|decepcionado|inesperado|rosto assustado|uau
@@ -156,6 +157,7 @@
 💋	marca de beijo|beijo|lábios|romance
 💯	cem pontos|100|cem|certamente|certeza|conte comigo|pontos|sem dúvida|top|total
 💢	símbolo de raiva|com raiva|emoção|engraçado|raiva
+🫯	nuvem de briga|briga|debate|desacordo|discussão|luta|tumulto
 💥	colisão|emoção|engraçado|explosão|símbolo de colisão
 💫	zonzo|brilhante|emoção|engraçado|estrelas|olhando para as estrelas
 💦	pingos de suor|borrifo|com suor|emoção|engraçado|splash|suor
@@ -400,6 +402,7 @@
 🧟‍♂️	homem zumbi|cazumbi
 🧟‍♀️	mulher zumbi|cazumbi
 🧌	troll|conto|fadas|fantasia|gigante|monstro|ogro
+🫈	criatura peluda|críptido|eua|floresta|gigante|pé grande|pé‑grande|peludo|sasquatch|yeti
 💆	pessoa recebendo massagem facial|dor de cabeça|massagem|massagem facial|pele|relaxar|rosto|spa|tensão
 💆‍♂️	homem recebendo massagem facial|acalmar|dor de cabeça|homem|massagem|menino|relaxamento|relaxar|rosto|salão|tensão|tenso
 💆‍♀️	mulher recebendo massagem facial|massagem|mulher|relaxamento
@@ -445,6 +448,7 @@
 🏃‍➡️	pessoa correndo: de frente para a direita|a|correndo|correr|corrida|de|direita|esporte|frente|maratona|maratonista|para|pessoa|pressa
 🏃‍♀️‍➡️	mulher correndo: de frente para a direita|a|corredora|correndo|corrida|de|direita|esporte|frente|garota|guria|maratona|menina|mulher|para|pressa|rápida|rápido
 🏃‍♂️‍➡️	homem correndo: de frente para a direita|a|corrida|de|direita|esporte|frente|homem|homem correndo|maratona|para
+🧑‍🩰	bailarina|bailarino|balé|ballet|dançarina|dançarino
 💃	mulher dançando|bailarina|dança|dançando|flamenco|mulher|pessoas|salsa|tango|vamos dançar
 🕺	homem dançando|dançando|homem
 🕴️	homem de terno levitando|homem|homem de terno|terno
@@ -653,6 +657,7 @@
 🐳	baleia esguichando água|animal|baleia|esguicho
 🐋	baleia|animal|mar|oceano
 🐬	golfinho|animal|oceano
+🫍	orca|baleia|marinho|oceano
 🦭	foca|animal|animal marinho|leão marinho|leão-marinho|oceano
 🐟	peixe|animal|peixes|pesca|pescar|signo de peixes|zodíaco
 🐠	peixe tropical|animal|peixe
@@ -852,6 +857,7 @@
 🧭	bússola|bússola magnética|direção|ímã|magnético|navegação|norte|orientação|pontos cardeais
 🏔️	montanha com neve|alpes|frio|montanha|neve
 ⛰️	montanha|natureza
+🛘	deslizamento|avalanche|desastre|montanha|perigo|rochas|terremoto
 🌋	vulcão|erupção vulcânica|lava|natureza
 🗻	monte fuji|montanha
 🏕️	acampamento|barraca
@@ -1212,10 +1218,11 @@
 🎧	fones de ouvido|entretenimento|fone|música|ouvido|som
 📻	rádio|radiola|som|vídeo
 🎷	saxofone|instrumento|instrumento musical|música|sax
+🎺	trompete|instrumento|instrumento musical|música
+🪊	trombone|instrumento|jazz|música|sopro|triste
 🪗	acordeão|concertina|instrumento|música|sanfona
 🎸	guitarra|instrumento|instrumento musical|música
 🎹	teclado musical|instrumento|instrumento musical|música|piano|teclado
-🎺	trompete|instrumento|instrumento musical|música
 🎻	violino|instrumento|instrumento musical|música
 🪕	banjo|cordas|instrumento|música
 🥁	tambor|baquetas|música|percussão
@@ -1276,8 +1283,9 @@
 📑	marcadores de página|marcador|marcar|página
 🔖	marcador de página|livro|marcador|página
 🏷️	etiqueta|identificar|rótulo
-💰	saco de dinheiro|dinheiro|dólares|saco
 🪙	moeda|dinheiro|dólar|euro|metal|ouro|prata|real|rica|rico|tesouro
+💰	saco de dinheiro|dinheiro|dólares|saco
+🪎	baú de tesouro|dinheiro|joia|joias|ouro|prata|prêmio|riqueza|tesouro
 💴	nota de iene|cédula|dinheiro|grana|iene|moeda|nota
 💵	nota de dólar|dinheiro|dólar|moeda|nota|nota bancária
 💶	nota de euro|cédula|dinheiro|euro|grana|moeda|nota

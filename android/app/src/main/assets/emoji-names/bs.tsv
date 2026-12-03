@@ -83,6 +83,7 @@
 😯	zanijemio|iznenađen|lice|nijem|zapanjen
 😲	zapanjenost|lice|totalno|zapanjen|zatečen
 😳	ispranost|ispran|lice|omama|ošamućen
+🫪	iskrivljeno lice|ankcioznost|iznenađeno|nadoto|panika|ranjivo|šokirano
 🥺	molećivo lice|milost|molećiv|pseći pogled
 🥹	lice samo što ne zaplače|ljut|odoliti|plač|ponosan|tužan
 😦	namrštenost s otvorenim ustima|mrštenje|otvorena|usta
@@ -156,6 +157,7 @@
 💋	otisak poljupca|poljubac|usne
 💯	sto poena|100|poeni|pun|sto
 💢	simbol ljutnje|bijes|ljutnja|stripovi
+🫯	oblak za borbe|borba|debata|hrvanje|lom|neslaganje|rasprava|svađa
 💥	eksplozija|stripovi
 💫	ošamućen|ošamutiti|stripovi
 💦	kapljice znoja|prskanje|stripovi|znoj
@@ -400,6 +402,7 @@
 🧟‍♂️	muškarac zombi|hodajući mrtvac|živi mrtvac
 🧟‍♀️	žena zombi|hodajući mrtvac|živi mrtvac
 🧌	trol|bajka|čudovište|fantastika
+🫈	dlakavo čudovište|bigfoot|div|divlji čovjek|dlakav|jeti|kriptid|saskuač|šuma
 💆	osoba prima masažu|lice|masaža|salon
 💆‍♂️	muškarac prima masažu lica|lice|masaža|muškarac|muškarac prima masažu
 💆‍♀️	žena prima masažu lica|lice|masaža|žena|žena prima masažu
@@ -445,6 +448,7 @@
 🏃‍➡️	osoba trči: nadesno|maraton|nadesno|osoba trči|trčanje|trka
 🏃‍♀️‍➡️	žena trči: nadesno|maraton|nadesno|trčanje|trka|žena|žena trči
 🏃‍♂️‍➡️	muškarac trči: nadesno|maraton|muškarac|muškarac trči|nadesno|trčanje|trka
+🧑‍🩰	plesač baleta|balet|plesač
 💃	žena pleše|ples|plesanje
 🕺	plesanje|čovjek
 🕴️	osoba u odijelu levitira|odijelo|osoba|posao
@@ -653,6 +657,7 @@
 🐳	kit koji izdiše|izdiše|kit
 🐋	kit
 🐬	delfin
+🫍	orka|kit|morski|okean
 🦭	foka|morski lav
 🐟	riba|ribe
 🐠	tropska riba|riba|tropska
@@ -852,6 +857,7 @@
 🧭	kompas|navigacija|orijentacija
 🏔️	sniježni planinski vrh|hladan|planina|snijeg
 ⛰️	planina
+🛘	klizište|blatno klizište|kamenje|katastrofa|lavina|opasnost|planina|zemljotres
 🌋	vulkan|erupcija|planina|vrijeme
 🗻	planina fudži|fudži|planina
 🏕️	kampovanje|kamp
@@ -1212,10 +1218,11 @@
 🎧	slušalice|bubice
 📻	radio|video
 🎷	saksofon|instrument|muzika
+🎺	truba|instrument|muzika
+🪊	trombon|instrument|jazz|kliziti|limena|muzika|tužno
 🪗	harmonika|instrument|muzika
 🎸	gitara|instrument|muzika
 🎹	klavijature|instrument|klavir|muzika
-🎺	truba|instrument|muzika
 🎻	violina|instrument|muzika
 🪕	bendžo|muzika|žičani instrument
 🥁	bubanj|muzika|palice
@@ -1276,8 +1283,9 @@
 📑	markeri za knjige|bukmark|marker|oznaka
 🔖	marker|oznaka
 🏷️	etiketa
-💰	vreća novca|dolar|novac|vreća
 🪙	novčić|blago|metal|novac|srebro|zlato
+💰	vreća novca|dolar|novac|vreća
+🪎	škrinja s blagom|bogatstvo|drago kamenje|dragulj|nagrada|novac|plijen|srebro|vrijednosti|zlato
 💴	novčanica jena|jen|novac|novčanica|valuta
 💵	novčanica dolara|dolar|novac|novčanica|valuta
 💶	novčanica eura|euro|novac|novčanica|valuta

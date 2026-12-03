@@ -65,6 +65,7 @@
 😯	overraska|fjes|stum
 😲	fjes|overraska|sjokkert|stum
 😳	raudnar|fjes|raud
+🫪	fordreidd fjes|angst|oppblåst|overraska|panikk|sårbar|sjokkert
 🥺	bedande fjes|kvalpeauge|nåde|tryglar
 🥹	fjes som held tilbake tårene|gråte|motstå|rørt|sint|stolt|trist
 😦	oppgjeven|fjes|overraska|sjokkert med open munn
@@ -125,6 +126,7 @@
 🩶	grått hjarte|grått|hjarte|skifer|sølv|sylv
 🤍	kvitt hjarte|hjarte|kvit
 💢	kjensle|sinne|sinnesymbol|sint|teikneserie
+🫯	bråk|bryting|diskusjon|krangel|slagsmål|slåssing|slåsskamp|usemje
 💥	kjensle|kollisjon|krasj|smell|teikneserie
 💫	sjå stjerner|stjerner|svimmel|teikneserie
 💦	sveittedropar|dropar|sprut|sprutande|sveitte|teikneserie
@@ -349,6 +351,7 @@
 🏃‍➡️	løpar: vendt mot høgre|høgre|joggar|jogging|løpar|løping|maraton|mot|sport|vendt
 🏃‍♀️‍➡️	kvineleg løpar: vendt mot høgre|høgre|jogge|kvineleg løpar|kvinne|løpe|maraton|mot|vendt
 🏃‍♂️‍➡️	mannleg løpar: vendt mot høgre|høgre|jogge|løpe|mann|mannleg løpar|maraton|mot|vendt
+🧑‍🩰	ballettdansar|ballett|dansar
 💃	dansande kvinne|dans|kvinne
 🕺	dansande mann|dans|mann
 🕴️	svevande mann i dress|business|dress|forretningsmann|mann
@@ -468,6 +471,7 @@
 🐉	drake|dyr|eventyr
 🐳	sprutande kval|dyr|kval|sprutar
 🐋	kval|dyr
+🫍	spekkhoggar|hav|kval|sjø
 🐟	dyr|fisk|fiskane|stjernebilete|stjerneteikn
 🦈	fisk|hai
 🐙	blautdyr|blekksprut|dyr
@@ -559,6 +563,7 @@
 🌏	asia|australia|jorda|jordklode med asia og australia
 🌐	jordklode med meridianar|jorda|lengde- og breiddegrader
 🗺️	verdskart|kart|verda
+🛘	fare|fjell|jordskjelv|katastrofe|lavine|skred|steinar
 🌋	utbrot|vulkan|vulkanutbrot
 🏝️	aude øy|aude|øy
 🏘️	bustader|bygning|hus
@@ -842,8 +847,9 @@
 📰	avis|nyhende|publikasjon
 🗞️	samanrulla avis|avis|nyhende|opprulla|papir
 📑	bokmerke|bokmerkefane|faner|markør|merke
-💰	dollar|pengar|pengesekk|sekk
 🪙	gull|metall|mynt|pengar|skatt|sølv
+💰	dollar|pengar|pengesekk|sekk
+🪎	edelsteinar|gull|juvelar|pengar|premie|rikdom|skatt|skattkiste|sølv|velstand|verdisaker
 💴	yensetel|pengar|setel|yen
 💵	dollarsetel|dollar|pengar|setel
 💶	eurosetel|euro|pengar|setel

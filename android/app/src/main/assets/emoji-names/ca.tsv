@@ -83,6 +83,7 @@
 😯	cara de sorpresa|atònit|atònita|cara|déu meu|èpic|oh!|sorprès|sorpresa
 😲	cara estupefacta|cara|déu meu!|escandalitzada|escandalitzat|estupefacta|estupefacte|i ara!|que coi!|totalment
 😳	cara enrojolada|apa!|avergonyida|avergonyit|cara|culpa|enrojolada|galtes vermelles|impressionada|impressionat|incòmoda|incòmode|incredulitat|vergonya
+🫪	cara distorsionada|ansietat|inflamat|pànic|sorprès|vulnerable|xoc
 🥺	cara de súplica|cara|compassió|per què no|pietat|si us plau|sispli|súplica|suplicar|trist|trista|ulls de cadell|ulls grans
 🥹	cara que s’aguanta les llàgrimes|admiració|agraït|avergonyit|dolor|emoció|enuig|gratitud|llàgrimes d’alegria|oh|orgull|resistir|sentiments|si us plau
 😦	cara emmurriada amb la boca oberta|agafar per sorpresa|apa!|arrufada|boca|cara|emmurriada|esgarrifada|esgarrifat|espantada|espantat|oberta|què|sorpresa
@@ -156,6 +157,7 @@
 💋	marca de petó|aventura amorosa|cita|cor|emoció|fer un petó|llavis|marca|petó|sexy
 💯	100 punts|100|cent punts|cert|clarament|estic d’acord|punts|puntuació|puntuació perfecta|sens dubte|sí|veritat
 💢	símbol d’enuig|còmic|enfadada|enfadat|enuig|furiós|furiosa|malhumorada|malhumorat|símbol d’ira
+🫯	núvol de baralla|baralla|batalla|debat|desacord|discussió|lluita
 💥	col·lisió|bomba|bum|col·lisionar|còmic|esclat|explotar
 💫	mareig|brillant|còmic|estel fugaç|estrella|estrelles|marejada|marejat
 💦	gotes de suor|aigua|còmic|entrenament|entrenar-se|esquitxada|gota|gotes|suor
@@ -400,6 +402,7 @@
 🧟‍♂️	home zombi|mort vivent
 🧟‍♀️	dona zombi|morta vivent
 🧌	trol|conte|fades|fantasia|monstre
+🫈	criatura peluda|bigfoot|bosc|gegant|ieti|monstre|pèl|pelut|sasquatch
 💆	persona que rep un massatge al cap|bellesa|calmar|cara|mal de cap|massatge|massatge de cap|massatge facial|persona|persona que rep un massatge facial|relax|relaxació|relaxant|saló|spa|tensió
 💆‍♂️	home que rep un massatge al cap|calmar|cara|home|home que rep un massatge|mal de cap|masculí|massatge|massatge facial a un home|relax|relaxant|saló|tensió
 💆‍♀️	dona que rep un massatge al cap|cara|dona|dona que rep un massatge|femení|massatge|massatge facial a una dona|relax|relaxant
@@ -445,6 +448,7 @@
 🏃‍➡️	persona que corre: que mira a la dreta|a|corredor|corredora|corrent|cursa|dreta|esport|la|marató|mira|persona|persona que corre|pressa|que|ràpid|ràpida|velocitat
 🏃‍♀️‍➡️	dona que corre: que mira a la dreta|a|afanyar-se|corredora|corrent|córrer|cursa|de pressa|dona|dona que corre|dreta|la|marató|mira|pressa|que|ràpid|velocitat
 🏃‍♂️‍➡️	home que corre: que mira a la dreta|a|córrer|cursa|dreta|home|home que corre|la|marató|mira|que
+🧑‍🩰	ballarí de ballet|ballarí|ballet
 💃	dona que balla|ballant|ballarina|dansa|dona|elegant|festiva|flamenc|flamenca|ritme|salsa|talent|tango
 🕺	home que balla|ball|ballant|ballem|dansa|disco|elegant|flamenc|home|música|ritme|salsa|talent|tango
 🕴️	home de negocis que levita|home|home amb vestit de negocis que levita|levitar|negocis|vestit
@@ -653,6 +657,7 @@
 🐳	balena que treu aigua|aigua|animal|balena|cara|oceà|platja|sortir a raig
 🐋	balena|animal|oceà|platja
 🐬	dofí|aleta|animal|oceà|platja
+🫍	orca|animal|balena|marí|oceà
 🦭	foca|animal|lleó marí|oceà
 🐟	peix|animal|peixos|pesca|sopar|zodíac
 🐠	peix tropical|animal|peix|peixos|tropical
@@ -852,6 +857,7 @@
 🧭	brúixola|direcció|magnètic|magnètica|navegació|orientació
 🏔️	muntanya amb neu al cim|fred|muntanya|muntanya nevada|neu
 ⛰️	muntanya
+🛘	esllevissada|allau|desastre|devessall|muntanya|perill|roques|terratrèmol
 🌋	volcà|erupció|muntanya|natura
 🗻	mont fuji|fuji|mont|muntanya|natura
 🏕️	acampada|campament|càmping
@@ -1212,10 +1218,11 @@
 🎧	auricular|auriculars|so
 📻	ràdio|entreteniment
 🎷	saxofon|instrument|música|saxo|saxòfon
+🎺	trompeta|instrument|música|vent
+🪊	trombó|instrument|jazz|metall|música|tristesa|vent
 🪗	acordió|concertina|instrument|música
 🎸	guitarra|corda|instrument|música|rock|stratocaster
 🎹	teclat musical|instrument|música|piano|teclat
-🎺	trompeta|instrument|música|vent
 🎻	violí|corda|instrument|música
 🪕	banjo|corda|de corda|música
 🥁	tambor|baquetes|música|timbal
@@ -1276,8 +1283,9 @@
 📑	marcadors|fitxa|marca|marcador|punt|punt de llibre|punts de llibre
 🔖	punt de llibre|marcador|punt
 🏷️	etiqueta
-💰	bossa de diners|banc|bossa|cost|diners|dòlar|efectiu|ric|rica
 🪙	moneda|diners|dòlar|euro|metall|or|plata|ric|tresor
+💰	bossa de diners|banc|bossa|cost|diners|dòlar|efectiu|ric|rica
+🪎	bagul del tresor|bagul|botí|diners|gemma|joies|or|plata|premi|riquesa
 💴	bitllets de ien|banc|bitllets|diners|divisa|ien|moneda|signe
 💵	bitllets de dòlar|banc|bitllet|bitllet de dòlar|bitllets|divisa|dòlar|moneda|signe
 💶	bitllets d’euro|bitllets|euro|signe

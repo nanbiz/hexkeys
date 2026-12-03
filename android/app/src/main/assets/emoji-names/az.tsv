@@ -83,6 +83,7 @@
 😯	heyrətlənmiş üz|heyrətlənmiş|susmuş|təəccüblənmiş|üz
 😲	təəccüblənmiş üz|şoka düşmüş|şoka düşmüş üz|tamamilə|təəccüblənmiş|üz
 😳	qızarmış üz|karıxmış|qızarmış|təəccüb ifadəsi|təəccüblə baxan üz|utanmış|üz
+🫪	əyilmiş üz|həssas|narahatlıq|panik|şişkin|şok|təəccüb
 🥺	yalvaran üz|iri gözlər|mərhəmət|mərhəmət gözləyən üz|nəm gözlər|yalvarış
 🥹	dolmuş gözləri olan üz|ağlamaq|heyranlıq|hirsli|hislər|məmnuniyyət|minnətdar|müqavimət|qəmgin|qəmli|qürurlu|sevinc göz yaşları|utanmaq|xoşlamaq
 😦	ağzı açıq qaşqabaqlı üz|açıq|ağız|qaşqabaqlı|qorxmuş üz|ürkmüş üz|üz
@@ -156,6 +157,7 @@
 💋	öpüş işarəsi|dodaq|işarə|öpüş|romantika|ürək
 💯	100 xal|100|hundqırmızı|tam|tam razılaşmaq|xal|yüz xal
 💢	qəzəb simvolu|acıqlı|hirsli|komik
+🫯	savaş buludu|arqument|dava|debat|döyüş|fikir ayrılığı|güləş|təlaş
 💥	toqquşma|bum|komik|partlamaq|partlayış
 💫	başgicəllənməsi|komik|parıldamaq|parlaq ulduz|ulduz
 💦	tər damcıları|komik|sıçramaq|su|su damcısı|tər
@@ -400,6 +402,7 @@
 🧟‍♂️	kişi zombi|gəzən ölü|xortdan
 🧟‍♀️	qadın zombi|gəzən ölü|xortdan
 🧌	troll|canavar|fentezi|monstr|nağıl|trollamaq
+🫈	tüklü məxluq|böyükayaq|meşə|nəhəng|oduncaq|sasquatch|sirli|tüklü|yeti
 💆	üz masajı|baş ağrısı|baş nahiyəsinə masaj edilən şəxs|gərginlik|masaj|qulluq|rahatlatmaq|sakitləşdirici|sakitləşdirmək|salon|spa|terapiya|üz
 💆‍♂️	üzünə masaj edən kişi|baş ağrısı|istirahət|kişi|masaj|üz
 💆‍♀️	üzünə masaj edən qadın|masaj|qadın|üz
@@ -445,6 +448,7 @@
 🏃‍➡️	atlet: sağa baxan|arxasınca qaçma|atlet|baxan|cəld|gediş|marafon|qaçan adam|qaçış|sağa|sürət|sürətlə gələn|sürətli|tələsmək|yarış
 🏃‍♀️‍➡️	qaçan qadın: sağa baxan|baxan|marafon|qaçan qadın|qaçış|qadın|sağa|sürətli qaçış|yarış
 🏃‍♂️‍➡️	qaçan kişi: sağa baxan|baxan|kişi|marafon|qaçan kişi|qaçış|sağa|yarış
+🧑‍🩰	balet rəqqası|balet|rəqqas
 💃	rəqs edən qadın|eleqant|festival|qadın|rəqs|tanqo
 🕺	əylənən kişilər|əylənmək|kişi|mahnı|rəqqas|rəqs|tanqo
 🕴️	işgüzar kostyumlu kişi|biznes|biznesmen|kişi|kostyum
@@ -653,6 +657,7 @@
 🐳	su püskürdən balina|balina|dəniz|okean|püskürtmək|üz
 🐋	kit|balina
 🐬	delfin|üzgəc
+🫍	orka|balina|dəniz|okean
 🦭	suiti|dəniş şiri|okean
 🐟	balıq|balıqlar|zodiak
 🐠	tropik balıq|balıq|tropik
@@ -852,6 +857,7 @@
 🧭	kompas|maqnit|naviqasiya|orientasiya
 🏔️	başı qarla örtülmüş dağ|dağ|qar|soyuq
 ⛰️	dağ
+🛘	torpaq sürüşməsi|dağ|fəlakət|qayalar|sel|təhlükə|uçqun|zəlzələ
 🌋	vulkan|dağ|hava|püskürmə
 🗻	fuji dağı|dağ|fuji
 🏕️	kempinq|düşərgə
@@ -1212,10 +1218,11 @@
 🎧	qulaqlıq
 📻	radio|video
 🎷	saksofon|alət|musiqi|saks
+🎺	şeypur|alət|musiqi
+🪊	trombon|alət|caz|kədərli|latun|musiqi|slayd
 🪗	akkordeon|akkordion|instrument|konsertino|musiqi|qarmon
 🎸	gitara|alət|musiqi|musiqi aləti
 🎹	musiqi klaviaturası|alət|klaviatura|musiqi|musiqi aləti|piano
-🎺	şeypur|alət|musiqi
 🎻	skripka|alət|musiqi|musiqi aləti
 🪕	banco|bandjo|musiqi|simli alət
 🥁	davul|dəf|nağara
@@ -1276,8 +1283,9 @@
 📑	əlfəcin tabları|əlfəcin|işarə|marker|tablar
 🔖	əlfəcin|işarə
 🏷️	etiket
-💰	pul torbası|çanta|dollar|kisə|pul
 🪙	xırda pul|avro|dollar|gümüş|metal|pul|qəpik|qızıl|xəzinə
+💰	pul torbası|çanta|dollar|kisə|pul
+🪎	xəzinə sandığı|gümüş|mükafat|pul|qiymətli daş|qiymətli əşyalar|qızıl|sərvət|talan|zinət əşyaları
 💴	iena banknotu|bank|banknot|hesab|iena|pul|valyuta|yen|yen banknotu
 💵	dollar əskinazı|bank|banknot|dollar|valyuta
 💶	avro əskinazı|avro|bank|banknot|pul|valyuta

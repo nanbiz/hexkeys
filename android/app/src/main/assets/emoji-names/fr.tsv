@@ -83,6 +83,7 @@
 😯	visage ébahi|émoticône|incroyable|omd|sans voix|stupéfait|stupeur|surpris|visage|visage à la bouche ouverte|visage sans voix
 😲	visage stupéfait|choc|choqué|émoticône|étonné|impossible|incroyable|omd|stupéfait|visage
 😳	visage qui rougit|chaud|comment|ébahi|émoticône|étonné|gêné|impressionné|incrédule|incroyable|quoi|rouge
+🫪	visage déformé|anxiété|bouffi|choc|gonflé|panique|surprise|vulnérabilité
 🥺	visage implorant|embarrassé|excuse|gros yeux|pardon|pitié|s’il te plaît|supplication|supplie|yeux de chiens battus
 🥹	visage retenant ses larmes|admiration|ému|fierté|gratitude|larmes de joie|pleurs|retenir ses larmes|triste
 😦	visage mécontent avec bouche ouverte|bouche|déçu|effrayé|émoticône|ouverte|peur|pris au dépourvu|surpris|visage|visage déçu avec bouche ouverte
@@ -156,6 +157,7 @@
 💋	trace de rouge à lèvres|baiser|bise|bisou|bouche|embrasser|lèvres|rendez-vous|rouge|sexy
 💯	cent points|100|cent|score
 💢	symbole de colère|bande dessinée|bd|colère|dessin|furieux
+🫯	nuage de colère|bagarre|combat|désaccord|discussion|dispute|grabuge|lutte
 💥	explosion|bande dessinée|bd|bombe|boum|collision|détonation|étincelles
 💫	étourdissement|bande dessinée|bd|étincelles|étoile|étoile filante|tournis|voir des étoiles
 💦	gouttes de sueur|bande dessinée|bd|eau|éclabousser|éclaboussures|effort|entraînement|gouttes|sueur
@@ -400,6 +402,7 @@
 🧟‍♂️	zombie homme|mort-vivant
 🧟‍♀️	zombie femme|morte-vivante
 🧌	troll|conte de fées|légende|monstre|mythe|troller
+🫈	créature velue|bigfoot|cryptide|forêt|géant|homme sauvage|poilu|sasquatch|yéti
 💆	personne qui se fait masser|détente|femme qui se fait masser|fermer les yeux|massage|relaxation|repos|salon|tête|thérapie|visage|zen
 💆‍♂️	homme qui se fait masser|apaiser|homme|homme qui se fait masser le visage|mal de tête|massage|migraine|relaxation|salon|tension|visage
 💆‍♀️	femme qui se fait masser|femme|massage|visage
@@ -445,6 +448,7 @@
 🏃‍➡️	personne qui court : vers la droite|arriver|coureur|courir|course à pied|droite|homme qui court|jogging|la|marathon|marathonien|personne qui court|pressé|rapide|sportif|vers|vite
 🏃‍♀️‍➡️	femme qui court : vers la droite|course à pied|droite|femme|femme qui court|joggeuse|jogging|la|marathon|running|se dépêcher|vers|vite|vitesse
 🏃‍♂️‍➡️	homme qui court : vers la droite|course à pied|droite|homme|homme qui court|jogging|la|marathon|vers
+🧑‍🩰	danseuse de ballet|ballerine|ballet|danse classique|danseuse
 💃	danseuse|danse|femme|femme qui danse|fête|flamenco|rythme|salsa|sortir danser|tango
 🕺	danseur|danse|femme|fête|flamenco|homme|homme qui danse|rythme|salsa
 🕴️	homme d’affaires en lévitation|affaires|costume|homme
@@ -653,6 +657,7 @@
 🐳	baleine soufflant par son évent|animal|baleine|baleine avec évent|mer|océan|plage|souffle
 🐋	baleine|animal|mer|océan|plage
 🐬	dauphin|animal|flipper|mer|océan|plage
+🫍	orque|baleine|marin|océan
 🦭	phoque|animal|lion de mer|océan|otarie
 🐟	poisson|alimentation|animal|astrologie|horoscope|manger|nourriture|poissons|repas|zodiaque
 🐠	poisson tropical|animal|poisson
@@ -852,6 +857,7 @@
 🧭	boussole|compas|direction|magnétique|navigation|orientation
 🏔️	montagne enneigée|froid|montagne|neige|sommet|voyage
 ⛰️	montagne|nature|sommet|voyage
+🛘	éboulement|avalanche|catastrophe|coulée de boue|danger|glissement de terrain|montagne|rochers|tremblement de terre
 🌋	volcan|éruption|lave|nature
 🗻	mont fuji|montagne|nature|sommet|voyage
 🏕️	camping|nature|tente avec un sapin|voyage
@@ -1212,10 +1218,11 @@
 🎧	casque|écouteur|écouteurs|musique|son
 📻	radio|actualités|communication|loisirs|musique|vidéo
 🎷	saxophone|instrument|musique
+🎺	trompette|instrument|musique
+🪊	trombone à coulisse|instrument|musique|trombone
 🪗	accordéon|bandonéon|concert|concertina|instrument|mélodie|musique|piano à bretelles
 🎸	guitare|guitare électrique|instrument|musique
 🎹	piano|clavier|instrument|musique|touches
-🎺	trompette|instrument|musique
 🎻	violon|instrument|musique
 🪕	banjo|cordes|instrument|instrument à cordes|musique
 🥁	batterie|baguette|baguettes|musique|tambour
@@ -1276,8 +1283,9 @@
 📑	signets|marque|marqueur|onglets|signet
 🔖	marque-page|marqueur|signet
 🏷️	étiquette
-💰	sac plein d’argent|argent|avare|banque|dollar|parier|payer|sac|sac d’argent
 🪙	pièce|argent|euro|fortune|métal|or|pièce de monnaie|riche|sou|trésor
+💰	sac plein d’argent|argent|avare|banque|dollar|parier|payer|sac|sac d’argent
+🪎	coffre au trésor|argent|argenterie|bijoux|butin|objets de valeur|or|pierre précieuse|richesse
 💴	billet en yens|argent|billet|billet de banque|payer|yens
 💵	billet en dollars|argent|billet|billet de banque|dollar|payer
 💶	billet en euros|argent|billet|billet de banque|euros|payer

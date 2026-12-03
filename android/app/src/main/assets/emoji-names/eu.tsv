@@ -83,6 +83,7 @@
 😯	harridura-aurpegia|aurpegi|harridura|harrituta|zur eta lur
 😲	harritu-aurpegia|aurpegi|guztiz|harridura|sorpresa
 😳	aurpegi gorritua|aurpegi|gorritu|nahastu
+🫪	aurpegi distortsionatua|beldurra|handitu|hantura|harrituta|izua|larritasuna|txundituta|zaurgarria
 🥺	aurpegi erregutzailea|begirada erregutzaile|erregutze|gupida
 🥹	malkoak dituen begiko aurpegia|aguantatzen|harro|haserre|negarrez|triste
 😦	kopeta ilun eta ahoa zabalik duen aurpegia|aho|aurpegi|ireki|kopeta ilunduta eta ahoa irekita duen aurpegia|kopetilun
@@ -156,6 +157,7 @@
 💋	musu-aztarna|ezpainak|musu
 💯	ehun puntu|100|ehun|oso|puntuazio
 💢	amorruaren ikurra|haserre|komiki|sutan
+🫯	borroka-hodeia|borroka|debatea|desadostasuna|eztabaida|gatazka|iskanbila|liskarra
 💥	eztanda|bum|komiki
 💫	zorabiatuta|izar|komiki
 💦	izerdi-tantatxoak|izerdi|komiki|zipriztin
@@ -400,6 +402,7 @@
 🧟‍♂️	gizon zonbi|hildako bizidun|hildako ibiltari
 🧟‍♀️	emakume zonbi|hildako bizidun|hildako ibiltari
 🧌	trolla|fantasia|istorioak|munstroa
+🫈	izaki iletsua|basagizona|basajaun|basoa|bigfoot|erraldoia|gizon basatia|iletsua|kriptidoa|oin handi|sasquatch|yeti
 💆	masajea egiten ari dioten pertsona|aurpegi|masaje|zentro
 💆‍♂️	masajea jasotzen ari den pertsona|aurpegi|aurpegian masajea egiten ari dioten pertsona|gizon|gizonezko|masaje
 💆‍♀️	masajea jasotzen ari den emakumea|aurpegi|aurpegian masajea egiten ari dioten emakumea|emakume|emakumezko|masaje
@@ -445,6 +448,7 @@
 🏃‍➡️	korrika ari den pertsona: eskuinera begira|begira|eskuinera|korrika|korrika ari den pertsona|maratoi
 🏃‍♀️‍➡️	korrika ari den emakumea: eskuinera begira|begira|emakume|eskuinera|korrika|korrika ari den emakumea|lasterketa|maratoi
 🏃‍♂️‍➡️	korrika ari den gizona: eskuinera begira|begira|eskuinera|gizon|korrika|korrika ari den gizona|lasterketa|maratoi
+🧑‍🩰	ballet-dantzaria|balleta|dantzaria
 💃	dantzan ari den emakumea|dantza|emakume
 🕺	gizona dantzan|dantza|gizon
 🕴️	trajea daraman eta lebitatzen ari den gizona|enpresa|gizon|traje
@@ -653,6 +657,7 @@
 🐳	ura jaurtitzen ari den balea|aurpegia|balea|ura jaurti
 🐋	balea|bale
 🐬	izurdea|flipper
+🫍	ezpalarta|balea|itsasoa|itsasokoa|itsastarra|orka|ozeanoa
 🦭	itsas txakur|foka|itsas lehoia|itsas txakurra
 🐟	arrain|pisces|zodiako
 🐠	arrain tropikala|arraina|tropikala
@@ -852,6 +857,7 @@
 🧭	iparrorratz|magnetiko|nabigazio|orientazio
 🏔️	tontorrean elurra duen mendia|elur|hotz|mendi
 ⛰️	mendia|mendi
+🛘	lur-jausia|arriskua|arrokak|ezbeharra|haitzak|harriak|higakina|luizia|lurretena|lurrikara|lurtadura|mendia
 🌋	sumendia|eguraldi|erupzio|mendi
 🗻	fuji mendia|fuji|mendi
 🏕️	kanpina|kanpin
@@ -1212,10 +1218,11 @@
 🎧	entzungailuak|entzungailu
 📻	irratia|bideo
 🎷	saxofoia|musika|saxofoi|tresna
+🎺	tronpeta|musika|tresna
+🪊	tronboia|goibela|haize-metala|instrumentua|irristatu|jazza|musika|tresna|tristea
 🪗	akordeoi|akordeoia|kontzertina
 🎸	gitarra|musika|tresna
 🎹	musika-teklatua|musika|piano|tresna
-🎺	tronpeta|musika|tresna
 🎻	biolina|musika|tresna
 🪕	banjoa|hari-instrumentu|musika
 🥁	danborra|danbor|makilak|musika
@@ -1276,8 +1283,9 @@
 📑	laster-markak|laster|marka|markatu|markatzaile
 🔖	laster-marka|marka
 🏷️	etiketa
-💰	poltsa bete diru|diru-poltsa|dirua|dolarra|poltsa
 🪙	txanpon|altxorra|dirua|metala|urrea|zilarra
+💰	poltsa bete diru|diru-poltsa|dirua|dolarra|poltsa
+🪎	altxorraren kutxa|aberastasuna|baliotsua|bitxiak|dirua|gema|harrapakinak|harribitxia|saria|urrea|zilarra
 💴	yen billetea|billetea|dirua|moneta|yena
 💵	dolar billetea|bankua|billetea|dirua|dolarra|moneta
 💶	euro billetea|bankua|billetea|dirua|euroa|moneta

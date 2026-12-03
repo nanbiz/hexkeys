@@ -83,6 +83,7 @@
 😯	overrasket|fjes|stum
 😲	sjokkert|fjes|overrasket|stum
 😳	rødmer|fjes|rød
+🫪	fordreid fjes|angst|oppblåst|overrasket|panikk|sårbar|sjokkert
 🥺	bedende fjes|nåde|trygler|valpeøyne
 🥹	fjes som holder tilbake tårene|ååå|beundring|følelser|glede|gråte|rørt|stolt|takknemlig|tårer|trist
 😦	oppgitt|fjes|overrasket|sjokkert med åpen munn
@@ -156,6 +157,7 @@
 💋	kyssemerke|kyss|lepper|romantikk
 💯	hundre poeng|100|full pott|poeng
 💢	sinne|følelse|sinnesymbol|sint|tegneserie
+🫯	slåsskampsky|bråk|bryting|diskusjon|krangel|slagsmål|slåssing|slåsskamp|uenighet
 💥	krasj|følelse|kollisjon|smell|tegneserie
 💫	svimmel|se stjerner|stjerner|tegneserie
 💦	svettedråper|dråper|sprut|sprutende|svette|tegneserie
@@ -400,6 +402,7 @@
 🧟‍♂️	mannlig zombie|udød|vandød
 🧟‍♀️	kvinnelig zombie|udød|vandød
 🧌	troll|eventyr|fantasi|fantasy|monster|nettroll
+🫈	hårete vesen|bigfoot|gigant|hårete|kjempe|kryptid|skog|uhyre|vesen|villmann|yeti
 💆	ansiktsmassasje|ansikt|anspent|avslapning|hodepine|massasje|person|skjønnhetssalong|terapi
 💆‍♂️	mann som får ansiktsmassasje|ansikt|avslapning|hodemassasje|mann|massasje|velvære
 💆‍♀️	kvinne som får ansiktsmassasje|ansikt|avslapning|hodemassasje|kvinne|massasje|velvære
@@ -445,6 +448,7 @@
 🏃‍➡️	løper: vendt mot høyre|fart|fort|høyre|idrett|jogger|jogging|løp|maraton|mot|person|rask|sport|vendt
 🏃‍♀️‍➡️	kvinnelig løper: vendt mot høyre|høyre|jogge|kvinne|kvinnelig løper|løpe|maraton|mot|vendt
 🏃‍♂️‍➡️	mannlig løper: vendt mot høyre|høyre|jogge|løpe|mann|mannlig løper|maraton|mot|vendt
+🧑‍🩰	ballettdanser|ballett|danser
 💃	dansende kvinne|dans|kvinne
 🕺	dansende mann|dans|mann
 🕴️	svevende mann i dress|business|dress|forretningsmann|mann
@@ -653,6 +657,7 @@
 🐳	sprutende hval|dyr|hval|spruter
 🐋	hval|dyr
 🐬	delfin|dyr|flipper|hav|strand
+🫍	spekkhogger|hav|hval|sjø
 🦭	sel|dyr|hav|sjøløve
 🐟	fisk|dyr|fiskene|stjernebilde|stjernetegn
 🐠	tropisk fisk|dyr|fisk|tropisk
@@ -852,6 +857,7 @@
 🧭	kompass|magnetisk|navigasjon|orientering
 🏔️	snødekt fjell|fjell|kaldt|snø
 ⛰️	fjell|berg
+🛘	jordskred|fare|fjell|jordskjelv|katastrofe|lavine|skred|steiner|steinsprang
 🌋	vulkan|utbrudd|vulkanutbrudd
 🗻	fuji-fjellet|fjell|fuji
 🏕️	telttur|camping
@@ -1212,10 +1218,11 @@
 🎧	hodetelefoner|headset|øretelefoner|underholdning
 📻	radio|radiosignaler|teknologi
 🎷	saksofon|instrument|musikk|musikkinstrument|sax
+🎺	trompet|instrument|musikk|musikkinstrument
+🪊	trombone|brass|instrument|jazz|messing|musikk|trekkbasun|trist
 🪗	trekkspill|accordeon|concertina|danseband|gammaldans|gammeldans|musikk|spell|spill
 🎸	gitar|instrument|musikk|musikkinstrument
 🎹	piano|instrument|keyboard|musikk|musikkinstrument|tangenter
-🎺	trompet|instrument|musikk|musikkinstrument
 🎻	fiolin|fele|instrument|musikk|musikkinstrument
 🪕	banjo|musikk|strengeinstrument
 🥁	tromme|musikk|trommestikker
@@ -1276,8 +1283,9 @@
 📑	bokmerkefane|bokmerke|faner|markør|merker
 🔖	bokmerke|merke
 🏷️	etikett|merke
-💰	pengesekk|dollar|penger|sekk
 🪙	mynt|dollar|euro|gull|kroner|metall|penger|rik|rikdom|skatt|sølv
+💰	pengesekk|dollar|penger|sekk
+🪎	skattkiste|edelstener|gull|juveler|penger|premie|rikdom|skatt|sølv|velstand|verdisaker
 💴	yenseddel|penger|seddel|yen
 💵	dollarseddel|dollar|penger|seddel
 💶	euroseddel|euro|penger|seddel

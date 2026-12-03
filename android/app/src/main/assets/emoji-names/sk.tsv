@@ -83,6 +83,7 @@
 😯	umlčaná tvár|ohromená|prekvapená|smajlík|šokovaná|tvár|umlčaná|upokojená tvár|utíšená|zarazená
 😲	udivená tvár|absolútne|ohromená tvár|omg|prekvapená|smajlík|šokovaná|tvár|udivená|úplne|wtf|zaskočený
 😳	zapýrená tvár|červenajúca sa tvár|cvičenie|horúco|neveriaci|sčervenená|smajlík|tvár|úžas|zahanbený|zapýrená|zmätená
+🫪	zdeformovaná tvár|nafúknutie|panika|prekvapená|prekvapený|šok|šokovaná|šokovaný|úzkosť|zraniteľná|zraniteľný
 🥺	prosebná tvár|drankať|milosť|pekne prosím|prečo nie|prosebný pohľad|prosíkať|prosím|prosiť|psie oči|smajlík|smutné oči|smutný|tvár|úpenlivý|veľké oči|zľutovanie|žobroniť
 🥹	tvár zadržujúca slzy|dojatá|nahnevaná|odolávanie|plač|pyšná|slzy šťastia|smutná|smútok|vďačná|vďaka
 😦	zamračená tvár s otvorenými ústami|otvorené|prekvapený|smajlík|tvár|ústa|zamračená|zaskočený
@@ -156,6 +157,7 @@
 💋	odtlačok pier|bozk|emócia|odtlačok|pery|pusa|romanca|sexi
 💯	sto bodov|100|plný počet|skóre|sto|súhlas|určite
 💢	symbol hnevu|hnev|japonský symbol hnevu|komiks|komixové|nahnevané|zlosť
+🫯	oblak bitky|bitka|debata|hádka|nezhoda|rozruch|súboj|zápas
 💥	zrážka|bang|bomba|buch|bum|explózia|komiks|komixové|náraz|výbuch
 💫	mám závrat|hviezda|hviezdičky|kométa|komiks|komixové|mdloby|padajúca hviezda|závrat
 💦	kvapky potu|cvičenie|komiks|komixové|kvapky|pot|príroda|špliechajúce|voda
@@ -400,6 +402,7 @@
 🧟‍♂️	mužská zombia|mátoha|mŕtvola
 🧟‍♀️	ženská zombia|mátoha|mŕtvola
 🧌	obor|fantasy|monštrum|obluda|príšera|rozprávka|trolling|trolovanie
+🫈	chlpaté stvorenie|bigfoot|chlpáč|chlpatý|jeti|les|monštrum|príšera|yeti
 💆	masáž tváre|bolesť hlavy|kúpele|masáž|napätie|osoba|relax|salón|terapia|tvár|upokojiť|uvoľnenie
 💆‍♂️	muž dostáva masáž tváre|bolesť hlavy|masáž|muž|osoba|relax|tvár|uvoľnenie
 💆‍♀️	žena dostáva masáž tváre|masáž|tvár|žena
@@ -445,6 +448,7 @@
 🏃‍➡️	bežiaci človek: smerom doprava|beh|bežec|bežiaci človek|doprava|maratón|osoba|pohyb|preteky|rýchlosť|rýchly|smerom|šport
 🏃‍♀️‍➡️	bežkyňa: smerom doprava|beh|bežať|bežkyňa|doprava|maratón|osoba|pretekať|preteky|rýchlosť|smerom|šport|utekať|žena
 🏃‍♂️‍➡️	bežec: smerom doprava|beh|bežec|doprava|maratón|muž|preteky|smerom
+🧑‍🩰	baletka|balet|tanečnica|tanečníčka
 💃	tanečníčka|flamenco|oslava|osoba|ples|salsa|tancovanie|tanec|tanečník|tango|zábava|žena
 🕺	tanečník|flamenco|muž|osoba|party|salsa|tancovať|tancujúci muž|tanec|tango|zábava
 🕴️	levitujúci muž v saku|biznis|manažér|muž|oblek|podnikanie|povolanie|práca|vznášajúci sa muž v saku|zamestnanie
@@ -653,6 +657,7 @@
 🐳	veľryba s gejzírom|chŕliaca|gejzír|oceán|príroda|ryba|tvár|veľryba|veľryba chrliaca vodu|voda|zviera
 🐋	veľryba|cicavec|more|oceán|príroda|zviera
 🐬	delfín|fliper|more|oceán|pláž|plutva|príroda|zviera
+🫍	kosatka|delfín|dravec|more|oceán|veľryba
 🦭	uškatec|more|oceán|plutvonožec|tuleň|zviera
 🐟	ryba|horoskop|jedlo|more|oceán|príroda|rybolov|ryby|voda|zverokruh|zviera
 🐠	tropická ryba|oceán|ryba|tropická|voda|zviera
@@ -852,6 +857,7 @@
 🧭	kompas|azimut|buzola|juh|magnet|magnetický|magnetka|navigácia|orientácia|orientačné preteky|orientačný beh|sever|smer|svetové strany|východ|západ
 🏔️	zasnežený vrch|cestovanie|chlad|hora|hory so zasneženými vrcholmi|príroda|sneh|vrch|vrchol
 ⛰️	vrch|cestovanie|hora|kopec|príroda|štít
+🛘	zosuv pôdy|hora|kamene|lavína|nebezpečenstvo|pohroma|skaly|zemetrasenie
 🌋	sopka|cestovanie|erupcia|hora|počasie|príroda|vrch
 🗻	fudžisan|cestovanie|fudži|hora|príroda|vrch
 🏕️	stanovanie|cestovanie|dovolenka|kemping|príroda|táborenie
@@ -1212,10 +1218,11 @@
 🎧	slúchadlá|slúchadlo|zvuk
 📻	rádio|hudba|video|zábava|zvuk
 🎷	saxofón|hudba|hudobný nástroj|nástroj|saxafón|zvuk
+🎺	trúbka|hudba|nástroj|trumpeta|zvuk
+🪊	trombón|dychový nástroj|hudba|hudobný nástroj|jazz|nástroj|smutné|zvuk
 🪗	akordeón|harmonika|hudobný nástroj|ťahacia
 🎸	gitara|elektrická gitara|hudba|nástroj|zábava|zvuk
 🎹	klávesy|hudba|klaviatúra|klavír|nástroj|piáno|zvuk
-🎺	trúbka|hudba|nástroj|trumpeta|zvuk
 🎻	husle|hudba|nástroj|sláčik|stradivárky|viola|zvuk
 🪕	bendžo|banjo|hudba|hudobný nástroj|nástroj|strunový
 🥁	bubon|bubenícke|hudba|paličky|zvuk
@@ -1276,8 +1283,9 @@
 📑	záložky|karta|karty|karty so záložkami|označenie|záložka|značka
 🔖	záložka|karty|označenie|značka
 🏷️	štítok|ceduľka|menovka
-💰	mešec peňazí|bohatstvo|dolár|držgroš|dukáty|hotovosť|peniaze|platiť|poklad|vrece
 🪙	minca|bohatstvo|dolár|euro|peniaz|peniaze|poklad|zlato
+💰	mešec peňazí|bohatstvo|dolár|držgroš|dukáty|hotovosť|peniaze|platiť|poklad|vrece
+🪎	truhlica s pokladom|bohatstvo|cena|ceniny|drahokam|lup|peniaze|poklad|pokladnica|šperky|striebro|zlato
 💴	jenová bankovka|banka|bankovka|bankovka yenu|čína|hotovosť|jen|mena|peniaze|yen
 💵	dolárová bankovka|banka|bankovka|bankovka dolára|dolár|mena|peniaze|účet
 💶	eurová bankovka|100 €|banka|bankovka|bankovka eura|bohatstvo|éčka|eu|euro|európa

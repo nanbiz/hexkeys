@@ -83,6 +83,7 @@
 😯	cara estupefacta|alucinado|cara|estupefacto|sorprendido
 😲	cara asombrada|alucinado|asombrado|cara|pasmado
 😳	cara sonrojada|cara|colorado|sonrojado
+🫪	cara deformada|ansiedad|conmocionado|hinchado|pánico|sorprendido|vulnerable
 🥺	cara suplicante|implorar|ojos adorables|piedad|por favor
 🥹	cara aguantándose las lágrimas|emoción|emocionado|llorar|orgulloso|resistir|triste
 😦	cara con el ceño fruncido y la boca abierta|boca abierta|cara|ceño fruncido con boca abierta
@@ -156,6 +157,7 @@
 💋	marca de beso|beso|labios|romance
 💯	cien puntos|100|pleno|puntos
 💢	símbolo de enfado|cómic|enfadado|enfado
+🫯	nube de pelea|alboroto|altercado|bronca|desacuerdo|discusión|lucha|pelea
 💥	colisión|cómic
 💫	símbolo de mareo|cómic|emoción|estrella|mareo
 💦	gotas de sudor|cómic|emoción|sudor
@@ -400,6 +402,7 @@
 🧟‍♂️	zombi hombre|caminante|muerto viviente|no muerto
 🧟‍♀️	zombi mujer|caminante|muerta viviente|no muerta
 🧌	trol|cuento de hadas|fantasía|monstruo
+🫈	criatura peluda|bigfoot|bosque|críptido|gigante|monstruo|peludo|sasquatch|yeti
 💆	persona recibiendo masaje|cara|facial|masaje|salón
 💆‍♂️	hombre recibiendo masaje|cara|facial|masaje|salón
 💆‍♀️	mujer recibiendo masaje|cara|facial|masaje|salón
@@ -445,6 +448,7 @@
 🏃‍➡️	persona corriendo: hacia la derecha|carrera|deporte|derecha|hacia|la|maratón|persona corriendo
 🏃‍♀️‍➡️	mujer corriendo: hacia la derecha|carrera|correr|derecha|hacia|la|maratón|mujer|mujer corriendo
 🏃‍♂️‍➡️	hombre corriendo: hacia la derecha|carrera|correr|derecha|hacia|hombre|hombre corriendo|la|maratón
+🧑‍🩰	bailarina de ballet|bailarín|bailarina|ballet
 💃	mujer bailando|bailar|mujer
 🕺	hombre bailando|bailar|hombre
 🕴️	persona trajeada levitando|levitar|negocios|persona|traje
@@ -653,6 +657,7 @@
 🐳	ballena soltando un chorro|ballena|chorro de agua
 🐋	ballena|cachalote|cetáceo
 🐬	delfín|cetáceo
+🫍	orca|ballena|mar|marino|océano
 🦭	foca|león marino
 🐟	pez|pececillo|pescado|piscis|zodiaco
 🐠	pez tropical|pez|tropical
@@ -852,6 +857,7 @@
 🧭	brújula|compás|magnético|navegación|orientación
 🏔️	montaña con nieve|frío|montaña|nieve
 ⛰️	montaña|monte
+🛘	desprendimiento|alud|avalancha|desastre|montaña|peligro|rocas|terremoto
 🌋	volcán|erupción|erupción volcánica
 🗻	monte fuji|fuji|montaña|monte|naturaleza
 🏕️	camping|acampada|campamento|vacaciones
@@ -1212,10 +1218,11 @@
 🎧	auricular|cascos
 📻	radio
 🎷	saxofón|instrumento|instrumento musical|música|saxo
+🎺	trompeta|instrumento|instrumento musical|música
+🪊	trombón|instrumento|jazz|metal|música|triste|viento
 🪗	acordeón|concertina
 🎸	guitarra|instrumento|instrumento musical|música
 🎹	teclado musical|instrumento|instrumento musical|música|piano|teclado
-🎺	trompeta|instrumento|instrumento musical|música
 🎻	violín|instrumento|instrumento musical|música
 🪕	banjo|banyo|cuerda|instrumento|música
 🥁	tambor|baquetas|música
@@ -1276,8 +1283,9 @@
 📑	marcadores|pestañas
 🔖	marcapáginas|marcador
 🏷️	etiqueta
-💰	bolsa de dinero|bolsa|bolsa de dólares|dinero
 🪙	moneda|dinero|metal|oro|plata|tesoro
+💰	bolsa de dinero|bolsa|bolsa de dólares|dinero
+🪎	cofre de tesoro|botín|dinero|joyas|objetos de valor|oro|piedras preciosas|plata|premio|riqueza
 💴	billete de yen|billete|billete de banco|dinero|yen
 💵	billete de dólar|billete|billete de banco|dinero|dólar
 💶	billete de euro|billete|billete de banco|dinero|euro

@@ -83,6 +83,7 @@
 😯	zdumiona twarz|buźka|o|zaskoczenie|zaskoczona buźka|zdumienie|zdziwienie
 😲	zadziwiona twarz|buźka|och!|zaskoczenie|zaskoczona buźka|zdziwienie
 😳	twarz z rumieńcami|buźka|rumieńce|twarz z wypiekami|wow|wstyd|wypieki|zaskoczenie|zdziwienie
+🫪	wykrzywiona twarz|bezradność|niepokój|opuchlizna|panika|szok|zaskoczenie
 🥺	błagająca twarz|błagać|błaganie|buźka|duże oczy|ładnie prosić|litość|oczy|poprosić|prosić|proszę|słodkie oczy|smutek|smutna|smutne|smutny|twarz|żebrać|żebranie
 🥹	twarz powstrzymująca łzy|duma|łzy|łzy szczęścia|łzy wzruszenia|opór|płacz|podziw|proszę|smutek|smutna twarz|uczucia|wdzięczność|wzruszenie|zawstydzenie|zdenerwowanie
 😦	zachmurzona twarz z otwartymi ustami|buźka|co?|nie wierzę|opadła mi szczęka|opadła szczena|rozzłoszczona buźka|zawód|zdziwienie
@@ -156,6 +157,7 @@
 💋	ślad po pocałunku|odcisk ust|pocałunek|usta
 💯	sto punktów|100|setka|sto|stówa|stówka
 💢	symbol gniewu|gniew|komiks|złość
+🫯	chmura walki|awantura|dyskusja|kłótnia|raban|różnica zdań|walka
 💥	kolizja|komiks|wybuch|zderzenie
 💫	zawroty głowy|gwiazda|gwiazdka|kosmos|noc|orbita|spadająca gwiazda
 💦	krople potu|deszcz|krople|pot|wilgoć|woda
@@ -400,6 +402,7 @@
 🧟‍♂️	mężczyzna zombie|chodzące trupy|halloween|horror|mężczyzna|nieumarli|strach|straszny|zombie
 🧟‍♀️	kobieta zombie|chodzące trupy|halloween|horror|kobieta|nieumarli|strach|straszny|zombie
 🧌	troll|bajka|fantazja|potwór
+🫈	włochate stworzenie|człowiek z lasu|gigant|kryptyda|las|sasquatch|wielka stopa|włochate|yeti
 💆	osoba podczas masażu|ból głowy|masaż|masaż głowy|odprężenie|osoba|podczas masażu|relaks|salon masażu|spa
 💆‍♂️	mężczyzna podczas masażu|ból głowy|masaż|masaż głowy|mężczyzna|odprężenie|podczas masażu|relaks|salon masażu|spa
 💆‍♀️	kobieta podczas masażu|ból głowy|kobieta|masaż|masaż głowy|odprężenie|podczas masażu|relaks|salon masażu|spa
@@ -445,6 +448,7 @@
 🏃‍➡️	biegnąca osoba: zwrócony w prawo|bieg|biegacz|biegaczka|bieganie|biegnąca|maraton|osoba|pośpiech|prawo|sport|szybko|w|w ruchu|zwrócony
 🏃‍♀️‍➡️	biegnąca kobieta: zwrócony w prawo|bieg|biegaczka|biegnąca|kobieta|maraton|osoba|pośpiech|prawo|sport|szybko|w|w ruchu|zwrócony
 🏃‍♂️‍➡️	biegnący mężczyzna: zwrócony w prawo|bieg|biegacz|biegnący|maraton|mężczyzna|osoba|pośpiech|prawo|sport|szybko|w|w ruchu|zwrócony
+🧑‍🩰	baletnica|balet|tancerka|tancerz
 💃	tańcząca kobieta|impreza|kobieta|tancerka|tańcząca|tańczyć|taniec|zabawa|zawód
 🕺	tańczący mężczyzna|impreza|mężczyzna|tancerz|tańczący|tańczyć|taniec|zabawa|zawód
 🕴️	lewitujący mężczyzna w garniturze|biznesmen|garnitur|lewitacja|lewitować|mężczyzna
@@ -653,6 +657,7 @@
 🐳	wieloryb tryskający wodą|fontanna|morze|ocean|strumień|tryskający wodą|wieloryb|woda|wody|zwierzę
 🐋	wieloryb|morze|ocean|zwierzę
 🐬	delfin|morze|ocean|zwierzę
+🫍	orka|morski|ocean|wieloryb
 🦭	foka|foczka|lew|morski|ssak|zwierzę
 🐟	ryba|morze|ocean|rybka|ryby|woda|zodiak|zwierzę
 🐠	ryba tropikalna|morze|ryba|rybka|tropikalna|tropiki|woda|zwierzę
@@ -852,6 +857,7 @@
 🧭	kompas|kierunek|magnetyczny|magnetyzm|nawigacja|orientacja|orientacja w terenie|strony świata
 🏔️	góra z czapą lodową|góra|góry|śnieg|wycieczka|z czapą lodową|zima
 ⛰️	góra|góry|wycieczka
+🛘	osuwisko|góra|katastrofa|lawina|lawina błotna|niebezpieczeństwo|skały|trzęsienie ziemi
 🌋	wulkan|erupcja|góra|lawa
 🗻	góra fudżi|fudżi|góra|natura
 🏕️	kemping|kamping|namiot|obóz|wakacje
@@ -1212,10 +1218,11 @@
 🎧	słuchawki|muzyka|słuchawka
 📻	radio|odbiornik|radioodbiornik|radiowy
 🎷	saksofon|instrument|muzyka|orkiestra
+🎺	trąbka|grać|instrument|muzyka|orkiestra
+🪊	puzon|instrument|instrument dęty blaszany|jazz|muzyka|smutek|suwak
 🪗	akordeon|bajan|harmonia|instrument|klawisze|koncertyna|muzyka
 🎸	gitara|instrument|muzyka
 🎹	klawisze|fortepian|instrument|keyboard|klawiatura|muzyka|pianino
-🎺	trąbka|grać|instrument|muzyka|orkiestra
 🎻	skrzypce|altówka|grać|instrument|muzyczny|muzyk|muzyka|orkiestra|smyczek|strunowy
 🪕	banjo|instrument|muzyka|strunowy
 🥁	bęben|bębenek|grać|muzyka
@@ -1276,8 +1283,9 @@
 📑	karty zakładek|dokument|indeksujące|karta|karty|przekładka|przekładki|zakładek|zakładka|zakładki
 🔖	zakładka|zaznaczenie
 🏷️	przywieszka do kluczy|breloczek|etykieta|plakietka|przywieszka
-💰	worek z pieniędzmi|bogaty|dolary|kasa|pieniądze|pieniędzy|worek|z pieniędzmi
 🪙	moneta|bogactwo|dolar|euro|metalowa|pieniądze|skarb|srebrna|złota
+💰	worek z pieniędzmi|bogaty|dolary|kasa|pieniądze|pieniędzy|worek|z pieniędzmi
+🪎	skrzynia skarbów|bogactwo|kamień szlachetny|klejnot|kosztowności|łup|nagroda|pieniądze|srebro|złoto
 💴	banknot jena|bank|banknot|jeny|pieniądze|płacić|rachunek|waluta
 💵	banknot dolara|bank|banknot|dolary|pieniądze|płacić|rachunek|waluta
 💶	banknot euro|bank|banknot|euro|pieniądze|płacić|rachunek|waluta

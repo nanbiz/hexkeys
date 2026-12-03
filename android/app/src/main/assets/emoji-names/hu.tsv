@@ -83,6 +83,7 @@
 😯	meglepődött arc|arc|döbbent|elképedt|meglepett|meglepődött|szmájli|tátott száj|tátva maradt a szája
 😲	lenyűgözött arc|arc|csodálkozó|döbbent|elcsodálkozott|elképedt|lenyűgözött|megdöbbent|szmájli
 😳	elpirult arc|arc|elképedt|elpirul|elvörösödik|hitetlen|kellemetlen|kételkedő|kétkedő|kidülledt szemek|kipirult|melege van|mi|okol|szmájli|zavarban van
+🫪	eltorzult arc|aggodalmas|felpuffadt|lesokkolt|meglepődött|pánikoló|sebezhető
 🥺	esedező arc|arc|bociszemek|kegyelem|kerek szem|kérlek|kérlek szépen|kérlelő|kiskutyaszemek|könyörgős|könyörög|lécci|légyszi|megszán|miért ne|sóvárog|szomorú
 🥹	könnyeivel küszködő arc|büszke|dühös|ellenáll|örömteli|sír|szomorú
 😦	rosszalló arc nyitott szájjal|arc|ijedt|ijesztő|meglepett|nyitott száj|rosszallás|szmájli
@@ -156,6 +157,7 @@
 💋	csóknyom|ajkak|csók|romantika|rúzs|rúzsfolt|rúzsnyom|szenvedély
 💯	száz pont|100|a+|aha|egyértelműen|egyetértés|hűséges|igaz|igazság|megtartás|mindenképpen|mutatás|remek|száz|találat|teljes|tökéletes
 💢	a düh szimbóluma|dühös|képregény|mérges
+🫯	verekedésfelhő|birkózás|csetepaté|dulakodás|egyet nem értés|verekedés|vita
 💥	ütközés|bumm|csattanás|képregény|robbanás
 💫	szédülés|csillag|csillagokat lát|fényes|hullócsillag|képregény
 💦	izzadságcseppek|csepp|cseppek|csobbanás|edzés|fröccsenés|izzadság|képregény|víz
@@ -400,6 +402,7 @@
 🧟‍♂️	férfi zombi|élőhalott|élőholt|sétáló halott
 🧟‍♀️	női zombi|élőhalott|élőholt|sétáló halott
 🧌	troll|képzelet|szörny|tündérmese
+🫈	szőrös lény|erdő|jeti|nagyláb|óriás|sasquatch|vadember
 💆	arcmasszázs|arc|fejfájás|feszültség|kozmetika|masszázs|masszíroz|relaxáció|relaxál|szalon|szépségszalon
 💆‍♂️	férfi arcmasszázson|arc|arcmasszázs|enyhít|fejfájás|férfi|feszültség|kozmetika|masszázs|masszíroz|relaxáció|relaxál|szalon|szépségszalon
 💆‍♀️	nő arcmasszázson|arc|masszázs|nő
@@ -445,6 +448,7 @@
 🏃‍➡️	futó: jobbra néző|fut|futás|futó|gyors|jobbra|maraton|néző|siet|sport
 🏃‍♀️‍➡️	futó nő: jobbra néző|fut|futás|futó|futónő|gyors|gyorsaság|jobbra|maraton|néző|nő|női futó|sebesség|siet|sport|verseny
 🏃‍♂️‍➡️	futó férfi: jobbra néző|férfi|fut|futás|futó férfi|jobbra|maraton|néző|verseny
+🧑‍🩰	balett-táncos|balett|táncos
 💃	táncoló nő|nő|salsa|tánc|táncol|táncoló|táncos|táncosnő|tangó
 🕺	táncoló férfi|férfi|flamenco|salsa|tánc|táncol|táncos|tangó
 🕴️	öltönyös, lebegő ember|lebegő ember|öltöny|öltönyös|üzletember
@@ -653,6 +657,7 @@
 🐳	fröcskölő bálna|állat|bálna|fej|fröcskölés
 🐋	bálna|állat|óceán|tengerpart
 🐬	delfin|állat|flipper|óceán|tengerpart
+🫍	kardszárnyú delfin|bálna|óceán|tengeri állat
 🦭	fóka|állat|oroszlánfóka|tenger
 🐟	hal|állat|állatöv|csillagjegy|étel|halak|halászat|halászik|horoszkóp
 🐠	trópusi hal|állat|díszhal|hal|trópusi
@@ -852,6 +857,7 @@
 🧭	iránytű|irány|mágneses|navigáció|tájékozódás
 🏔️	hegy hótakaróval|hegy|hideg|hó
 ⛰️	hegy|hegység
+🛘	földcsuszamlás|földrengés|hegy|katasztrófa|lavina|sárlavina|sziklák|veszély
 🌋	vulkán|katasztrófa|kitörés|természet|tűzhányó|vulkánkitörés
 🗻	fudzsi-hegy|fudzsi|hegy
 🏕️	sátorozás|kemping|kempingezés|sátor
@@ -1212,10 +1218,11 @@
 🎧	fülhallgató|zenehallgatás
 📻	rádió|rádiókészülék
 🎷	szaxofon|hangszer|szaxi|zene
+🎺	trombita|hangszer|zene
+🪊	harsona|hangszer|jazz|rézfúvós|szomorú|zene
 🪗	harmonika|hangszer|tangóharmonika|zene
 🎸	gitár|elektromos gitár|hangszer|zene
 🎹	zenei billentyűzet|billentyűzet|hangszer|szintetizátor|zene|zongora
-🎺	trombita|hangszer|zene
 🎻	hegedű|hangszer|zene
 🪕	bendzsó|húros|zene
 🥁	dob|dobol|dobverő|hangszer|zene
@@ -1276,8 +1283,9 @@
 📑	könyvjelzők|fülek|jelzés|könyvjelző
 🔖	könyvjelző
 🏷️	címke|árcédula|cédula
-💰	pénzeszsák|bank|dollár|drága|fizet|gazdag|nyer|pénz|zsák
 🪙	érme|arany|dollár|euró|ezüst|fém|kincs|pénz
+💰	pénzeszsák|bank|dollár|drága|fizet|gazdag|nyer|pénz|zsák
+🪎	kincsesláda|arany|drágakő|ékszerek|érték|ezüst|gazdagság|jutalom|pénz|zsákmány
 💴	jen bankjegy|bank|bankjegy|bankó|jen|köteg|papírpénz|pénz|pénznem|valuta
 💵	dollár bankjegy|bank|bankjegy|bankó|dollár|köteg|papírpénz|pénz|pénznem|valuta
 💶	euró bankjegy|bank|bankjegy|bankó|euró|gazdag|papírpénz|pénz|pénznem|valuta

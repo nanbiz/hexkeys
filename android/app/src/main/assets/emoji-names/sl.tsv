@@ -156,6 +156,7 @@
 💋	sled šminke po poljubu|odtis|poljub|romanca|srce|ustnice
 💯	sto točk|100|popolna ocena|sto|zagotovo
 💢	simbol jeze|divje|jeza|jezno|strip
+🫯	spor v oblaku|borba|debata|nesporazum|pretep|razgrajanje|razprava|spopad
 💥	trk|bum|eksplozija|strip
 💫	omotica|omotično|planeti|strip|zvezda|zvezda repatica|zvezde
 💦	potne kapljice|kapljice|pljuskanje|pot|strip|vadba
@@ -400,6 +401,7 @@
 🧟‍♂️	zombi moški|nemrtev|živi mrtvec
 🧟‍♀️	zombi ženska|nemrtev|živi mrtvec
 🧌	trol|domišljija|pošast|pravljica
+🫈	kosmato bitje|bigfoot|gozd|gozdni mož|jeti|kosmat|kriptid|sasquatch|velikan
 💆	masaža obraza|glavobol|masaža|napetost|obraz|oseba na masaži|salon|sproščanje|sprostitev|sprostiti se|terapija|toplice
 💆‍♂️	moški na masaži obraza|fant|masaža|moški|napetost|obraz|sprostitev
 💆‍♀️	ženska na masaži obraza|dekle|masaža|obraz|ženska
@@ -445,6 +447,7 @@
 🏃‍➡️	tekač: , obrnjen v desno|,|desno|dirka|hitro|hitrost|maraton|naglica|obrnjen|oseba teče|pohiti|premikati se|prihajam|tek|tekač|v
 🏃‍♀️‍➡️	ženska, ki teče: , obrnjen v desno|,|dekle|desno|hitenje|hitrost|maraton|obrnjen|šprint|tek|tekačica|v|ženska
 🏃‍♂️‍➡️	moški, ki teče: , obrnjen v desno|,|desno|fant|ki teče|maraton|moški|moški, ki teče|obrnjen|šprint|tek|tekač|v
+🧑‍🩰	baletka|balerina|balet|baletna plesalka
 💃	ženska, ki pleše|ki pleše|ples|plesalka|tango|ženska
 🕺	plesalec|moški|ples|salsa|tango
 🕴️	moški v poslovni obleki, ki lebdi|ki lebdi|moški|moški v poslovni obleki|obleka|posli
@@ -653,6 +656,7 @@
 🐳	kit, ki brizga vodo|brizganje|ki brizga vodo|kit|obraz|ocean|žival
 🐋	kit|ocean|plaža|žival
 🐬	delfin|fliper|ocean|plaža|žival
+🫍	orka|kit|morje|ocean
 🦭	tjulenj|morje|morski lev|ocean|plavanje|žival
 🐟	riba|ribi|ribolov|žival|zodiak
 🐠	tropska riba|riba|tropsko|žival
@@ -852,6 +856,7 @@
 🧭	kompas|magnet|navigacija|orientacija|smer
 🏔️	zasnežena gora|gora|hladno|sneg
 ⛰️	gora|plezanje|vrh
+🛘	zemeljski plaz|blatni plaz|gora|nesreča|nevarnost|plaz|potres|skale
 🌋	vulkan|gora|izbruh|vreme
 🗻	gora fuji|fuji|gora|narava|vrh
 🏕️	kampiranje|narava|šotor
@@ -1212,10 +1217,11 @@
 🎧	slušalka|glasba|ušesna slušalka|zvok
 📻	radio|glasba|video|zabava
 🎷	saksofon|glasba|glasbilo|instrument
+🎺	trobenta|glasba|glasbilo
+🪊	pozavna|glasba|glissando|inštrument|jazz|otožno|poteg|trobila|trombon|žalostno
 🪗	harmonika|glasba|igranje|inštrument|kromatična harmonika|meh|muzikant
 🎸	kitara|glasba|glasbilo|instrument
 🎹	klaviatura|glasba|glasbilo|klavir
-🎺	trobenta|glasba|glasbilo
 🎻	violina|glasba|glasbilo|instrument
 🪕	bendžo|brenkalo|glasba|glasbilo|strune
 🥁	boben|glasba|tolkalo
@@ -1276,8 +1282,9 @@
 📑	zaznamki na straneh|marker|oznaka|zavihki|zaznamek
 🔖	zaznamek|oznaka
 🏷️	etiketa|nalepka|oznaka
-💰	vreča denarja|bogat|denar|dolar|vreča
 🪙	kovanec|bogat|denar|evro|kovina|srebro|zaklad|zlato
+💰	vreča denarja|bogat|denar|dolar|vreča
+🪎	skrinja z zakladom|bogastvo|denar|dragocenosti|dragulj|nagrada|nakit|plen|srebro|zlato
 💴	bankovec za jen|apoen|banka|bankovec|denar|jen|valuta
 💵	dolarski bankovec|apoen|banka|bankovec|denar|dolar|valuta
 💶	evrski bankovec|apoen|banka|bankovec|denar|evro|valuta

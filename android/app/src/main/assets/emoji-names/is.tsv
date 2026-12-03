@@ -83,6 +83,7 @@
 😯	undrandi andlit|andlit|undrandi|undrun
 😲	stórundrandi andlit|andlit|undrandi|undrun
 😳	andlit að roðna|andlit|roðna
+🫪	afmyndað andlit|áfall|áhyggjur|kvíði|starandi|viðkvæmt|þrútið
 🥺	biðjandi andlit|grátbiðja|hvolpaaugu|miskunn
 🥹	andlit að berjast við tárin|dapur|gráta|reiður|stoltur|streitast á móti
 😦	leitt andlit|andlit|leiði|leitt andlit opinn munn|opinn munnur
@@ -156,6 +157,7 @@
 💋	kossafar|koss|rómantík|varir
 💯	fullt hús|100|stig
 💢	reiði|reiðitákn|reiður|skrípó|tilfinningar
+🫯	rifrildisský|átök|ósætti|rifrildi|ryskingar|stimpingar
 💥	árekstur|árekstrartákn|skrípó|tilfinningar
 💫	ringlaður|sjá stjörnur|skrípó|stjörnur|tilfinningar
 💦	svitadropar|skrípó|sviti|tilfinningar
@@ -400,6 +402,7 @@
 🧟‍♂️	karlkyns uppvakningur|hinir gangandi dauðu|hinir ódauðlegu
 🧟‍♀️	kvenkyns uppvakningur|hinir gangandi dauðu|hinir ódauðlegu
 🧌	jarðálfur|ævintýri|furðusaga|skrímsli
+🫈	loðin skepna|furðuvera|jetí|loðinn|risi|sasquatch|skógur|snjómaðurinn ógurlegi|stórfótur
 💆	andlitsnudd|nudd|snyrtistofa
 💆‍♂️	maður fær andlitsnudd|andlitsnudd|karl|nudd
 💆‍♀️	kona fær andlitsnudd|andlitsnudd|kona|nudd
@@ -445,6 +448,7 @@
 🏃‍➡️	hlaupari: snýr til hægri|hægri|hlaup|hlaupari|maraþon|snýr|til
 🏃‍♀️‍➡️	hlaupandi kona: snýr til hægri|hægri|hlaup|hlaupandi kona|maraþon|snýr|til
 🏃‍♂️‍➡️	hlaupandi maður: snýr til hægri|hægri|hlaup|hlaupandi maður|maraþon|snýr|til
+🧑‍🩰	ballettdansari|ballett|dansari
 💃	dansandi kona|dans|fólk
 🕺	dansandi karl|dansa|dansari|diskó
 🕴️	svífandi bisnessmaður í jakkafötum|jakkaföt|maður|viðskipti
@@ -653,6 +657,7 @@
 🐳	blásandi hvalur|hvalur
 🐋	hvalur|keikó
 🐬	höfrungur
+🫍	háhyrningur|haf|hvalur|keikó|sjávarspendýr
 🦭	selur|sæljón
 🐟	fiskur|fiskar|stjörnumerki
 🐠	hitabeltisfiskur|fiskur|hitabelti
@@ -852,6 +857,7 @@
 🧭	áttaviti|kompás|leiðarlýsing|leiðsögn|segulmagn
 🏔️	snæviþakinn fjallstindur|fjall|kalt|snjór
 ⛰️	fjall
+🛘	skriða|aurskriða|fjall|grjót|grjóthrun|hamfarir|jarðskjálfti
 🌋	eldfjall|eldgos
 🗻	fuji-fjall|fjall|fuji
 🏕️	tjaldstæði|ferðalag|tjald
@@ -1212,10 +1218,11 @@
 🎧	heyrnartól|skemmtun
 📻	útvarp|myndband
 🎷	saxófónn|hljóðfæri|tónlist
+🎺	trompet|hljóðfæri|tónlist
+🪊	básúna|dapurlegt|hljóðfæri|málmblástur|sleði|tónlist
 🪗	harmonika|harmonikuleikari|konsertína|nikka
 🎸	gítar|hljóðfæri|tónlist
 🎹	píanó|hljóðfæri|hljómborð|tónlist
-🎺	trompet|hljóðfæri|tónlist
 🎻	fiðla|hljóðfæri|tónlist
 🪕	banjó|strengir|strengjahljóðfæri|tónlist
 🥁	tromma|hljóðfæri|tónlist|trommuleikari|trommusett
@@ -1276,8 +1283,9 @@
 📑	merkiflipar|bókamerki|flipar|merki
 🔖	bókamerki|merki
 🏷️	merkimiði|merki
-💰	peningapoki|peningar|poki
 🪙	mynt|fjársjóður|gull|málmur|peningur|silfur
+💰	peningapoki|peningar|poki
+🪎	fjársjóðskista|auður|gimsteinn|gull|peningar|silfur|sjóður|verðmæti
 💴	yenaseðill|peningar|peningaseðill|seðill|yen
 💵	dollaraseðill|dollari|gjaldmiðill|peningaseðill|peningur|seðill
 💶	evruseðill|evra|peningar|peningaseðill|seðill

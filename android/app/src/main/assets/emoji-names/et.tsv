@@ -83,6 +83,7 @@
 😯	vaigistatud nägu|äge|hämmingus|nägu|omg|üllatunud|vaigistatud|vau
 😲	hämmastunud nägu|ehmunud|hämmastus|löödud|nägu|omg
 😳	punastav nägu|hämmastunud|kuum|mida|nägu|palavus|piinlik|punastav|segaduses|segane|surnud|üllatunud|umbusk|vau
+🫪	moondunud nägu|ärevus|haavatav|paanika|paistes|šokeeritud|üllatunud
 🥺	anuv nägu|anuv|halastus|ilus|kurb|kutsikasilmad|miks|mitte|nägu|palun|paluv|silmad|suur
 🥹	pisaraid tagasi hoidev nägu|imetlus|kurb|kurbus|nuttev|palun|piinlik|rõõmupisarad|tänulik|tänulikkus|trotslik|tunded|uhke|vihane
 😦	avatud suuga mossitav nägu|avatud|hirmul|hirmus|kulmukortsutamine|kulmukortsutus|mida|nägu|suu|tabatud|üllatus|valves|vau
@@ -156,6 +157,7 @@
 💋	suudluse jälg|huuled|musi|romantika|süda
 💯	sada punkti|100|punkt|sada|täis
 💢	viha sümbol|koomiks|tige|vihane
+🫯	kakluspilv|debatt|kaklus|kära|lahkarvamus|maadlema|vaidlus
 💥	piraki|kokkupõrge|koomiks|pauk|plahvatama|pomm|põrkuma
 💫	peadpööritav|koomiks|täht
 💦	higipiisad|higi|koomiks|märg|piisad|piisk|pritsima|pritsimine|tilgad|tilk|töö|trenn|vesi
@@ -400,6 +402,7 @@
 🧟‍♂️	meeszombi|elav surnu|surematu
 🧟‍♀️	naiszombi|elav surnu|surematu
 🧌	troll|fantaasia|koletis|muinasjutt|trollimine
+🫈	karvane olend|hiiglane|jeti|karvane|lumeinimene|mets
 💆	näomassaaž|hooldus|inimene|lõõgastav|lõõgastus|massaaž|naine|peavalu|pinge|salong|spaa|teraapia
 💆‍♂️	näomassaaži saav mees|inimene|lõõgastav|lõõgastuma|massaaž|mees|nägu|näomassaaž|pinge|rahustama|ravi|salong|spaa|teraapia
 💆‍♀️	näomassaaži saav naine|massaaž|nägu|naine|näomassaaž
@@ -445,6 +448,7 @@
 🏃‍➡️	jooksja: suunaga paremale|inimene|jooks|jooksja|jooksuvõistlus|kiire|kiirus|kiirustamine|liikumine|maraton|paremale|suunaga
 🏃‍♀️‍➡️	jooksev naine: suunaga paremale|inimene|jooksev naine|jooksja|maraton|naine|paremale|suunaga|võistlus
 🏃‍♂️‍➡️	jooksev mees: suunaga paremale|jooksev mees|jooksja|maraton|mees|paremale|suunaga|võistlus
+🧑‍🩰	balletitantsija|ballett|tantsija
 💃	tantsiv naine|elegantne|flamenko|inimene|naine|pidulik|salsa|tango|tants|tantsimine
 🕺	tantsiv mees|elegantne|flamenko|mees|naine|pidulik|salsa|tango|tants|tantsimine
 🕴️	hõljuv ülikonnaga mees|äri|hõljuv|inimene|ülikond
@@ -653,6 +657,7 @@
 🐳	vett pritsiv vaal|loom|nägu|ookean|rand|vaal|vesi
 🐋	vaal|loom|ookean|rand
 🐬	delfiin|loib|loom|ookean|rand
+🫍	mõõkvaal|mereline|ookean|vaal
 🦭	hüljes|merilõvi
 🐟	kala|kalad|loom|õhtusöök|sodiaak|tähtkuju
 🐠	troopiline kala|kala|loom|troopiline
@@ -852,6 +857,7 @@
 🧭	kompass|magnetiline|navigeerimine|orienteerumine
 🏔️	lumine mägi|külm|lumi|mägi
 ⛰️	mägi
+🛘	maalihe|katastroof|kivid|laviin|maavärin|mägi|mudalaviin|oht
 🌋	vulkaan|laava|mägi|purse
 🗻	fuji mägi|fuji|mägi
 🏕️	telkimine|telk
@@ -1212,10 +1218,11 @@
 🎧	kõrvaklapid
 📻	raadio|meelelahutus|video
 🎷	saksofon|muusika|pill
+🎺	trompet|muusika|pill
+🪊	tromboon|džäss|instrument|kurb|muusika|puhkpill
 🪗	akordion|instrument|lõõts|muusika|pill
 🎸	kitarr|muusika|pill
 🎹	klahvpill|klaver|muusika|pill
-🎺	trompet|muusika|pill
 🎻	viiul|muusika|pill
 🪕	bandžo|keelpill|muusika
 🥁	trumm|muusika|trummipulgad
@@ -1276,8 +1283,9 @@
 📑	järjehoidjad|järjehoidja|märgis|marker
 🔖	järjehoidja
 🏷️	silt
-💰	rahapaun|dollar|kott|raha|rahakott
 🪙	münt|dollar|euro|hõbe|kuld|metall|raha|rikas|varandus
+💰	rahapaun|dollar|kott|raha|rahakott
+🪎	aardelaegas|auhind|hõbe|juveelid|kalliskivi|kuld|raha|rikkus|saak|väärisesemed
 💴	jeeni rahatäht|jeen|pank|raha|rahatäht|valuuta
 💵	dollari rahatäht|dollar|pank|raha|rahatäht|valuuta
 💶	euro rahatäht|euro|pank|raha|rahatäht|valuuta
