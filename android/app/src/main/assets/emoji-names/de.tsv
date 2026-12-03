@@ -83,6 +83,7 @@
 😯	verdutztes gesicht|erstaunt|gesicht|omg|smiley|sprachlos|verdutzt
 😲	erstauntes gesicht|erstaunt|gesicht|nee|omg|schockiert|smiley|verwundert
 😳	errötetes gesicht mit großen augen|augen|erröten|gesicht|groß|peinlich|rot|scham|schämen|smiley|überrascht|verlegen|wangen
+🫪	verzerrtes gesicht|angst|ängstlich|aufgedunsen|besorgt|panik|panisch|schockiert|überrascht
 🥺	bettelndes gesicht|anflehen|augen|betteln|bettelnd|bitte|bitten|flehend|gesicht|groß|kulleraugen|smiley|traurig|welpenaugen
 🥹	gesicht, das tränen zurückhält|aufgebracht|dankbar|freude|freudentränen|gerührt|gesicht|rührung|smiley|stolz|tränen|weinen|zurückhalten
 😦	entsetztes gesicht|entsetzt|gesicht|mund|offen|schockiert|smiley|verwundert
@@ -156,6 +157,7 @@
 💋	kussabdruck|gefühl|knutsch|kuss|küssen|liebe|lippen|lippenstift|romantisch|sexy
 💯	100 punkte|100|punktestand|volle punktzahl
 💢	ärger|comic|wut
+🫯	kampfwolke|handgemenge|kampf|krawall|prügelei|rauferei|schlägerei|streit|wortgefecht
 💥	zusammenstoß|bombe|boom|comic|explodieren|explosion|kollidieren|kollision|zusammenstoßen
 💫	schwindlig|benommen|benommenheit|comic|komet|stern|sterne|sternschnuppe
 💦	schweißtropfen|comic|feucht|nass|schweiß|schwitzen|trainieren|training|tropfen|wasser
@@ -400,6 +402,7 @@
 🧟‍♂️	männlicher zombie|untoter|wandelnder toter
 🧟‍♀️	weiblicher zombie|untote|wandelnde tote
 🧌	troll|fantasy|gruslig|kobold|märchen|monster|ork|ungeheuer
+🫈	haariges wesen|bigfoot|fabelwesen|gigant|haarig|kryptid|riese|sasquatch|wald|wilder mann|woodwose|yeti
 💆	person, die eine kopfmassage bekommt|behandlung|die eine kopfmassage bekommt|entspannen|kopfmassage|kopfschmerzen|massage|migräne|person|salon|spa|therapie
 💆‍♂️	mann, der eine kopfmassage bekommt|der eine kopfmassage bekommt|entspannen|kopfmassage|kopfschmerzen|mann|massage|salon
 💆‍♀️	frau, die eine kopfmassage bekommt|behandlung|entspannen|entspannend|frau|gesicht|kopf|kopfmassage|kopfschmerzen|kopfweh|lindern|massage|relaxen|salon|spa|therapie|verspannung
@@ -445,6 +448,7 @@
 🏃‍➡️	laufende person: nach rechts|eilig|joggen|laufen|laufende person|läufer|läuferin|marathon|nach|person|rechts|rennen|schnell|sport
 🏃‍♀️‍➡️	laufende frau: nach rechts|athlet|athletin|frau|joggen|joggerin|laufen|laufende frau|läufer|läuferin|marathon|nach|rechts|rennen|renner|rennerin|rennt|schell
 🏃‍♂️‍➡️	laufender mann: nach rechts|joggen|jogger|laufen|laufender mann|marathon|nach|rechts
+🧑‍🩰	balletttänzerin|ballett|tänzerin
 💃	tanzende frau|elegant|festlich|flair|flamenco|frau|salsa|schwung|tango|tanz|tanzen|tänzerin
 🕺	tanzender mann|elegant|festlich|flair|flamenco|mann|salsa|schwung|tango|tanz|tanzen|tänzer
 🕴️	schwebender mann im anzug|anzug|geschäftlich|mann
@@ -653,6 +657,7 @@
 🐳	blasender wal|meer|ozean|tier|wal
 🐋	wal|ozean|tier
 🐬	delfin|meer|ozean|strand|tier
+🫍	orca|meer|meeressäuger|meerestier|orka|ozean|wal
 🦭	seehund|meer|ozean|robbe|seelöwe|tier
 🐟	fisch|aquarium|fische|meehr|sternzeichen|tier|tierkreis
 🐠	tropenfisch|fisch|tier
@@ -852,6 +857,7 @@
 🧭	kompass|himmelsrichtung|magnetisch|navigation|orientierung|richtung|windrose
 🏔️	schneebedeckter berg|berg|gebirge|kalt|schnee
 ⛰️	berg|gebirge
+🛘	erdrutsch|berg|erdbeben|felsen|gefahr|katastrophe|lawine|murenabgang|murgang|schlammlawine
 🌋	vulkan|ausbruch|berg|lava|vulkanausbruch|wetter
 🗻	fuji|berg|vulkan
 🏕️	camping|campen|zelt|zelten
@@ -1212,10 +1218,11 @@
 🎧	kopfhörer|musik|unterhaltung
 📻	radio|musik
 🎷	saxofon|instrument|musik|musikinstrument
+🎺	trompete|instrument|musik|musikinstrument
+🪊	posaune|blasinstrument|blechbläser|blechblasinstrument|instrument|jazz|musik|schieben|traurig|ziehen
 🪗	akkordeon|akkordeons|concertina|harmonika|instrument|musik|musikinstrument|quetschkommode|quetschkommoden|schifferklavier|spielen|ziehharmonika|ziehharmonikas
 🎸	gitarre|instrument|musik|musikinstrument
 🎹	klaviatur|instrument|klavier|musik|musikinstrument|piano|tastatur|tasten
-🎺	trompete|instrument|musik|musikinstrument
 🎻	geige|instrument|musik|musikinstrument|violine
 🪕	banjo|instrument|musik|saiteninstrument|zupfinstrument
 🥁	trommel|drumsticks|instrument|musik|schlägel|sticks|trommelstöcke
@@ -1276,8 +1283,9 @@
 📑	pagemarker|notizen
 🔖	lesezeichen|etikett|lesen
 🏷️	etikett|label|marke
-💰	geldsack|geld|moneten|reich|sack
 🪙	münze|bezahlen|dollar|euro|geld|gold|goldesel|metall|reich|schatz|silber|sparen
+💰	geldsack|geld|moneten|reich|sack
+🪎	schatztruhe|beute|edelstein|geld|gold|juwelen|preis|reichtum|silber|wertgegenstände
 💴	yen-banknote|geld|geldschein|yen
 💵	dollar-banknote|dollar|geld|geldschein|währung
 💶	euro-banknote|euro|euroschein|geld|geldschein

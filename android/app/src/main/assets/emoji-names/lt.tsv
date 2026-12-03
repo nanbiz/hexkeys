@@ -83,6 +83,7 @@
 😯	nuščiuvęs veidas|nuščiuvęs|nustebęs|priblokštas|veidas
 😲	apstulbęs veidas|apstulbęs|priblokštas|veidas|visiškai
 😳	nuraudęs veidas|karšta|nuraudęs|nustebęs|raudonis|veidas
+🫪	ištįsęs veidas|išsipūtęs|nerimas|nustebęs|panika|pažeidžiamas|šokiruotas
 🥺	maldaujantis veidas|gailestingumas|maldavimas|šuniuko akys|veidas
 🥹	ašaras tramdantis veidas|besididžiuojantis|dėkingas|dėkingumas|džiaugsmo ašaros|išdidus|jausmai|liūdesys|liūdnas|miela|nepasiduoti|piktas|prašymas|susižavėjimas|sutrikęs|verkti
 😦	paniuręs išsižiojęs veidas|burna|išsižiojęs|nustebęs|oho|paniuręs|veidas
@@ -156,6 +157,7 @@
 💋	bučinio žymė|bučinys|emocija|lūpos
 💯	šimtas taškų|100|pilnas|rezultatas|šimtas|užtikrintai
 💢	pykčio simbolis|komiksas|piktas|supykęs
+🫯	kovos debesis|diskusijos|ginčas|grumtynės|kova|muštynės|nesutarimas|triukšmas
 💥	susidūrimas|bum|komiksas
 💫	apsvaigęs|komiksas|krentanti žvaigždė|žvaigždė
 💦	prakaito lašeliai|komiksas|lašai|prakaitas|taškymas
@@ -400,6 +402,7 @@
 🧟‍♂️	zombis vyras|nemirtingas|vaikštantis numirėlis
 🧟‍♀️	zombė|nemirtinga|vaikštanti numirėlė
 🧌	trolis|fantazija|pabaisa|pasaka
+🫈	plaukuotas padaras|didžiapėdis|jetis|kriptidas|medinis|milžinas|miškas|plaukuotas
 💆	veido masažas|atsipalaidavimas|atsipalaiduoti|galvos skausmas|įtampa|masažas|masažuojamas žmogus|salonas|spa|terapija|veidas
 💆‍♂️	masažuojama vyro galva|masažas|salonas|veidas|vyras
 💆‍♀️	masažuojama moters galva|masažas|moteris|veidas
@@ -445,6 +448,7 @@
 🏃‍➡️	bėgikas: atsisukęs į dešinę|atbėgu|atsisukęs|bėgantis žmogus|bėgikas|bėgiojimas|dešinę|greitas|greitis|į|lenktynės|maratonas|skubėti
 🏃‍♀️‍➡️	bėganti moteris: atsisukęs į dešinę|atsisukęs|bėganti moteris|bėgimas|dešinę|į|lenktynės|maratonas|moteris|skubėti|sportas
 🏃‍♂️‍➡️	bėgantis vyras: atsisukęs į dešinę|atsisukęs|bėgantis vyras|bėgimas|dešinę|į|lenktynės|maratonas|vyras
+🧑‍🩰	baleto šokėjas|baletas|šokėjas
 💃	šokanti moteris|moteris|šokis|tango
 🕺	šokantis vyras|elegantiškas|flamenko|salsa|šokėja|šokiai|šokti|šventinis|tango
 🕴️	į orą kylantis vyras su kostiumu|kostiumas|sklandantis vyras su kostiumu|verslas|vyras
@@ -653,6 +657,7 @@
 🐳	purškiantis banginis|banginis|gyvūnas|paplūdimys|purkšti|veidas
 🐋	banginis|gyvūnas|paplūdimys|vandenynas
 🐬	delfinas|fliperis|gyvūnas|paplūdimys|vandenynas
+🫍	orka|banginis|jūrinis|vandenynas
 🦭	ruonis|gyvūnas|jūrų liūtas|vandenynas
 🐟	žuvis|gyvūnas|zodiakas|žuvys
 🐠	tropinė žuvis|gyvūnas|tropinė|žuvis
@@ -852,6 +857,7 @@
 🧭	kompasas|kryptis|magnetinis|navigacija|orientacinis
 🏔️	kalnas su snieguota viršūne|kalnas|šaltis|sniegas
 ⛰️	kalnas
+🛘	nuošliauža|kalnas|lavina|nelaimė|pavojus|purvo nuošliauža|uolos|žemės drebėjimas
 🌋	ugnikalnis|gamta|išsiveržimas|kalnas
 🗻	fudžio kalnas|fudžis|gamta|kalnas
 🏕️	stovyklavimas
@@ -1212,10 +1218,11 @@
 🎧	ausinės|garsas
 📻	radijas|pramogos|vaizdo įrašas
 🎷	saksofonas|instrumentas|muzika
+🎺	trimitas|instrumentas|muzika
+🪊	trombonas|džiazas|instrumentas|liūdnas|muzika|pučiamieji
 🪗	akordeonas|armonika|instrumentas|muzika
 🎸	gitara|instrumentas|muzika
 🎹	muzikos klaviatūra|instrumentas|klaviatūra|muzika|pianinas
-🎺	trimitas|instrumentas|muzika
 🎻	smuikas|instrumentas|muzika
 🪕	bandža|instrumentas|muzika|styginis
 🥁	būgnas|lazdelės|muzika
@@ -1276,8 +1283,9 @@
 📑	žymių skirtukai|skirtukai|skirtukas|žyma|žymė|žymeklis
 🔖	žymė|skirtukas|žyma
 🏷️	etiketė
-💰	pinigų maišas|doleris|maišas|pinigai
 🪙	moneta|auksas|lobis|metalas|pinigai|sidabras
+💰	pinigų maišas|doleris|maišas|pinigai
+🪎	lobių skrynia|auksas|brangakmeniai|brangakmenis|grobis|pinigai|prizas|sidabras|turtas|vertingi daiktai
 💴	jenos banknotas|bankas|banknotas|jena|pinigai|valiuta
 💵	dolerio banknotas|bankas|banknotas|doleris|pinigai|valiuta
 💶	euro banknotas|bankas|banknotas|euras|pinigai|valiuta

@@ -83,6 +83,7 @@
 😯	wajah hening|kaget|muka|terdiam|terkejut|wajah
 😲	wajah terpukau|kaget|muka|takjub|terkejut|terpukau|wajah
 😳	wajah tersipu|demam|kagok|malu|muka|tersipu|tidak percaya|wajah
+🫪	wajah syok|cemas|kembung|panik|rentan|syok|terkejut
 🥺	wajah memelas|berkaca-kaca|kasihan|mata besar|mata memelas|memelas|memohon|mohon belas kasihan|muka|sedih|wajah
 🥹	wajah menahan air mata|bangga|berkaca-kaca|haru|kagum|marah|menangis|menolak|sedih|terharu
 😦	wajah mengerutkan kening dengan mulut terbuka|cemberut|kaget|muka|mulut|nganga|simpati|takut|terbuka|terkejut|wajah
@@ -156,6 +157,7 @@
 💋	tanda ciuman|bibir|cium|hati|romantis|seksi
 💯	nilai seratus|100|a+|benar|bercanda|penuh|selamat ultah|seratus|seratus poin|skor sempurna|tentunya
 💢	marah|kesel|komik|ngotot|sebel
+🫯	awan duel|adu jotos|adu mulut|gulat|keributan|ketidaksetujuan|perdebatan|perkelahian
 💥	tabrakan|duar|komik|meledak|meletus|nabrak
 💫	pusing|bintang|bintang jatuh|komik
 💦	keringat|air|ciprat|komik|olah raga
@@ -400,6 +402,7 @@
 🧟‍♂️	zombi pria|mayat berjalan|mayat hidup
 🧟‍♀️	zombi wanita|mayat berjalan|mayat hidup
 🧌	raksasa|dongeng|fantasi|monster
+🫈	makhluk berbulu|berbulu|bigfoot|cryptid|hutan|monster|raksasa|sasquatch|yeti
 💆	pria dipijat|perempuan|pijat|pijit|relaks|rileks|salon|santai|spa|tegang|tenang|terapi|wanita
 💆‍♂️	pria dipijat kepalanya|kepala|laki-laki|lelaki|pijat|relaks|santai
 💆‍♀️	wanita dipijat|kepala|perempuan|pijat
@@ -445,6 +448,7 @@
 🏃‍➡️	orang berlari: menghadap kanan|buru-buru|cepat|kabur|kanan|kejar|lari|marathon|maraton|menghadap|olahraga|orang berlari|pergi
 🏃‍♀️‍➡️	wanita berlari: menghadap kanan|kaki|kanan|lari|menghadap|pelari maraton|pelari wanita|perempuan|tergesa-gesa|wanita|wanita berlari
 🏃‍♂️‍➡️	pria berlari: menghadap kanan|kaki|kanan|laki-laki|lari|menghadap|pria berlari
+🧑‍🩰	penari balet|balet|penari
 💃	wanita menari|dansa|elegan|festival|menari|perempuan|pesta|tari|wanita
 🕺	pria menari|berdansa|dansa|laki-laki|lelaki|menari|penari|pria|tango
 🕴️	pria melayang mengenakan jas|bisnis|jas|laki-laki|lelaki|pebisnis melayang|pria
@@ -653,6 +657,7 @@
 🐳	ikan paus menyembur|binatang|hewan|laut|muka|pantai|paus|samudra|sembur|wajah
 🐋	ikan paus|binatang|hewan|laut|pantai|paus|samudra
 🐬	lumba-lumba|binatang|hewan|laut|pantai|samudra
+🫍	orca|laut|paus|samudra
 🦭	anjing laut|binatang|hewan|laut|samudra|singa
 🐟	ikan|binatang|hewan|makan malam|memancing|pisces|zodiak
 🐠	ikan tropis|binatang|hewan|ikan|tropis
@@ -852,6 +857,7 @@
 🧭	kompas|arah|magnetik|magnetis|navigasi|orientasi|pedoman arah|penunjuk arah
 🏔️	gunung dengan puncak bersalju|dingin|gunung|salju
 ⛰️	gunung
+🛘	longsor|avalans|bahaya|bebatuan|gempa bumi|gunung|longsor lumpur|musibah
 🌋	gunung berapi|alam|erupsi|gunung|gunung api
 🗻	gunung fuji|alam|fuji|gunung
 🏕️	berkemah|kemah|tenda
@@ -1212,10 +1218,11 @@
 🎧	headphone|bunyi|earbud|suara
 📻	radio|hiburan|video
 🎷	saksofon|instrumen|musik
+🎺	trompet|instrumen|musik
+🪊	trombon|alat musik tiup logam|geser|instrumen|jazz|musik|sedih
 🪗	akordeon|alat musik|concertina|instrumen|kotak remas|musik|tuts
 🎸	gitar|instrumen|musik
 🎹	keyboard musik|instrumen|keyboard|musik|piano
-🎺	trompet|instrumen|musik
 🎻	biola|instrumen|musik
 🪕	banjo|musik|senar
 🥁	drum|musik|stik drum
@@ -1276,8 +1283,9 @@
 📑	penanda halaman buku|penanda|penanda halaman|tab|tanda
 🔖	pembatas buku|tanda
 🏷️	label
-💰	kantung uang|bayar|dolar|kantong|kas|pembayaran|uang
 🪙	koin|dinar|dolar|duit|emas|euro|harta karun|kaya|logam|perak|uang
+💰	kantung uang|bayar|dolar|kantong|kas|pembayaran|uang
+🪎	peti harta karun|barang berharga|emas|hadiah|jarahan|kekayaan|perak|permata|uang
 💴	uang kertas yen|bank|kas|mata uang|uang|uang kertas|yen
 💵	uang kertas dolar|bank|dolar|kas|mata uang|uang|uang kertas
 💶	uang kertas euro|duit|eropa|euro|kas|mata uang|mata uang eropa|uang|uang kertas|uang kertas eropa

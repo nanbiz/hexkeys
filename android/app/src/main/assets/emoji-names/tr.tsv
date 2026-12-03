@@ -83,6 +83,7 @@
 😯	şaşkın yüz|şaşırmış|şok olmuş|yüz
 😲	afallamış yüz|afallamış|şaşkın|şoke olmuş|tamamen şoke olmuş|yüz
 😳	kızarmış ve şaşkın yüz|kızarmış|şaşırmış|şaşkınlık içinde|şok|tuhaf|yüz
+🫪	biçimsiz yüz|kaygı|panik|şaşırmış|şaşkın|savunmasız|şişkin
 🥺	yalvaran yüz|acıklı bakışlar|af dilemek|gözleri dolmak|koca göz|lütfen|merhamet|pişmanlık|üzgün|yalvaran gözler|yalvarırım|yüz ifadesi
 🥹	gözleri dolmuş yüz|ağlamaklı|direnme|duygusal|gözyaşı|gurur|ifade|kızgın|mutlu|sevinç gözyaşları|sulugöz|üzgün|yüz ifadesi
 😦	hoşnutsuz yüz|açık ağızlı hoşnutsuz yüz|ağzı açık|boş bulunmuş|hoşnutsuz|korkmuş|yüz
@@ -156,6 +157,7 @@
 💋	öpücük izi|aşk|dudak|dudaklar|öpücük|romantizm|seksi
 💯	yüz puan|100|100 puan|skor|yuz
 💢	öfke simgesi|çizgi roman|duygu|öfke|öfke işareti|öfkeli
+🫯	dövüş bulutu|anlaşmazlık|arbede|çekişme|dövüş|güreş|kavga|tartışma
 💥	çarpışma|bomba|bum|çarpışma işareti|çizgi roman|duygu|patlama
 💫	baş dönmesi|çizgi roman|dilek|duygu|gece|gökyüzü|kayan yıldız|uzay|yıldızlar|yıldızları görme
 💦	ter damlası|çizgi roman|damla|duygu|fışkır|su|ter|terli
@@ -400,6 +402,7 @@
 🧟‍♂️	erkek zombi|hortlak|yürüyen ölü
 🧟‍♀️	kadın zombi|hortlak|yürüyen ölü
 🧌	trol|canavar|dev|fantezi|gerçek dışı|hayali|hulk|ork|peri masalı|yaratık|yeşil dev
+🫈	tüylü yaratık|dev|efsanevi yaratık|koca ayak|orman|tüylü|yeti
 💆	yüz masajı|baş ağrısı|gerginlik|kişi|masaj|masaj yaptıran kişi|rahatlama|salon|spa|terapi
 💆‍♂️	yüz masajı yaptıran erkek|adam|erkek|masaj|yüz
 💆‍♀️	yüz masajı yaptıran kadın|bayan|kadın|masaj|yüz
@@ -445,6 +448,7 @@
 🏃‍➡️	koşan kişi: sağa dönük|acele|çabuk|dönük|hızlı|kişi|koşan kişi|koşu|koşucu|maraton|sağa|spor|vücut|yarış
 🏃‍♀️‍➡️	koşan kadın: sağa dönük|bayan|dönük|kadın|koşan kadın|koşma|maraton|sağa|yarış
 🏃‍♂️‍➡️	koşan erkek: sağa dönük|adam|dönük|erkek|koşan erkek|koşma|maraton|sağa|yarış
+🧑‍🩰	bale dansçısı|bale|dansçı
 💃	dans eden kadın|dans|dansçı|festival|kadın dansçı|kişiler|meslek|tango
 🕺	dans eden adam|adam|dans|meslek
 🕴️	havalanan takım elbiseli adam|erkek|iş|işadamı|takım elbise|yukarıda süzülen takım elbiseli iş adamı
@@ -653,6 +657,7 @@
 🐳	su püskürten balina|balina|deniz|hayvan|mavi balina|okyanus|su püskürten
 🐋	balina|hayvan|okyanus
 🐬	yunus|balık|deniz|hayvan|mavi yunus|okyanus
+🫍	orka|balina|deniz|okyanus
 🦭	fok|ayı balığı|balık|bıyıklı|deniz|deniz aslanı|denizaslanı|fok balığı|hayvan|okyanus
 🐟	balık|burç|deniz|hayvan|mavi balık
 🐠	tropikal balık|balık|hayvan|okyanus
@@ -852,6 +857,7 @@
 🧭	pusula|hedef bulma|kaybolmak|manyetik|navigasyon|oryantiring|yön bulma
 🏔️	karla kaplı dağ|dağ|kar|soğuk|uludağ
 ⛰️	dağ
+🛘	heyelan|çığ|dağ|deprem|felaket|kayalar|taşlar|tehlike|toprak kayması
 🌋	yanardağ|dağ|doğa|volkan|yanardağ patlaması
 🗻	fuji dağı|dağ
 🏕️	kamp|kamp yapma
@@ -1212,10 +1218,11 @@
 🎧	kulaklık|eğlence|müzik
 📻	radyo|video
 🎷	saksafon|alet|müzik|müzik aleti
+🎺	trompet|alet|müzik|müzik aleti
+🪊	trombon|bakır|çalgı|caz|enstrüman|hüzünlü|müzik|sürgü|üzgün
 🪗	akordiyon|akordeon|armonika|çalmak|enstrüman|eşya|körük|müzik|müzik aleti|tuş
 🎸	gitar|alet|elektrik gitar|müzik|müzik aleti
 🎹	müzik klavyesi|alet|klavye|müzik|müzik aleti|piyano
-🎺	trompet|alet|müzik|müzik aleti
 🎻	keman|alet|müzik|müzik aleti
 🪕	banjo|müzik|yaylı
 🥁	davul|bateri|müzik|ramazan davulu|tokmak
@@ -1276,8 +1283,9 @@
 📑	sayfa ayraçları|ayraçlar|işaretçi|sayfa işareti
 🔖	yer işareti|defter|işaret|kitap|not
 🏷️	etiket
-💰	para torbası|çanta|dolar çantası|para|para çuvalı|zengin
 🪙	bozuk para|altın|avro|dolar|gümüş|hazine|jeton|madeni para|metal|para|sikke|zengin
+💰	para torbası|çanta|dolar çantası|para|para çuvalı|zengin
+🪎	hazine sandığı|altın|değerli|ganimet|gümüş|mücevher|ödül|para|zenginlik
 💴	yen banknot|banknot|döviz|para|yen
 💵	dolar banknot|banknot|dolar|döviz|fatura|para
 💶	euro banknot|avro|banknot|döviz|euro|fatura|para

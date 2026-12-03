@@ -83,6 +83,7 @@
 😯	faccina sorpresa|faccina|incredulo|omg|sbalordito|sorpresa|sorpreso|wow
 😲	faccina stupita|cosa?|davvero|faccina|non ci credo|oddio|omg|scioccato|sorpresa|sorpreso|stupito
 😳	faccina imbarazzata|confuso|faccina|faccina arrossata|faccina con guance rosse|faccina con occhi aperti|guance rosse|imbarazzato|occhi
+🫪	faccina stravolta|ansia|panico|scioccato|sconvolto|sorpresa|vulnerabile
 🥺	faccina supplichevole|faccina implorante|faccina sull’orlo delle lacrime|lacrime|occhi da cucciolo|occhioni|per favore|per piacere|supplicare|triste
 🥹	faccina che trattiene le lacrime|ammirazione|faccina con gli occhi umidi|fiero|gioia|gratitudine|grato|imbarazzato|lacrime|orgoglioso|per favore|piangere|resistere|sentimenti|trattenere|triste
 😦	faccina imbronciata con bocca aperta|bocca aperta|corrucciata|male|no|noo|paura|sorpresa|wow
@@ -156,6 +157,7 @@
 💋	impronta della bocca|bacio|labbra|romanticismo|romantico|rossetto|segno delle labbra|sexy
 💯	100 punti|100|cento|d’accordo|massimo|punteggio|punteggio pieno|punti|sicuro|tutto
 💢	rabbia|arrabbiato|emozione|fumetto|simbolo
+🫯	nuvoletta di zuffa|confusione|dibattito|disaccordo|discussione|lotta|rissa|zuffa
 💥	collisione|bomba|boom|emozione|esplodere|esplosione|fumetto|simbolo collisione
 💫	stella con scia|fumetto|stella cadente|vertiginoso|vorticoso
 💦	gocce di sudore|acqua|allenamento|fumetto|gocce|gocciolare|schizzo|sudata|sudato|sudore
@@ -400,6 +402,7 @@
 🧟‍♂️	zombie uomo|morto vivente
 🧟‍♀️	zombie donna|morto vivente
 🧌	troll|fantasia|favola|fiaba|mostro
+🫈	creatura pelosa|bigfoot|criptide|foresta|gigante|peloso|sasquatch|scimmione|yeti
 💆	persona che riceve un massaggio|centro estetico|estetista|faccia|mal di testa|massaggio|massaggio facciale|relax|spa|testa
 💆‍♂️	uomo che riceve un massaggio|centro estetico|mal di testa|massaggio al viso per uomo|persona|relax|spa|tensione|testa|viso
 💆‍♀️	donna che riceve un massaggio|donna|faccia|massaggio|massaggio al viso per donna|viso
@@ -445,6 +448,7 @@
 🏃‍➡️	persona che corre: a destra|a|correre|corsa|destra|di corsa|gara|jogging|maratona|persona|persona che corre|sport
 🏃‍♀️‍➡️	donna che corre: a destra|a|correre|corsa|destra|di corsa|donna|donna che corre|maratona|persona|sport|veloce
 🏃‍♂️‍➡️	uomo che corre: a destra|a|correre|corsa|destra|sport|uomo|uomo che corre
+🧑‍🩰	persona che danza|ballerina|ballerino|balletto
 💃	donna che balla|ballare|ballerina|ballo|donna|flamenco|lavoro|olé|salsa|tango
 🕺	uomo che balla|ballare|ballo|disco|discoteca|lavoro|uomo
 🕴️	uomo con completo che levita|abbigliamento|abito|business man|cravatta|giacca|lavoro|persona|uomo|uomo elegante che levita|vestito elegante
@@ -653,6 +657,7 @@
 🐳	balena che spruzza acqua|animale|animali|balena|balenottera|cetaceo|mare|oceano|spruzzare
 🐋	balena|animale|animali|cetaceo|mare|oceano
 🐬	delfino|animale|cetaceo|mare|oceano|spiaggia
+🫍	orca|animale|cetaceo|marino|oceano
 🦭	foca|animale|leone marino|mare|oceano|otaria
 🐟	pesce|animale|animali|mare|oceano|pesci|segno zodiacale dei pesci
 🐠	pesce tropicale|animale|animali|mare|oceano|pesce
@@ -852,6 +857,7 @@
 🧭	bussola|direzione|magnetica|navigazione|orientamento
 🏔️	montagna innevata|cima|ghiacciaio|inverno|montagna|paesaggio
 ⛰️	montagna|arrampicata|cima|vetta
+🛘	frana|disastro|montagna|pericolo|rocce|smottamento|terremoto|valanga
 🌋	vulcano|eruzione|etna|lava|natura|vesuvio|vulcano in eruzione
 🗻	monte fuji|fuji|giappone|montagna|monte|natura|paesaggio
 🏕️	campeggio|lago|montagna|tenda|vacanza
@@ -1212,10 +1218,11 @@
 🎧	cuffie|ascoltare|auricolari|intrattenimento|musica|suono
 📻	radio|ascoltare|ascoltare la radio|musica|stazioni radio
 🎷	sassofono|blues|jazz|musica|sax|strumento|strumento musicale|suonare
+🎺	tromba|band|banda|blues|concerto|gruppo|jazz|musica|strumento|strumento musicale|trombone
+🪊	trombone|coulisse|jazz|musica|ottone|strumento|tiro
 🪗	fisarmonica|concertina|musica|organetto|strumento musicale
 🎸	chitarra|band|basso|corde|elettrica|musica|rock|strumento|strumento musicale|suonare
 🎹	piano|classica|comporre|jazz|musica|pianoforte|strumento|strumento musicale|suonare|tastiera
-🎺	tromba|band|banda|blues|concerto|gruppo|jazz|musica|strumento|strumento musicale|trombone
 🎻	violino|musica|orchestra|strumento|strumento musicale|suonare
 🪕	banjo|musica|strumento a corde
 🥁	tamburo|bacchette|banda|musica|percussioni|tamburello
@@ -1276,8 +1283,9 @@
 📑	etichette segnalibro|linguette|segnalibro|ufficio
 🔖	segnalibro|etichetta|leggere|lettura|libro
 🏷️	etichetta|identificativo|prezzo|talloncino
-💰	sacco di soldi|banca|borsa|contanti|denaro|dollari|oro|pagare|ricchezza|ricco|sacco per soldi|soldi|tesoro
 🪙	moneta|argento|denaro|dollaro|euro|metallo|oro|ricco|soldi|tesoro
+💰	sacco di soldi|banca|borsa|contanti|denaro|dollari|oro|pagare|ricchezza|ricco|sacco per soldi|soldi|tesoro
+🪎	forziere|argento|bottino|denaro|gemme|gioielli|oro|premio|ricchezza|valori
 💴	banconota yen|banca|banconota|denaro|giappone|soldi|valuta|yen
 💵	banconota dollaro|banca|banconota|banconote|contanti|denaro|dollaro|moneta|soldi|valuta
 💶	banconota euro|banca|banconota|cash|crisi|denaro|euro|millionario|soldi|valuta

@@ -83,6 +83,7 @@
 😯	straoiseog ina tost|gbdo|ionadh|iontas|straoiseog thostach
 😲	straoiseog iontais|a dhia|aghaidh|ar fad|costas|ionadh|iontas|ná habair|ní hea|stangadh
 😳	straoiseog dhearg|aghaidh dhearg|aghaidh lasta|ionadh|mearbhall|te|teas|tógtha|trí chéile
+🫪	aghaidh anchumtha|imní|iontas|leochaileach|scaoll|séidte|stangadh
 🥺	straoiseog impíoch|ag impí|aghaidh|brónach|impí|impigh|le do thoil|súile coileáin|súile móra|trócaire
 🥹	straoiseog ag coinneáil siar na deora|á|deora áthais|led thoil
 😦	straoiseag ghruama le béal oscailte|aghaidh|ar oscailt|béal|grainc|iontas|púic|straoiseog ghruama le béal oscailte
@@ -156,6 +157,7 @@
 💋	marc póg|beola|croí|póg|póga
 💯	scór iomlán|100|100 pointe|a+|céad|cinnte|fíor|fírinne|go soiléir|iomlán|lán
 💢	siombail feirge|ar buile|fearg|feargach|greannán|siombail|suaite
+🫯	scamall troda|argóint|bruíon|coraíocht|díospóid|easaontas|scliúchas|troid
 💥	pléasc|buama|plab|pléascadh|pléascán|torann
 💫	meadhrán|mearbhall|réalta reatha|réaltaí
 💦	broainíní allais|aclaíocht a dhéanamh|allas|braoiníní|braoiníní allais|braonta|stealladh|uisce
@@ -400,6 +402,7 @@
 🧟‍♂️	zombaí fireann|apacailipsis|fear|marbh|neamh-mharbh|oíche shamhna|scanrúil|uafás|zombaí
 🧟‍♀️	zombaí baineann|apacailipsis|bean|marbh|neamh-mharbh|oíche shamhna|scanrúil|uafás|zombaí
 🧌	troll|arracht|trolláil
+🫈	neach gruagach|arracht|clúmhach|fathach|fear fiáin|foraois|gruagach|sasquatch|yeti
 💆	duine ag fáil suathaireachta|aghaidh|cóireáil|scíth|spá|suaimhneas|suathaireacht|suathaireacht aghaidhe|teannas|teiripe|tinneas cinn
 💆‍♂️	fear ag fáil suathaireachta|aghaidh|fear|fear ag fáil suathaireacht|fear ag fáil suathaireacht ina aghaidh|fearann|salón|scíth|suaimhnigh|suathaireacht|teachtaireacht|teannas|tinneas cinn
 💆‍♀️	bean ag fáil suathaireachta|aghaidh|bean|cóireáil|fáil|salón|scíth|spá|suaimhneach|suaimhnigh|suathaireacht|teannas|teiripe|tinneas cinn
@@ -445,6 +448,7 @@
 🏃‍➡️	reathaí: aghaidh ar dheis|ag rith|aghaidh|ar|déan deifir|dheis|duine ag rith|gasta|luas|maratón|rása|reathaí|spórt
 🏃‍♀️‍➡️	bean ag rith: aghaidh ar dheis|aghaidh|ar|bean|bog|brostaigh|deifir|dheis|luas|maratón|rás|rásáil|rith|sciobtha|tapa
 🏃‍♂️‍➡️	fear ag rith: aghaidh ar dheis|aghaidh|ar|bog|brostaigh|deifir|dheis|fear|luas|maratón|rás|rásáil|rith|sciobtha|tapa
+🧑‍🩰	damhsóir bailé|bailé|damhsóir
 💃	bean ag damhsa|damhsa|damhsóir|flamenco|salsa|tangó
 🕺	fear ag damhsa|bean|damhsa|damhsóir|flamenco|rince|salsa|tango
 🕴️	fear i gculaith gnó ar eadarbhuas|ar eadarbhuas|culaith|duine|gnó
@@ -653,6 +657,7 @@
 🐳	míol mór ag séideadh|aghaidh|ainmhí|míol mór|séideadh
 🐋	míol mór|aigéan|ainmhí|trá
 🐬	deilf|aigéan|ainmhí|lapa|trá
+🫍	cráin dhubh|aigéan|mara|míol mór
 🦭	rón|ainmhí|mór-rón
 🐟	iasc|ainmhí|na héisc|stoidiaca
 🐠	iasc teochreasa|ainmhí|éisc|iasc|teochriosach
@@ -852,6 +857,7 @@
 🧭	compás|adhmainteach|loingseoireacht|maighnéadach|treo|treodóireacht
 🏔️	sliabh le sneachta|beann|fuar|sliabh|sliabh faoi bhrat sneachta|sneachta
 ⛰️	sliabh|cnoc|sléibhte
+🛘	sciorradh talún|anachain|carraigeacha|contúirt|crith talún|maidhm shléibhe|sciorradh láibe|sliabh
 🌋	bolcán|brúchtadh bolcáin|nádúr|sliabh
 🗻	sliabh fuji|dúlra|fuji|nádúr|sliabh
 🏕️	ag campáil|campáil
@@ -1212,10 +1218,11 @@
 🎧	cluasáin|ceol|cluasán|cluasán bachlóige|fuaim
 📻	raidió|físeán|siamsaíocht
 🎷	sacsafón|ceol|uirlis
+🎺	trumpa|ceol|gléas ceoil|stoc|uirlis|uirlis cheoil
+🪊	trombón|brónach|ceol|prás|sleamhnaigh|sleamhnú|snagcheol|uirlis
 🪗	bosca ceoil|uirlis cheoil
 🎸	giotár|ceol|stratocaster|uirlis
 🎹	pianó|ceoil|ceol|méarchlár|uirlis
-🎺	trumpa|ceol|gléas ceoil|stoc|uirlis|uirlis cheoil
 🎻	veidhlín|ceol|fidil|uirlis
 🪕	bainseó|ceol|téadach
 🥁	druma|ceol|drumaí|rac-cheol
@@ -1276,8 +1283,9 @@
 📑	clibeanna leabharmhairc|leabharmharc|leabharmharcanna|marcáil|táib
 🔖	leabharmharc|marc
 🏷️	lipéad|lipéid
-💰	mála airgead|airgead|airgead tirim|banc|billiún|bua|dollar|geall|íocaíocht|íoctha|mála|mála airgid|milliún|saibhir
 🪙	bonn|airgead|airgeadra|miotal|ór|órga|sóinseáil|stórchiste
+💰	mála airgead|airgead|airgead tirim|banc|billiún|bua|dollar|geall|íocaíocht|íoctha|mála|mála airgid|milliún|saibhir
+🪎	cófra taisce|airgead|creach|duais|earraí luachmhara|ór|saibhreas|seoda|seoid
 💴	nóta bainc yen|airgead|airgeadra|nóta bainc|nóta yen|yen
 💵	nóta bainc dollair|airgead|airgeadra|banc|dollar|nóta bainc|nóta dollair
 💶	nóta bainc euro|100|airgead|airgeadra|banc|euro|nóta|nóta bainc|saibhir

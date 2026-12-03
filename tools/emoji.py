@@ -12,8 +12,8 @@ import re
 import sys
 import urllib.request
 
-VERSION = "16.0"
-URL = f"https://unicode.org/Public/emoji/{VERSION}/emoji-test.txt"
+VERSION = "17.0.0"
+URL = f"https://unicode.org/Public/{VERSION}/emoji/emoji-test.txt"
 
 # Skin tones; emoji carrying one are variants of the plain emoji.
 TONES = {chr(c) for c in range(0x1F3FB, 0x1F400)}

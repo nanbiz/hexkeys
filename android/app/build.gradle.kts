@@ -60,9 +60,10 @@ android {
 // The core, built from the Rust workspace rather than committed: a checked-in
 // .so drifts the moment the crate changes.
 val cargoNdk by tasks.registering(Exec::class) {
-    val sdk = System.getenv("ANDROID_HOME") ?: System.getenv("ANDROID_SDK_ROOT")
     workingDir = rootProject.file("..")
-    val ndk = "$sdk/ndk/27.0.12077973"
+    // The NDK the Android plugin resolves from sdk.dir or the environment and
+    // ndkVersion, so a shell without ANDROID_HOME (a build over ssh) finds it too.
+    val ndk = androidComponents.sdkComponents.ndkDirectory.get().asFile.absolutePath
     environment("ANDROID_NDK_HOME", ndk)
     commandLine(
         "cargo", "ndk",

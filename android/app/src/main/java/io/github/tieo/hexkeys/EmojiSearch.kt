@@ -1,6 +1,7 @@
 package io.github.tieo.hexkeys
 
 import android.content.Context
+import android.graphics.Paint
 import java.text.Normalizer
 
 /**
@@ -17,8 +18,11 @@ class EmojiSearch(context: Context) {
     private val entries: List<Pair<String, List<String>>>
 
     init {
+        // Only emoji the phone's font draws, as in the panel: newer ones show as empty boxes elsewhere.
+        val paint = Paint()
         val order = context.assets.open("emoji.tsv").bufferedReader().readLines()
             .flatMap { line -> line.split('\t').getOrNull(1)?.split(' ').orEmpty() }
+            .filter { paint.hasGlyph(it) }
         val names = LinkedHashMap<String, MutableList<String>>()
         for (emoji in order) names[emoji] = mutableListOf()
         val available = context.assets.list("emoji-names").orEmpty().toSet()
@@ -33,24 +37,33 @@ class EmojiSearch(context: Context) {
         entries = names.entries.filter { it.value.isNotEmpty() }.map { it.key to it.value.distinct() }
     }
 
-    /** The emoji `query` names, best first, at most `limit`. */
+    /**
+     * The emoji `query` names, best first, at most `limit`. Emoji that match
+     * only some of its words follow those that match all, the most matched
+     * first, so a query with a word no name has ("wide eyes") still finds
+     * the emoji the other words name.
+     */
     fun find(query: String, limit: Int = 48): List<String> {
         val words = fold(query).split(' ').filter { it.isNotEmpty() }
         if (words.isEmpty()) return emptyList()
         val whole = words.joinToString(" ")
         return entries.mapNotNull { (emoji, names) ->
-            val matches = words.all { word -> names.any { name -> startsWord(name, word) } }
-            if (!matches) return@mapNotNull null
+            val matched = words.count { word -> names.any { name -> startsWord(name, word) } }
+            if (matched == 0) return@mapNotNull null
             val rank = when {
                 names.first().startsWith(whole) -> 0
                 names.any { it.startsWith(whole) } -> 1
                 else -> 2
             }
-            rank to emoji
-        }.sortedBy { it.first }.take(limit).map { it.second }
+            Triple(words.size - matched, rank, emoji)
+        }.sortedWith(compareBy({ it.first }, { it.second })).take(limit).map { it.third }
     }
 
-    private fun startsWord(name: String, word: String): Boolean {
+    /** Whether `word` starts a word of `name`; a plural also matches its singular, so "eyes" finds "eye". */
+    private fun startsWord(name: String, word: String): Boolean =
+        startsAnyWord(name, word) || word.length > 3 && word.endsWith('s') && startsAnyWord(name, word.dropLast(1))
+
+    private fun startsAnyWord(name: String, word: String): Boolean {
         var at = name.indexOf(word)
         while (at >= 0) {
             if (at == 0 || !name[at - 1].isLetterOrDigit()) return true

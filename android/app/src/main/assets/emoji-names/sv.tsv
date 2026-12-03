@@ -83,6 +83,7 @@
 😯	hyssjat ansikte|ansikte|gapar|hyssjad|överraskad|stum
 😲	chockat ansikte|ansikte|chockad|förvånad|inte|otroligt|sant
 😳	rodnande ansikte|ansikte|generad|omtumlad|pinsamt|rodnar|skäms
+🫪	ansikte i närbild|chockad|förstoppad|orolig|överraskad|panik|rädd|vettskrämd
 🥺	bönfallande ansikte|ansikte|bönfallande|hundögon|ledsen|nåd|snälla|tigga|varför
 🥹	ansikte som håller tillbaka tårarna|ansikte|glädjetårar|gråter|känslosam|ledsen|ögon|stolt|tårar|tårfyllda
 😦	ogillande ansikte med öppen mun|ansikte|bister|mun|oförstående|ogillande|öppen|rädd|vad
@@ -156,6 +157,7 @@
 💋	läppavtryck|kärlek|kyssmärke|läppar
 💯	100 poäng|full pott
 💢	symbol för ilska|arg|ilska|symbol
+🫯	slagsmål|bråk|brottas|fajt|fajtas|fight|slåss|våld
 💥	explosion|kollision|serietidning|smäll
 💫	omtumlad|serietidning|stjärna|stjärnfall|yr
 💦	stänkande svett|droppar|serietidning|stänkande|svettig
@@ -400,6 +402,7 @@
 🧟‍♂️	manlig zombie|levande död|odöd|vandöd
 🧟‍♀️	kvinnlig zombie|levande död|odöd|vandöd
 🧌	troll|fantasy|monster|saga|sägen
+🫈	hårig varelse|bigfoot|hårig|jätte|sasquatch|yeti
 💆	person som blir masserad|ansiktsmassage|behandling|kvinna som blir masserad|massage
 💆‍♂️	man som blir masserad|avslappning|huvudmassage|man|man som får massage|massage
 💆‍♀️	kvinna som blir masserad|avslappning|huvudmassage|kvinna|kvinna som får massage|massage
@@ -445,6 +448,7 @@
 🏃‍➡️	person som springer: åt höger|åt|höger|löpare|löpning|maraton|person som löper|person som springer
 🏃‍♀️‍➡️	kvinna som springer: åt höger|åt|höger|jogga|kvinna|kvinna som springer|kvinna springer|löpa
 🏃‍♂️‍➡️	man som springer: åt höger|åt|höger|jogga|löpa|man|man som springer|man springer
+🧑‍🩰	balettdansare|balett|ballerina|dansare
 💃	dansande kvinna|dans|människor
 🕺	dansande man|dans|man
 🕴️	svävande man i kostym|kostym|människor|svävar
@@ -653,6 +657,7 @@
 🐳	val som sprutar vatten|djur|val|vatten
 🐋	val|djur
 🐬	delfin|djur
+🫍	späckhuggare|hav|ocean|val
 🦭	säl|sjölejon
 🐟	fisk|fiskarna|stjärntecken
 🐠	tropisk fisk|djur|fisk|tropisk
@@ -852,6 +857,7 @@
 🧭	kompass|magnetisk|navigation|orientering
 🏔️	snöklätt berg|berg|kallt|snö|snöklädda berg
 ⛰️	berg
+🛘	jordskred|berg|fallande|fara|ras|stenar
 🌋	vulkan|vulkanutbrott
 🗻	fuji|berg
 🏕️	camping|tält
@@ -1212,10 +1218,11 @@
 🎧	hörlur|musik
 📻	radio|video
 🎷	saxofon|musik|musikinstrument
+🎺	trumpet|musik|musikinstrument
+🪊	trombon|bleckblås|instrument|jazz|musik|sorgen
 🪗	dragspel|ackordeon|dragharmonika
 🎸	gitarr|elgitarr|musik|musikinstrument
 🎹	klaviatur|musik|musikinstrument|piano
-🎺	trumpet|musik|musikinstrument
 🎻	fiol|fiol med stråke|musik|musikinstrument|violin
 🪕	banjo|musik|sträng
 🥁	trumma|musik|trumma med trumpinnar|trumpinnar
@@ -1276,8 +1283,9 @@
 📑	bokmärkesflikar|bokmärken|flikar|markörer
 🔖	bokmärke|märke
 🏷️	etikett
-💰	pengapåse|pengar|säck
 🪙	mynt|guld|pengar|silver|skatt
+💰	pengapåse|pengar|säck
+🪎	skattkista|ädelstenar|guld|pengar|pris|rikedom
 💴	yensedel|pengar|sedel|yen
 💵	dollarsedel|dollar|pengar|sedel
 💶	eurosedel|euro|pengar|sedel

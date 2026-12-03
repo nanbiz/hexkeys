@@ -83,6 +83,7 @@
 😯	hushed face|epic|face|hushed|omg|stunned|surprised|whoa|woah
 😲	astonished face|astonished|cost|face|no|omg|shocked|totally|way
 😳	flushed face|amazed|awkward|crazy|dazed|dead|disbelief|embarrassed|face|flushed|geez|heat|hot|impressed|jeez|what|wow
+🫪	distorted face|anxiety|bloated|panic|shocked|surprised|vulnerable
 🥺	pleading face|begging|big|eyes|face|mercy|not|pleading|please|pretty|puppy|sad|why
 🥹	face holding back tears|admiration|aww|back|cry|embarrassed|face|feelings|grateful|gratitude|holding|joy|please|proud|resist|sad|tears
 😦	frowning face with open mouth|caught|face|frown|frowning|guard|mouth|open|scared|scary|surprise|what|wow
@@ -156,6 +157,7 @@
 💋	kiss mark|dating|emotion|heart|kiss|kissing|lips|mark|romance|sexy
 💯	hundred points|100|a+|agree|clearly|definitely|faithful|fleek|full|hundred|keep|perfect|point|score|true|truth|yup
 💢	anger symbol|anger|angry|comic|mad|symbol|upset
+🫯	fight cloud|argument|brawl|debate|disagreement|fight|ruckus|wrestle
 💥	collision|bomb|boom|collide|comic|explode
 💫	dizzy|comic|shining|shooting|star|stars
 💦	sweat droplets|comic|drip|droplet|droplets|drops|splashing|squirt|sweat|water|wet|work|workout
@@ -400,6 +402,7 @@
 🧟‍♂️	man zombie|apocalypse|dead|halloween|horror|man|scary|undead|walking|zombie
 🧟‍♀️	woman zombie|apocalypse|dead|halloween|horror|scary|undead|walking|woman|zombie
 🧌	troll|fairy|fantasy|monster|tale|trolling
+🫈	hairy creature|bigfoot|cryptid|forest|giant|hairy|sasquatch|woodwose|yeti
 💆	person getting massage|face|getting|headache|massage|person|relax|relaxing|salon|soothe|spa|tension|therapy|treatment
 💆‍♂️	man getting massage|face|getting|headache|man|massage|relax|relaxing|salon|soothe|spa|tension|therapy|treatment
 💆‍♀️	woman getting massage|face|getting|headache|massage|relax|relaxing|salon|soothe|spa|tension|therapy|treatment|woman
@@ -445,6 +448,7 @@
 🏃‍➡️	person running: facing right|facing|fast|hurry|marathon|move|person|quick|race|racing|right|run|rush|speed
 🏃‍♀️‍➡️	woman running: facing right|facing|fast|hurry|marathon|move|quick|race|racing|right|run|rush|speed|woman
 🏃‍♂️‍➡️	man running: facing right|facing|fast|hurry|man|marathon|move|quick|race|racing|right|run|rush|speed
+🧑‍🩰	ballet dancer|ballet|dancer
 💃	woman dancing|dance|dancer|dancing|elegant|festive|flair|flamenco|groove|let’s|salsa|tango|woman
 🕺	man dancing|dance|dancer|dancing|elegant|festive|flair|flamenco|groove|let’s|man|salsa|tango
 🕴️	person in suit levitating|business|levitating|person|suit
@@ -653,6 +657,7 @@
 🐳	spouting whale|animal|beach|face|ocean|spouting|whale
 🐋	whale|animal|beach|ocean
 🐬	dolphin|animal|beach|flipper|ocean
+🫍	orca|marine|ocean|whale
 🦭	seal|animal|lion|ocean|sea
 🐟	fish|animal|dinner|fishes|fishing|pisces|zodiac
 🐠	tropical fish|animal|fish|fishes|tropical
@@ -852,6 +857,7 @@
 🧭	compass|direction|magnetic|navigation|orienteering
 🏔️	snow-capped mountain|cold|mountain|snow|snow-capped
 ⛰️	mountain
+🛘	landslide|avalanche|danger|disaster|earthquake|mountain|mudslide|rocks
 🌋	volcano|eruption|mountain|nature
 🗻	mount fuji|fuji|mount|mountain|nature
 🏕️	camping
@@ -1212,10 +1218,11 @@
 🎧	headphone|earbud|sound
 📻	radio|entertainment|tbt|video
 🎷	saxophone|instrument|music|sax
+🎺	trumpet|instrument|music
+🪊	trombone|brass|instrument|jazz|music|sad|slide
 🪗	accordion|box|concertina|instrument|music|squeeze|squeezebox
 🎸	guitar|instrument|music|strat
 🎹	musical keyboard|instrument|keyboard|music|musical|piano
-🎺	trumpet|instrument|music
 🎻	violin|instrument|music
 🪕	banjo|music|stringed
 🥁	drum|drumsticks|music
@@ -1276,8 +1283,9 @@
 📑	bookmark tabs|bookmark|mark|marker|tabs
 🔖	bookmark|mark
 🏷️	label|tag
-💰	money bag|bag|bank|bet|billion|cash|cost|dollar|gold|million|money|moneybag|paid|paying|pot|rich|win
 🪙	coin|dollar|euro|gold|metal|money|rich|silver|treasure
+💰	money bag|bag|bank|bet|billion|cash|cost|dollar|gold|million|money|moneybag|paid|paying|pot|rich|win
+🪎	treasure chest|gem|gold|jewels|loot|money|prize|silver|valuables|wealth
 💴	yen banknote|bank|banknote|bill|currency|money|note|yen
 💵	dollar banknote|bank|banknote|bill|currency|dollar|money|note
 💶	euro banknote|100|bank|banknote|bill|currency|euro|money|note|rich

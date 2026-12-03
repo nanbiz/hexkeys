@@ -83,6 +83,7 @@
 😯	järkyttynyt|naama|sanaton|yllättynyt
 😲	ällistynyt|ihmetys|järkyttynyt|naama|tosi
 😳	punastunut naama|naama|punastunut|tyrmistynyt|vau
+🫪	vääristyneet kasvot|ahdistus|haavoittuvainen|järkyttynyt|paniikki|turvonnut|yllättynyt
 🥺	anova|koiranpentuilme|sääli
 🥹	kyyneliä pidättelevä naama|hämmentynyt|itku|kiitollinen|pidätellä itkua|surullinen|tunteellinen|tunteet|vihainen|ylpeä
 😦	surullinen ja suu auki|auki|naama|surullinen|suu
@@ -156,6 +157,7 @@
 💋	huulipunajälki|huulet|jälki|pusu
 💯	sata pistettä|100|pisteet|täydet
 💢	viha|pettynyt|sarjakuva|vihainen
+🫯	tappelupilvi|argumentti|erimielisyys|metakka|nujakka|paini|tappelu|väittely
 💥	törmäys|pum|sarjakuva
 💫	pyörryttävä|sarjakuva|tähti
 💦	hikipisarat|hiki|sarjakuva|vesi
@@ -400,6 +402,7 @@
 🧟‍♂️	mieszombi|elävä kuollut|tahdoton|voodoo|zombie
 🧟‍♀️	naiszombi|elävä kuollut|tahdoton|voodoo|zombie
 🧌	trolli|fantasia|hirviö|mörkö|mörökölli|peikko|rölli|satuolento|trollata
+🫈	karvainen otus|isojalka|jätti|karvainen|kryptidi|lumimies|metsä|sasquatch|villi-ihminen
 💆	hieronta|henkilö|hieroja|kasvot|pääkipu|salonki
 💆‍♂️	hieronnassa oleva mies|hieronta|mies|pääkipu|rentoutuminen|salonki
 💆‍♀️	hieronnassa oleva nainen|hieronta|nainen
@@ -445,6 +448,7 @@
 🏃‍➡️	juoksija: kohti oikeaa|juokseminen|kohti|maratoni|oikeaa|urheilu
 🏃‍♀️‍➡️	juokseva nainen: kohti oikeaa|juokseminen|juoksija|kohti|lenkki|nainen|oikeaa|urheilu
 🏃‍♂️‍➡️	juokseva mies: kohti oikeaa|juokseminen|juokseva mies|juoksija|kohti|lenkki|mies|oikeaa
+🧑‍🩰	balettitanssija|baletti|tanssija
 💃	tanssiva nainen|juhlat|nainen|salsa|tanssi|tanssija
 🕺	tanssiva mies|mies|mies tanssii|salsa|tango|tanssi
 🕴️	levitoiva mies puvussa|bisnes|mies|puku
@@ -653,6 +657,7 @@
 🐳	suihkuttava valas|naama|suihkuttaa|valas|valtameri|vesi
 🐋	valas|eläin|valtameri
 🐬	delfiini|eläin|flipper|meri|pyöriäinen
+🫍	miekkavalas|merellinen|meri|valas
 🦭	hylje|eläin|meri|merileijona
 🐟	kala|horoskooppi|horoskooppimerkki|kalat
 🐠	trooppinen kala|kala|trooppinen
@@ -852,6 +857,7 @@
 🧭	kompassi|magneettinen|navigointi|suunnistus
 🏔️	lumihuippuinen vuori|kylmä|lumi|vuori
 ⛰️	vuori|vuoristo
+🛘	maanvyörymä|kivet|maanjäristys|mutavyöry|onnettomuus|vaara|vuori|vyöry
 🌋	tulivuori|sää|tulivuorenpurkaus|vuori
 🗻	fuji-vuori|fuji|vuori
 🏕️	telttailu|leiri|leirintäalue|teltta
@@ -1212,10 +1218,11 @@
 🎧	kuuloke|korvanappi|nappi|nappikuuloke
 📻	radio|vastaanotin|viihde
 🎷	saksofoni|instrumentti|musiikki
+🎺	trumpetti|instrumentti|musiikki|torvi
+🪊	pasuuna|instrumentti|jazz|liukua|musiikki|surullinen|vaski
 🪗	harmonikka|haitari|hanuri
 🎸	kitara|instrumentti|musiikki
 🎹	koskettimet|instrumentti|musiikki|piano|syntikka
-🎺	trumpetti|instrumentti|musiikki|torvi
 🎻	viulu|instrumentti|jousi|musiikki
 🪕	banjo|kielisoitin|musiikki
 🥁	rumpu|musiikki|rumpukapula
@@ -1276,8 +1283,9 @@
 📑	kirjanmerkkivälilehdet|kirjanmerkki|merkki|välilehti
 🔖	kirjanmerkki|merkki
 🏷️	lappu|etiketti|kortti|lipuke
-💰	rahasäkki|raha|rahapussi|säkki
 🪙	kolikko|aarre|hopea|kulta|metalli|raha
+💰	rahasäkki|raha|rahapussi|säkki
+🪎	aarrearkku|arvoesineet|hopea|jalokivi|korut|kulta|palkinto|raha|ryöstösaalis|vauraus
 💴	yen-seteli|pankki|raha|seteli|valuutta|yen
 💵	dollariseteli|dollari|pankki|raha|seteli|valuutta
 💶	euroseteli|euro|pankki|raha|seteli|valuutta

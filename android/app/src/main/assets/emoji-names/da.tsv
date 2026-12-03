@@ -83,6 +83,7 @@
 😯	tavst ansigt|ansigt|forbavset|overrasket|stille ansigt
 😲	overrasket ansigt|åh nej|chokeret|omg|wow
 😳	rødmende ansigt|omtumlet|ør|røde kinder|rødme
+🫪	forvrænget ansigt|ængstelig|angst|chokeret|oppustet|overrasket|panik|sårbar
 🥺	bønfaldende ansigt|ansigt|barmhjertighed|bede|hundeøjne|trygle
 🥹	ansigt, der holder tårer tilbage|ansigt|beundre|beundring|flov|følelser|glædestårer|græde|ked af det|modstå|nårh|pinligt|så er du sød|stolt|taknemmelig|taknemmelighed|trist|tristhed
 😦	måbende ansigt med åben mund|åben mund|ansigt|overrasket
@@ -156,6 +157,7 @@
 💋	læbeaftryk|kys|læber|romantik|sexy
 💯	100 point|100|alle rigtige|hundrede|perfekt|point|rigtigt
 💢	vrede|følelse|tegn for vrede
+🫯	slagsmålssky|debat|kamp|rabalder|skænderi|slagsmål|uenighed|vrede
 💥	kollision|bombe|eksplosion|følelser|kollisionstegn
 💫	svimmel|følelser|se stjerner|stjerneskud
 💦	sveddråber|dråber|følelser|sved|vanddråber
@@ -400,6 +402,7 @@
 🧟‍♂️	mandlig zombie|levende død|mand
 🧟‍♀️	kvindelig zombie|kvinde|levende død
 🧌	trold|eventyr|fantasy|monster|provokation|provokere|troll|troller|trolling
+🫈	behåret væsen|behåret|bigfoot|kæmpe|sasquatch|skov|skovmand|vildmand|woodwose|yeti
 💆	ansigtsmassage|afslapning|afslappende|ansigt|behandling|hovedpine|lindre|massage|person får massage|salon|slapper af|spa|spændinger|terapi|wellness
 💆‍♂️	mand får ansigtsmassage|ansigt|mand|massage
 💆‍♀️	kvinde får ansigtsmassage|ansigt|kvinde|massage
@@ -445,6 +448,7 @@
 🏃‍➡️	løber: mod højre|bevægelse|bevæger|er på vej|hastighed|højre|hurtig|hurtigt|kommer nu|løb|løbende person|løber|løbetræning|maraton|mod|skynd dig|sport|tempo
 🏃‍♀️‍➡️	kvinde løber: mod højre|højre|kvinde|kvinde løber|løb|løbetræning|løbetur|maraton|mod
 🏃‍♂️‍➡️	mand løber: mod højre|højre|løb|løbetræning|løbetur|mand|mand løber|maraton|mod
+🧑‍🩰	balletdanser|ballet|danser
 💃	danser|dans|fest|flamenco|kvinde|salsa|tango
 🕺	dansende mand|dans|danser|mand
 🕴️	svævende forretningsmand|forretning|forretningsmand|jakkesæt|mand
@@ -653,6 +657,7 @@
 🐳	hval med vandsprøjt|blåhval|dyr|hav|hval|ocean|vandsprøjt
 🐋	hval|dyr
 🐬	delfin|dyr
+🫍	spækhugger|hav|hval|marine
 🦭	sæl|dyr|hav|ocean|søløve
 🐟	fisk|dyr
 🐠	tropisk fisk|dyr|fisk
@@ -852,6 +857,7 @@
 🧭	kompas|magnetisk|navigation|orientering|verdenshjørne
 🏔️	sneklædt bjerg|bjerg|koldt|sne|tinde
 ⛰️	bjerg
+🛘	jordskred|bjerg|fare|jordskælv|katastrofe|klipper|lavine|mudderskred|sten|ulykke
 🌋	vulkan|vulkanudbrud
 🗻	fuji-bjerget|bjerg|fuji
 🏕️	camping|telt
@@ -1212,10 +1218,11 @@
 🎧	hovedtelefon|høretelefon|lyd|lytte|musik
 📻	radio|æteren
 🎷	saxofon|instrument|musik|musikinstrument|sax
+🎺	trompet|instrument|musik|musikinstrument
+🪊	basun|instrument|jazz|messing|musik|sørgmodig|trækbasun
 🪗	akkordeon|bandoneon|harmonika|koncertina|musette|musik
 🎸	guitar|elektrisk guitar|elguitar|instrument|musik|musikinstrument|strengeinstrument
 🎹	klaver|instrument|keyboard|musik|musikinstrument
-🎺	trompet|instrument|musik|musikinstrument
 🎻	violin|instrument|musik|musikinstrument|strengeinstrument
 🪕	banjo|musik|strengeinstrument
 🥁	tromme|musik|rytme|trommestikker
@@ -1276,8 +1283,9 @@
 📑	faner|bogmærke|mærke
 🔖	bogmærke|mærke
 🏷️	mærkat|etiket|label|seddel
-💰	pengepose|dollar|penge
 🪙	mønt|guld|metal|penge|rig|skat|sølv
+💰	pengepose|dollar|penge
+🪎	skattekiste|bytte|diamanter|gevinst|guld|juveler|penge|rigdom|rov|smykke|sølv|værdigenstande
 💴	yenseddel|penge|yen
 💵	dollarseddel|dollar|penge|pengesedler|seddelbundt|sedler
 💶	euroseddel|euro|penge
