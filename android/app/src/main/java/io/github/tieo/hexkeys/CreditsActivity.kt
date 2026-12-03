@@ -28,7 +28,7 @@ class CreditsActivity : LocalizedActivity() {
                 "Dictionaries at the Leipzig Corpora Collection: From 100 to 200 Languages, LREC 2012",
             listOf("CC-BY-4.0"),
         ),
-        Part(getString(R.string.credit_emoji), "Unicode emoji data and Unicode CLDR", listOf("Unicode-3.0")),
+        Part(getString(R.string.credit_emoji), "Unicode emoji data, Unicode CLDR and emojilib by Mu-An Chiou", listOf("Unicode-3.0", "MIT")),
         Part(getString(R.string.credit_icons), "Material Symbols by Google", listOf("Apache-2.0")),
         Part(getString(R.string.credit_letters), "anyascii by Hunter WB", listOf("ISC")),
         Part(getString(R.string.credit_speech), "sherpa-onnx by Next-gen Kaldi", listOf("Apache-2.0")),

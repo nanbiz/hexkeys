@@ -6,11 +6,12 @@ import java.text.Normalizer
 
 /**
  * Emoji by name, in English and every language in use: Unicode CLDR's name
- * and keywords for each emoji (assets/emoji-names, from
- * tools/emoji_names.py). A query matches an emoji when each of its words
- * starts a word of one of the emoji's names, in any language; emoji whose
- * name itself starts with the query come first, then those it begins a
- * name or keyword of, each in Unicode's order.
+ * and keywords for each emoji, and for English emojilib's keywords too
+ * (assets/emoji-names, from tools/emoji_names.py). A query word matches an
+ * emoji when it starts a word of one of the emoji's names, in any language.
+ * Emoji matching every word come first, and among them those whose name
+ * itself starts with the query, then those it begins a name or keyword of,
+ * each in Unicode's order.
  */
 class EmojiSearch(context: Context) {
 
