@@ -864,9 +864,6 @@ enum Shift {
     /// Every letter is upper case until shift is tapped again: shift held,
     /// or a flick up on space.
     Locked,
-    /// Every letter is upper case to the end of the word: two capitals
-    /// flicked in a row.
-    Word,
 }
 
 /// The alternatives a long press offers, shown as a row of cells above the
@@ -1166,12 +1163,6 @@ pub struct Keyboard {
     pub restorable: bool,
     /// What the cursor follows when the next touch comes down.
     pub follows: Follows,
-    /// Capitals flicked in a row from the start of the word, two of which
-    /// keep capitals on to its end.
-    capitals_flicked: u8,
-    /// Whether the word typed has a small letter, after which flicked
-    /// capitals stay single ones.
-    word_has_small: bool,
 }
 
 /// The character before the cursor, as far as it leans the taps at the
@@ -1252,8 +1243,6 @@ impl Keyboard {
             strip: 0.0,
             taps: Taps::default(),
             follows: Follows::Other,
-            capitals_flicked: 0,
-            word_has_small: false,
             restorable: false,
         }
     }
@@ -1477,7 +1466,7 @@ impl Keyboard {
         match self.shift {
             Shift::Off => 0,
             Shift::Once => 1,
-            Shift::Locked | Shift::Word => 2,
+            Shift::Locked => 2,
         }
     }
 
@@ -1639,39 +1628,6 @@ impl Keyboard {
     }
 
     pub fn touch_up(&mut self, at: Point, time: u64) -> Action {
-        let before = self.shift;
-        let action = self.release(at, time);
-        self.follow_capitals(&action, before);
-        action
-    }
-
-    /// Two capitals flicked in a row at a word's start keep capitals on to its
-    /// end, which anything but a letter ends; deleting leaves the word going.
-    fn follow_capitals(&mut self, action: &Action, before: Shift) {
-        match action {
-            Action::Commit(text) if text.chars().count() == 1 && text.chars().all(char::is_alphabetic) => {
-                if before == Shift::Off && text.chars().all(char::is_uppercase) && !self.word_has_small {
-                    self.capitals_flicked += 1;
-                    if self.capitals_flicked >= 2 && self.shift == Shift::Off {
-                        self.shift = Shift::Word;
-                    }
-                } else {
-                    self.capitals_flicked = 0;
-                    self.word_has_small |= text.chars().all(char::is_lowercase);
-                }
-            }
-            Action::Redraw | Action::Nothing | Action::Backspace | Action::Delete { .. } => {}
-            _ => {
-                self.capitals_flicked = 0;
-                self.word_has_small = false;
-                if self.shift == Shift::Word {
-                    self.shift = Shift::Off;
-                }
-            }
-        }
-    }
-
-    fn release(&mut self, at: Point, time: u64) -> Action {
         if self.popup.is_some() {
             self.touch = None;
             return self.popup_release();
@@ -1690,7 +1646,7 @@ impl Keyboard {
         let straight = touch.deleting.is_none() && dy.abs() >= FLICK * w && dy.abs() > STRAIGHT * dx.abs();
         // With capitals on, a stroke down goes back to small letters, on a
         // letter typing it small, as a stroke up types a capital.
-        if straight && dy > 0.0 && matches!(self.shift, Shift::Locked | Shift::Word) {
+        if straight && dy > 0.0 && self.shift == Shift::Locked {
             self.shift = Shift::Off;
             return if self.on_letters(&label) { Action::Commit(label) } else { Action::Redraw };
         }
@@ -2454,7 +2410,7 @@ mod tests {
     }
 
     #[test]
-    fn capitals_lock_by_a_flick_up_on_space_or_two_flicked_capitals_and_a_flick_down_ends_them() {
+    fn capitals_lock_only_by_a_flick_up_on_space_and_a_flick_down_ends_them() {
         let mut keyboard = Keyboard::new(space_middle(), 1008.0, 1.0, 400);
         let up = [(0.0, -0.6)];
         let down = [(0.0, 0.6)];
@@ -2473,23 +2429,16 @@ mod tests {
         // A flick down without capitals on types nothing new: as before, a tap.
         assert_eq!(gesture(&mut keyboard, "d", &down), Action::Commit("d".into()));
         gesture(&mut keyboard, "space", &[]);
-        // Two capitals flicked in a row keep capitals to the end of the word.
+        // Capitals flicked in a row stay single ones: only space locks them.
         assert_eq!(gesture(&mut keyboard, "t", &up), Action::Commit("T".into()));
         assert_eq!(gesture(&mut keyboard, "a", &up), Action::Commit("A".into()));
-        assert_eq!(gesture(&mut keyboard, "l", &[]), Action::Commit("L".into()));
-        assert_eq!(gesture(&mut keyboard, "k", &[]), Action::Commit("K".into()));
-        assert_eq!(gesture(&mut keyboard, "space", &[]), Action::Commit(" ".into()));
-        assert_eq!(gesture(&mut keyboard, "e", &[]), Action::Commit("e".into()), "the word ended with the space");
+        assert_eq!(gesture(&mut keyboard, "l", &[]), Action::Commit("l".into()));
+        gesture(&mut keyboard, "space", &[]);
         // Long strokes count as well, as the phone's log has them: up on space, down on a letter.
         assert_eq!(gesture(&mut keyboard, "space", &[(0.1, -1.4), (0.2, -2.8)]), Action::Redraw);
         assert_eq!(gesture(&mut keyboard, "o", &[]), Action::Commit("O".into()));
         assert_eq!(gesture(&mut keyboard, "h", &[(0.0, 1.0), (0.05, 2.0)]), Action::Commit("h".into()));
         assert_eq!(gesture(&mut keyboard, "i", &[]), Action::Commit("i".into()));
-        // Capitals flicked after small letters in a word stay single ones.
-        assert_eq!(gesture(&mut keyboard, "u", &up), Action::Commit("U".into()));
-        assert_eq!(gesture(&mut keyboard, "u", &up), Action::Commit("U".into()));
-        assert_eq!(gesture(&mut keyboard, "t", &[]), Action::Commit("t".into()));
-        gesture(&mut keyboard, "space", &[]);
         // A quick stroke up and over to the right from the top row, out above the letters, is a capital too.
         assert_eq!(gesture(&mut keyboard, "t", &[(0.5, -0.6), (1.1, -1.3)]), Action::Commit("T".into()));
         gesture(&mut keyboard, "space", &[]);
