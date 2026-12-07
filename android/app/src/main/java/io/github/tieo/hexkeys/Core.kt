@@ -80,7 +80,7 @@ object Core {
      * 0 anything else; and whether the delete slides just before can still
      * be put back, by sliding back past a slide's start.
      */
-    external fun touchDown(handle: Long, x: Float, y: Float, time: Long, follows: Int, restorable: Boolean)
+    external fun touchDown(handle: Long, x: Float, y: Float, time: Long, follows: Int, restorable: Boolean, deletable: Boolean)
     external fun touchMove(handle: Long, x: Float, y: Float, time: Long): Array<String>
 
     /**

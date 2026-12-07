@@ -1062,6 +1062,9 @@ class KeyboardView(
     /** Whether what the delete slides just before took can still be put back. */
     var restorable: () -> Boolean = { false }
 
+    /** Whether the field is known to hold nothing before the cursor; unknown counts as something. */
+    var nothingToDelete: () -> Boolean = { false }
+
     /** The touch being written down for [GestureLog], in debug builds. */
     private var record: JSONObject? = null
     private var recordPoints = JSONArray()
@@ -1168,7 +1171,7 @@ class KeyboardView(
                     before.isDigit() -> 2
                     else -> 0
                 }
-                Core.touchDown(handle, x, y, time, follows, restorable())
+                Core.touchDown(handle, x, y, time, follows, restorable(), !nothingToDelete())
                 startRecord(x, y, time)
             }
             MotionEvent.ACTION_MOVE -> {

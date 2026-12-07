@@ -1161,6 +1161,11 @@ pub struct Keyboard {
     /// slide does going back past its start: one can then also start
     /// outwards, towards the edge, anywhere on the number row.
     pub restorable: bool,
+    /// Whether there is anything before the cursor to delete. Without it a
+    /// slide from the delete side starts no delete slide and is read as on
+    /// any other key: in the phone's log a fifth of the delete slides that
+    /// ended deleting nothing started in an empty field.
+    pub deletable: bool,
     /// What the cursor follows when the next touch comes down.
     pub follows: Follows,
 }
@@ -1244,6 +1249,7 @@ impl Keyboard {
             taps: Taps::default(),
             follows: Follows::Other,
             restorable: false,
+            deletable: true,
         }
     }
 
@@ -1503,7 +1509,7 @@ impl Keyboard {
 
     pub fn touch_down(&mut self, at: Point, time: u64) {
         self.popup = None;
-        let at_edge = self.in_delete_zone(at);
+        let at_edge = self.deletable && self.in_delete_zone(at);
         self.touch = self.key_down(at).map(|key| Touch {
             key,
             start: at,
@@ -2562,6 +2568,23 @@ mod tests {
         let high = Point { x: i.x, y: edge + 0.1 * w };
         keyboard.touch_down(high, 3000);
         assert_eq!(keyboard.touch_move(Point { x: high.x - 0.8 * w, y: high.y }, 3300), Action::Nothing);
+    }
+
+    #[test]
+    fn with_nothing_to_delete_a_slide_from_the_delete_side_deletes_nothing() {
+        let mut keyboard = Keyboard::new(space_middle(), 1008.0, 1.0, 400);
+        let w = keyboard.layout.cell_width;
+        let start = Point { x: 1008.0 - 0.5 * w, y: keyboard.layout.numbers_bottom / 2.0 };
+        let slide = |keyboard: &mut Keyboard, time: u64| {
+            keyboard.touch_down(start, time);
+            let moved = keyboard.touch_move(Point { x: start.x - 1.2 * w, y: start.y }, time + 300);
+            keyboard.touch_up(Point { x: start.x - 1.2 * w, y: start.y }, time + 350);
+            moved
+        };
+        keyboard.deletable = false;
+        assert!(!matches!(slide(&mut keyboard, 0), Action::Delete { .. }), "an empty field has nothing to delete");
+        keyboard.deletable = true;
+        assert!(matches!(slide(&mut keyboard, 1000), Action::Delete { started: true, .. }));
     }
 
     #[test]

@@ -785,6 +785,12 @@ class HexInputMethod : InputMethodService() {
         showLanguage(language)
         view.logContext = { if (suggesting && currentInputConnection != null) editor.textBefore() else null }
         view.restorable = { restorable() }
+        // The app reports the selection; a text read that fails comes back empty, so an
+        // empty read alone does not tell an empty field.
+        view.nothingToDelete = {
+            if (frame?.searching == true) queryText.textBefore().isEmpty()
+            else editor.selectionStart == 0 && editor.selectionEnd == 0
+        }
         view.charBefore = {
             when {
                 frame?.searching == true -> queryText.textBefore().lastOrNull()
