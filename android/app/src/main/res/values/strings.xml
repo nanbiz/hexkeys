@@ -7,6 +7,8 @@
     <string name="enable_keyboard">Enable Hexkeys</string>
     <string name="switch_to_keyboard">Switch to Hexkeys</string>
     <string name="try_keyboard">Try the keyboard</string>
+    <string name="feedback_meant">Meant</string>
+    <string name="feedback_mistake">Mistake</string>
 
     <!-- Typing -->
     <string name="typing">Typing</string>

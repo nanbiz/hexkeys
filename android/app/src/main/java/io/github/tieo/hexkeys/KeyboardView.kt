@@ -44,6 +44,8 @@ class KeyboardView(
     private val onHeld: (send: Boolean) -> Unit = {},
     private val onFreshClip: () -> Unit = {},
     private val onUndoDelete: () -> Unit = {},
+    /** The answer to [feedbackText]: true when the slide was meant. */
+    private val onFeedback: (Boolean) -> Unit = {},
     private val onDeleteEnded: () -> Unit = {},
 ) : View(context) {
 
@@ -133,6 +135,21 @@ class KeyboardView(
             field = value
             invalidate()
         }
+
+    /**
+     * In debug builds, the text a delete slide took and then gave back, asked
+     * about in the strip: was the slide meant or a mistake. The answers label
+     * the gesture log, where a slide taken back cannot tell either way. The
+     * next touch on the keys drops the question unanswered.
+     */
+    var feedbackText = ""
+        set(value) {
+            field = value
+            invalidate()
+        }
+
+    private val feedbackMeant = android.graphics.RectF()
+    private val feedbackMistake = android.graphics.RectF()
 
     /** What the delete slide under way has taken, shown in the strip while it lasts. */
     var deletedText = ""
@@ -234,6 +251,11 @@ class KeyboardView(
     private val deletePaint = Paint()
     private val cursorPaint = Paint()
     private val pillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val outlinePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = resources.displayMetrics.density
+        pathEffect = android.graphics.DashPathEffect(floatArrayOf(4 * resources.displayMetrics.density, 3 * resources.displayMetrics.density), 0f)
+    }
     private val wavePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         strokeCap = Paint.Cap.ROUND
     }
@@ -756,6 +778,10 @@ class KeyboardView(
             drawHeld(canvas, middle, iconSize)
             return
         }
+        if (feedbackText.isNotEmpty() && !chipsShown && Core.deleting(handle).isEmpty()) {
+            drawFeedback(canvas, middle, iconSize)
+            return
+        }
         if (undoText.isNotEmpty() && !chipsShown && Core.deleting(handle).isEmpty()) {
             drawUndo(canvas, middle, iconSize)
             return
@@ -793,6 +819,58 @@ class KeyboardView(
     /** In place of the words, a text just copied in a pill with the clipboard's icon, to paste with a tap. */
     /** `text` as the strip may show it: in a password field, a dot for each character. */
     private fun masked(text: String) = if (secret) "•".repeat(text.codePointCount(0, text.length)) else text
+
+    /**
+     * In place of the words, the debug question about a slide that gave back
+     * all it took: one bar with a dashed outline and a bug at its start, as
+     * nothing a release build shows looks like it, the slide's text, and the
+     * two answers as equal halves of one control at its end.
+     */
+    private fun drawFeedback(canvas: Canvas, middle: Float, iconSize: Float) {
+        val left = 2 * stripSide + 2 * density
+        val right = width - 2 * stripSide - 2 * density
+        val half = stripHeight * 0.34f
+        val debug = android.graphics.Color.rgb(224, 192, 96)
+        pillPaint.color = Theme.blend(theme.background, debug, 0.06f)
+        canvas.drawRoundRect(left, middle - half, right, middle + half, half, half, pillPaint)
+        outlinePaint.color = Theme.blend(theme.background, debug, 0.55f)
+        canvas.drawRoundRect(left, middle - half, right, middle + half, half, half, outlinePaint)
+        val icon = iconSize * 0.62f
+        drawIcon(canvas, R.drawable.icon_bug_report, left + 10 * density + icon / 2, middle, icon, debug)
+
+        stripPaint.isFakeBoldText = false
+        stripPaint.textSize = 13 * resources.displayMetrics.scaledDensity
+        val baseline = middle - (stripPaint.descent() + stripPaint.ascent()) / 2
+        val meant = resources.getString(R.string.feedback_meant)
+        val mistake = resources.getString(R.string.feedback_mistake)
+        val small = icon * 0.85f
+        val pad = 6 * density
+        val part = { label: String -> pad + small + 4 * density + stripPaint.measureText(label) + pad }
+        val segRight = right - 4 * density
+        val segLeft = segRight - part(meant) - part(mistake)
+        val segHalf = half - 4 * density
+        pillPaint.color = theme.other
+        canvas.drawRoundRect(segLeft, middle - segHalf, segRight, middle + segHalf, segHalf, segHalf, pillPaint)
+        val split = segLeft + part(meant)
+        canvas.drawLine(split, middle - segHalf, split, middle + segHalf, dividerPaint)
+        feedbackMeant.set(segLeft, middle - half, split, middle + half)
+        feedbackMistake.set(split, middle - half, segRight, middle + half)
+        listOf(Triple(segLeft, R.drawable.icon_check, meant), Triple(split, R.drawable.icon_close, mistake)).forEach { (x, id, label) ->
+            drawIcon(canvas, id, x + pad + small / 2, middle, small, theme.label)
+            canvas.drawText(label, x + pad + small + 4 * density + stripPaint.measureText(label) / 2, baseline, stripPaint)
+        }
+
+        stripPaint.textSize = 13 * resources.displayMetrics.scaledDensity
+        val back = left + 10 * density + icon + 8 * density
+        val room = segLeft - 8 * density - back
+        var shown = masked(feedbackText).replace('\n', ' ')
+        if (stripPaint.measureText(shown) > room) {
+            while (shown.length > 1 && stripPaint.measureText("…$shown") > room) shown = withoutFirstCharacter(shown)
+            shown = "…$shown"
+        }
+        stripPaint.color = theme.label
+        canvas.drawText(shown, back + stripPaint.measureText(shown) / 2, middle - (stripPaint.descent() + stripPaint.ascent()) / 2, stripPaint)
+    }
 
     /** In place of the words, what the last delete slide took, struck through, as a button to put it back. */
     private fun drawUndo(canvas: Canvas, middle: Float, iconSize: Float) {
@@ -1155,6 +1233,7 @@ class KeyboardView(
                 val x = event.getX(index) - shiftX
                 val y = keysY(event.getY(index))
                 stripTouch = if (y < 0) stripSlot(x) + 2 else -1
+                if (stripTouch < 0) feedbackText = ""
                 if (stripTouch >= 0) {
                     finger = -1
                     return true
@@ -1208,6 +1287,14 @@ class KeyboardView(
                     }
                     if (slot == 4) {
                         onVoice()
+                        return true
+                    }
+                    if (feedbackText.isNotEmpty() && heldText.isEmpty() && !listening && recognising == 0 && !chipsShown) {
+                        val meant = feedbackMeant.contains(x, feedbackMeant.centerY())
+                        if (meant || feedbackMistake.contains(x, feedbackMistake.centerY())) {
+                            onFeedback(meant)
+                            feedbackText = ""
+                        }
                         return true
                     }
                     if (undoText.isNotEmpty() && heldText.isEmpty() && !listening && recognising == 0 && !chipsShown) {

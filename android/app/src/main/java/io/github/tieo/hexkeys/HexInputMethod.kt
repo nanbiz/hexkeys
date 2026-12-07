@@ -430,6 +430,11 @@ class HexInputMethod : InputMethodService() {
         // and words it ended with, what the letters and words zones span, and how many
         // pieces of the slides before it put back.
         keyboard?.note("slid", "$slidePeakLetters $deletedCharacters ${deleted.size - deletedCharacters} $slideLetters $slideWords ${restored.size}")
+        // A slide that took text and gave all of it back may have been meant or not;
+        // debug builds ask, so the log learns which.
+        if (BuildConfig.DEBUG && slidePeakLetters > 0 && deleted.isEmpty() && restored.isEmpty()) {
+            keyboard?.feedbackText = editor.textBefore().takeLast(slidePeakLetters)
+        }
         // What the slide took is offered to put back, while the cursor stays where it left it.
         undoPieces = carried + if (slideUndone) emptyList() else deleted
         carried.clear()
@@ -777,6 +782,7 @@ class HexInputMethod : InputMethodService() {
         onHeld = { send -> releaseHeld(send) },
         onFreshClip = { clips.fresh()?.let { paste(it.text) } },
         onUndoDelete = { undoDelete() },
+        onFeedback = { meant -> keyboard?.event("feedback", if (meant) "meant" else "mistake") },
         onDeleteEnded = { endSlide() },
     ).let { view ->
         keyboard = view

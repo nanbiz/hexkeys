@@ -6,6 +6,8 @@
     <string name="enable_keyboard">Hexkeys aktivieren</string>
     <string name="switch_to_keyboard">Zu Hexkeys wechseln</string>
     <string name="try_keyboard">Tastatur ausprobieren</string>
+    <string name="feedback_meant">Gewollt</string>
+    <string name="feedback_mistake">Versehen</string>
 
     <!-- Typing -->
     <string name="typing">Tippen</string>
