@@ -382,6 +382,9 @@ impl Layout {
         if typed == meant {
             return 0.0;
         }
+        if meant == ' ' {
+            return self.next_to_space(typed);
+        }
         let centre = |c: char| {
             self.keys.iter().find(|key| key.label.chars().eq(std::iter::once(c))).map(|key| key.cells[0])
         };
@@ -393,6 +396,23 @@ impl Layout {
             }
             _ => 1.0,
         }
+    }
+
+    /// What typing `typed` for a space costs: as for a neighbour when its key
+    /// touches the rightmost space key, else as for any other key. Of two
+    /// space keys the right one is the one hit beside: in the phone's log
+    /// every space typed as a letter was one around it, while the left one's
+    /// neighbours only ever split names and words no dictionary has.
+    fn next_to_space(&self, typed: char) -> f32 {
+        let stretch = self.cell_height / (self.cell_width * 2.0 / 3f32.sqrt());
+        let Some(at) = self.keys.iter().find(|key| key.label.chars().eq(std::iter::once(typed))).map(|key| key.cells[0]) else { return 1.0 };
+        let rightmost = |key: &&Key| key.cells.iter().map(|cell| cell.x).fold(f32::MIN, f32::max);
+        let space = self.keys.iter().filter(|key| key.label == "space").max_by(|a, b| rightmost(a).total_cmp(&rightmost(b)));
+        let touches = space
+            .into_iter()
+            .flat_map(|key| key.cells.iter())
+            .any(|cell| (cell.x - at.x).hypot((cell.y - at.y) / stretch) / self.cell_width < 1.1);
+        if touches { 0.6 } else { 1.0 }
     }
 
     pub fn find(&self, label: &str) -> &Key {
@@ -2568,6 +2588,16 @@ mod tests {
         let high = Point { x: i.x, y: edge + 0.1 * w };
         keyboard.touch_down(high, 3000);
         assert_eq!(keyboard.touch_move(Point { x: high.x - 0.8 * w, y: high.y }, 3300), Action::Nothing);
+    }
+
+    #[test]
+    fn the_keys_around_a_space_key_cost_a_space_as_neighbours() {
+        let around = |spec: LayoutSpec| -> String {
+            let keyboard = Keyboard::new(spec, 1008.0, 1.0, 400);
+            ('a'..='z').filter(|&c| keyboard.substitution(c, ' ') < 1.0).collect()
+        };
+        assert_eq!(around(space_middle()), "hjlmu", "the right space key's neighbours");
+        assert_eq!(around(space_middle_with("space")), "hjlmu", "a second space key on the left adds none");
     }
 
     #[test]

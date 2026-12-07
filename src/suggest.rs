@@ -722,6 +722,18 @@ pub fn strip(lexicon: &Lexicon, before: &str, substitution: Substitution) -> Res
     } else {
         obvious_fix(lexicon, typed, found.iter().map(|s| s.word.as_str()))?
     };
+    // A space hit as the letter next to it: both words are surely meant, so
+    // the split goes in even where only obvious fixes do.
+    // A capital inside a sentence, or more than one, marks a name, which is
+    // left as typed.
+    let sentence_start = rest.trim_end().chars().last().is_none_or(|c| matches!(c, '.' | '!' | '?' | '\n'));
+    let capitals = typed.chars().filter(|c| c.is_uppercase()).count();
+    let named = capitals > 1 || capitals == 1 && !sentence_start;
+    let split = if known || named { None } else { space_slip(lexicon, typed, substitution)? };
+    let (correction, fix) = match split {
+        Some(words) => (Some(words.clone()), Some(words)),
+        None => (correction, fix),
+    };
     let mut words: Vec<String> = found.into_iter().map(|s| s.word).filter(|word| word != typed).collect();
     if known {
         words.insert(0, typed.to_owned());
@@ -739,6 +751,47 @@ pub fn strip(lexicon: &Lexicon, before: &str, substitution: Substitution) -> Res
     let fix = fix.and_then(|word| in_typed_case(typed, &word));
     Ok(Strip { slots, replaces: typed.chars().count(), correction, unknown, fix })
 }
+
+/// `typed` as the two words it is where a space was meant and a key next to
+/// space was hit instead, as intomthe for "into the": the letter touches a
+/// space key, each side is a word of two letters or more at least
+/// [SPLIT_COMMON] common, and the whole is none. In the phone's log this
+/// was the most frequent slip that leaves no word behind, all of it m, h, l
+/// and u around the right space key. Of several splits, the one whose rarer
+/// word is commonest.
+fn space_slip(lexicon: &Lexicon, typed: &str, substitution: Substitution) -> Result<Option<String>, Error> {
+    let chars: Vec<char> = typed.chars().collect();
+    let frequency = |word: &str| -> Result<u8, Error> {
+        let mut best = 0;
+        for dictionary in &lexicon.dictionaries {
+            for form in [word.to_owned(), word.to_lowercase()] {
+                if let Some(node) = dictionary.find(&form)?
+                    && !node.hidden
+                {
+                    best = best.max(node.frequency.unwrap_or(0));
+                }
+            }
+        }
+        Ok(best)
+    };
+    let mut best: Option<(u8, String)> = None;
+    for k in 2..chars.len().saturating_sub(2) {
+        let letter = chars[k].to_lowercase().next().unwrap_or(chars[k]);
+        if !letter.is_alphabetic() || substitution(letter, ' ') >= 1.0 {
+            continue;
+        }
+        let (left, right): (String, String) = (chars[..k].iter().collect(), chars[k + 1..].iter().collect());
+        let rarer = frequency(&left)?.min(frequency(&right)?);
+        if rarer >= SPLIT_COMMON && best.as_ref().is_none_or(|(f, _)| rarer > *f) {
+            best = Some((rarer, format!("{left} {right}")));
+        }
+    }
+    Ok(best.map(|(_, words)| words))
+}
+
+/// How common both words of a split have to be (of 255): over the phone's
+/// log 130 kept 18 splits meant and 4 wrong, 100 kept 22 and 6.
+const SPLIT_COMMON: u8 = 130;
 
 /// A correction of `typed` in the capitals it was typed with, or none when it
 /// would change only capitals or the word was typed in capitals: on the
@@ -945,6 +998,24 @@ mod tests {
         let fix = |text: &str| strip(&names, text, &plain).unwrap().fix;
         assert_eq!(fix("langs"), None, "a rare name's possessive is no obvious fix");
         assert_eq!(fix("johns").as_deref(), Some("john's"));
+    }
+
+    #[test]
+    fn a_space_hit_as_the_letter_next_to_it_splits_the_word() {
+        let english = Lexicon::new(vec![Dictionary::new(encode(&[("into", 230), ("the", 255), ("this", 240), ("new", 220), ("it", 250), ("should", 220), ("intimate", 120), ("mix", 150)], &[])).unwrap()]);
+        let next_to_space = |typed: char, meant: char| if meant == ' ' { if "mhlu".contains(typed) { 0.6 } else { 1.0 } } else { plain(typed, meant) };
+        let both = |text: &str| {
+            let strip = strip(&english, text, &next_to_space).unwrap();
+            (strip.correction, strip.fix)
+        };
+        let split = |words: &str| (Some(words.to_owned()), Some(words.to_owned()));
+        assert_eq!(both("intomthe"), split("into the"), "the phone's log: into the");
+        assert_eq!(both("thismnew"), split("this new"));
+        assert_eq!(both("itmshould"), split("it should"));
+        assert_eq!(both("Intomthe"), split("Into the"), "a capital typed at the start stays");
+        assert_eq!(both("so Intomthe"), (None, None), "a capital inside a sentence marks a name");
+        assert_ne!(both("intoxthe").1.as_deref(), Some("into the"), "x is no key next to space");
+        assert_eq!(both("mix"), (None, None), "a word stays");
     }
 
     #[test]
