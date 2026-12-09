@@ -404,16 +404,6 @@ class HexInputMethod : InputMethodService() {
     private fun restorable(): Boolean =
         keyboard?.undoText?.isNotEmpty() == true && frame?.searching != true && !editor.hasSelection && editor.selectionStart == undoAt
 
-    /** Puts back what the last delete slide took, where the cursor still is. */
-    private fun undoDelete() {
-        val view = keyboard ?: return
-        val text = view.undoText
-        view.undoText = ""
-        if (text.isEmpty() || currentInputConnection == null || editor.hasSelection || editor.selectionStart != undoAt) return
-        view.event("undid", "${text.codePointCount(0, text.length)}")
-        editor.commit(text)
-        refreshStrip()
-    }
     private var slidePeakLetters = 0
     private var slideReachedWords = false
 
@@ -802,7 +792,6 @@ class HexInputMethod : InputMethodService() {
         onVoice = { toggleVoice() },
         onHeld = { send -> releaseHeld(send) },
         onFreshClip = { clips.fresh()?.let { paste(it.text) } },
-        onUndoDelete = { undoDelete() },
         onRevert = { revertCorrection() },
         onFeedback = { meant -> keyboard?.event("feedback", if (meant) "meant" else "mistake") },
         onDeleteEnded = { endSlide() },

@@ -43,7 +43,6 @@ class KeyboardView(
     private val onVoice: () -> Unit,
     private val onHeld: (send: Boolean) -> Unit = {},
     private val onFreshClip: () -> Unit = {},
-    private val onUndoDelete: () -> Unit = {},
     private val onRevert: () -> Unit = {},
     /** The answer to [feedbackText]: true when the slide was meant. */
     private val onFeedback: (Boolean) -> Unit = {},
@@ -137,7 +136,7 @@ class KeyboardView(
             invalidate()
         }
 
-    /** What the delete slide that just ended took, offered in the strip to put back; empty for none. */
+    /** What the delete slide that just ended took, which sliding back can still put back; empty for none. */
     var undoText = ""
         set(value) {
             field = value
@@ -824,17 +823,17 @@ class KeyboardView(
 
     /**
      * What the strip's left slot offers in place of a word, one at a time:
-     * the text as typed before the last correction, the text the last delete
-     * slide took, or a text just copied. Each is a pill with its icon that a
-     * tap acts on, beside the word slots, so the next words stay at hand.
+     * the text as typed before the last correction, or a text just copied.
+     * Each is a pill with its icon that a tap acts on, beside the word slots,
+     * so the next words stay at hand. A delete slide offers none: what it took
+     * comes back by sliding back.
      */
-    private class Chip(val icon: Int, val text: String, val struck: Boolean, val act: () -> Unit)
+    private class Chip(val icon: Int, val text: String, val act: () -> Unit)
 
     private fun leftChip(): Chip? = when {
         chipsShown -> null
-        revertText.isNotEmpty() -> Chip(R.drawable.icon_undo, masked(revertText), false, onRevert)
-        undoText.isNotEmpty() && Core.deleting(handle).isEmpty() -> Chip(R.drawable.icon_undo, masked(undoText), true, onUndoDelete)
-        freshClip.isNotEmpty() -> Chip(R.drawable.icon_content_paste, freshClip, false, onFreshClip)
+        revertText.isNotEmpty() -> Chip(R.drawable.icon_undo, masked(revertText), onRevert)
+        freshClip.isNotEmpty() -> Chip(R.drawable.icon_content_paste, freshClip, onFreshClip)
         else -> null
     }
 
@@ -845,20 +844,14 @@ class KeyboardView(
         val gap = 4 * density
         val room = slotWidth - 4 * density - 2 * pad - icon - gap
         var shown = chip.text.replace('\n', ' ')
-        // As a word in a slot, the text shrinks to fit; only below a readable size is it cut,
-        // a deleted text at its start, since its end is what sat next to the cursor.
+        // As a word in a slot, the text shrinks to fit; only below a readable size is it cut.
         stripPaint.textSize = 15 * resources.displayMetrics.scaledDensity
         val least = 9 * resources.displayMetrics.scaledDensity
         val measured = stripPaint.measureText(shown)
         if (measured > room) stripPaint.textSize = maxOf(least, stripPaint.textSize * room / measured)
         if (stripPaint.measureText(shown) > room) {
-            if (chip.struck) {
-                while (shown.length > 1 && stripPaint.measureText("…$shown") > room) shown = withoutFirstCharacter(shown)
-                shown = "…$shown"
-            } else {
-                while (shown.length > 1 && stripPaint.measureText("$shown…") > room) shown = withoutLastCharacter(shown)
-                shown = "$shown…"
-            }
+            while (shown.length > 1 && stripPaint.measureText("$shown…") > room) shown = withoutLastCharacter(shown)
+            shown = "$shown…"
         }
         val text = stripPaint.measureText(shown)
         val width = 2 * pad + icon + gap + text
@@ -868,9 +861,7 @@ class KeyboardView(
         canvas.drawRoundRect(start, middle - half, start + width, middle + half, half, half, pillPaint)
         drawIcon(canvas, chip.icon, start + pad + icon / 2, middle, icon, theme.label)
         stripPaint.color = theme.label
-        stripPaint.isStrikeThruText = chip.struck
         canvas.drawText(shown, start + pad + icon + gap + text / 2, middle - (stripPaint.descent() + stripPaint.ascent()) / 2, stripPaint)
-        stripPaint.isStrikeThruText = false
     }
 
     /** `text` as the strip may show it: in a password field, a dot for each character. */
