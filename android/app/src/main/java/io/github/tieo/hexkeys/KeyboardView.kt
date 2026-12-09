@@ -1152,9 +1152,6 @@ class KeyboardView(
     /** Whether what the delete slides just before took can still be put back. */
     var restorable: () -> Boolean = { false }
 
-    /** For the debug log, how the last slide's text could be put back as a touch comes down; null when nothing is to put back. */
-    var restoreNote: () -> String? = { null }
-
     /** Whether the field is known to hold nothing before the cursor; unknown counts as something. */
     var nothingToDelete: () -> Boolean = { false }
 
@@ -1267,7 +1264,6 @@ class KeyboardView(
                 }
                 Core.touchDown(handle, x, y, time, follows, restorable(), !nothingToDelete())
                 startRecord(x, y, time)
-                if (record != null) restoreNote()?.let { note("restorable", it) }
             }
             MotionEvent.ACTION_MOVE -> {
                 val at = event.findPointerIndex(finger)
