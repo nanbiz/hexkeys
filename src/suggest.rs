@@ -729,7 +729,9 @@ pub fn strip(lexicon: &Lexicon, before: &str, substitution: Substitution) -> Res
     let sentence_start = rest.trim_end().chars().last().is_none_or(|c| matches!(c, '.' | '!' | '?' | '\n'));
     let capitals = typed.chars().filter(|c| c.is_uppercase()).count();
     let named = capitals > 1 || capitals == 1 && !sentence_start;
-    let split = if known || named { None } else { space_slip(lexicon, typed, substitution)? };
+    // A word with a capital the dictionary gives it, as Neuland typed
+    // neuland, is no slip either.
+    let split = if known || named || is_word(lexicon, typed)? { None } else { space_slip(lexicon, typed, substitution)? };
     let (correction, fix) = match split {
         Some(words) => (Some(words.clone()), Some(words)),
         None => (correction, fix),
@@ -755,21 +757,22 @@ pub fn strip(lexicon: &Lexicon, before: &str, substitution: Substitution) -> Res
 /// `typed` as the two words it is where a space was meant and a key next to
 /// space was hit instead, as intomthe for "into the": the letter touches a
 /// space key, each side is a word of two letters or more at least
-/// [SPLIT_COMMON] common, and the whole is none. In the phone's log this
-/// was the most frequent slip that leaves no word behind, all of it m, h, l
-/// and u around the right space key. Of several splits, the one whose rarer
-/// word is commonest.
+/// [SPLIT_COMMON] common in one same language, and the whole is none. In
+/// the phone's log this was the most frequent slip that leaves no word
+/// behind, all of it m, h, l and u around the right space key. Both words
+/// come from one dictionary, as a word of one language with a word of
+/// another beside it is far likelier a word neither has, as neuland read as
+/// German neu and English and. Of several splits, the one whose rarer word
+/// is commonest.
 fn space_slip(lexicon: &Lexicon, typed: &str, substitution: Substitution) -> Result<Option<String>, Error> {
     let chars: Vec<char> = typed.chars().collect();
-    let frequency = |word: &str| -> Result<u8, Error> {
+    let frequency = |dictionary: &Dictionary, word: &str| -> Result<u8, Error> {
         let mut best = 0;
-        for dictionary in &lexicon.dictionaries {
-            for form in [word.to_owned(), word.to_lowercase()] {
-                if let Some(node) = dictionary.find(&form)?
-                    && !node.hidden
-                {
-                    best = best.max(node.frequency.unwrap_or(0));
-                }
+        for form in [word.to_owned(), word.to_lowercase()] {
+            if let Some(node) = dictionary.find(&form)?
+                && !node.hidden
+            {
+                best = best.max(node.frequency.unwrap_or(0));
             }
         }
         Ok(best)
@@ -781,7 +784,10 @@ fn space_slip(lexicon: &Lexicon, typed: &str, substitution: Substitution) -> Res
             continue;
         }
         let (left, right): (String, String) = (chars[..k].iter().collect(), chars[k + 1..].iter().collect());
-        let rarer = frequency(&left)?.min(frequency(&right)?);
+        let mut rarer = 0;
+        for dictionary in &lexicon.dictionaries {
+            rarer = rarer.max(frequency(dictionary, &left)?.min(frequency(dictionary, &right)?));
+        }
         if rarer >= SPLIT_COMMON && best.as_ref().is_none_or(|(f, _)| rarer > *f) {
             best = Some((rarer, format!("{left} {right}")));
         }
@@ -1016,6 +1022,19 @@ mod tests {
         assert_eq!(both("so Intomthe"), (None, None), "a capital inside a sentence marks a name");
         assert_ne!(both("intoxthe").1.as_deref(), Some("into the"), "x is no key next to space");
         assert_eq!(both("mix"), (None, None), "a word stays");
+    }
+
+    #[test]
+    fn a_space_slip_splits_only_into_words_of_one_language() {
+        let english = Dictionary::new(encode(&[("and", 212), ("the", 255), ("into", 230)], &[])).unwrap();
+        let german = Dictionary::new(encode(&[("neu", 163), ("Neuland", 94), ("zurück", 200), ("wenn", 220), ("neue", 200)], &[])).unwrap();
+        let both = Lexicon::new(vec![english, german]);
+        let next_to_space = |typed: char, meant: char| if meant == ' ' { if "mhlju".contains(typed) { 0.6 } else { 1.0 } } else { plain(typed, meant) };
+        let fix = |text: &str| strip(&both, text, &next_to_space).unwrap().fix;
+        assert_ne!(fix("neuland").as_deref(), Some("neu and"), "the phone: Neuland typed in lower case was torn into German neu and English and");
+        assert_ne!(fix("neumand").as_deref(), Some("neu and"), "German neu beside English and is no split");
+        assert_eq!(fix("zurücklwenn").as_deref(), Some("zurück wenn"), "two German words split");
+        assert_eq!(fix("intomthe").as_deref(), Some("into the"), "two English words split");
     }
 
     #[test]
