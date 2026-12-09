@@ -42,7 +42,8 @@ class HexInputMethod : InputMethodService() {
      * as put in its place, and the word typed when it was one no dictionary
      * has, to learn when it is put back.
      */
-    private data class Correction(val typed: String, val inserted: String, val unknown: String? = null)
+    /** A correction backspace can undo; `shown` is the typed text the strip offers to put back, from the start of its first changed word. */
+    private data class Correction(val typed: String, val inserted: String, val unknown: String? = null, val shown: String = typed.trim())
     private var lastCorrection: Correction? = null
 
     /**
@@ -235,7 +236,8 @@ class HexInputMethod : InputMethodService() {
         val after = editor.textBefore()
         val same = typed.commonPrefixWith(after).length
         val unknown = lastCorrection?.unknown
-        lastCorrection = Correction(typed.substring(same), after.substring(same), unknown)
+        val wordStart = typed.lastIndexOfAny(charArrayOf(' ', '\n'), (same - 1).coerceAtLeast(0)) + 1
+        lastCorrection = Correction(typed.substring(same), after.substring(same), unknown, typed.substring(minOf(wordStart, same)).trim())
     }
 
     /**
@@ -486,6 +488,22 @@ class HexInputMethod : InputMethodService() {
     private var slideUndone = false
 
 
+    /**
+     * Puts back what was typed in place of the last correction, from the strip:
+     * a word put back this way is one the user means, so it is learned at once,
+     * whether or not learning from typing is on, and not corrected again.
+     */
+    private fun revertCorrection() {
+        val undo = lastCorrection
+        lastCorrection = null
+        keyboard?.revertText = ""
+        if (undo == null || currentInputConnection == null || editor.hasSelection || !editor.textBefore().endsWith(undo.inserted)) return
+        keyboard?.note("reverted", "${undo.inserted.trim()} -> ${undo.shown}")
+        undoCorrection(undo)
+        undo.unknown?.let { learn(it, LEARNED, always = true) }
+        refreshStrip()
+    }
+
     /** Puts back what was typed in place of a correction; the first word put back stays as typed. */
     private fun undoCorrection(undo: Correction) {
         editor.deleteBefore(undo.inserted.length)
@@ -625,6 +643,7 @@ class HexInputMethod : InputMethodService() {
         val started = SystemClock.uptimeMillis()
         val undo = lastCorrection
         lastCorrection = null
+        keyboard?.revertText = ""
         // Typing on past a copied text offered in the strip stops offering it.
         if (kind != "redraw" && kind != "nothing" && keyboard?.freshClip?.isNotEmpty() == true) {
             clips.spend()
@@ -683,6 +702,7 @@ class HexInputMethod : InputMethodService() {
                     lastCorrection = Correction(typed + text, word + text, typed)
                     keyboard?.note("corrected", "$typed -> $word")
                     if (mode != "off") amend(typedBefore + text)
+                    keyboard?.revertText = lastCorrection?.shown.orEmpty()
                 } else if (text in CLOSING_PUNCTUATION && !connection.hasSelection && connection.wordAfter().isEmpty() &&
                     typedBefore.length >= 2 && typedBefore.endsWith(" ") && !typedBefore[typedBefore.length - 2].isWhitespace()
                 ) {
@@ -694,6 +714,7 @@ class HexInputMethod : InputMethodService() {
                     connection.commit(text)
                     connection.endBatch()
                     if (mode != "off") amend(typedBefore.dropLast(1) + text)
+                    keyboard?.revertText = lastCorrection?.shown.orEmpty()
                 } else if (telexTyped(typedBefore, text)) {
                     // Written in Vietnamese, a letter can mark the word before it instead.
                 } else {
@@ -782,6 +803,7 @@ class HexInputMethod : InputMethodService() {
         onHeld = { send -> releaseHeld(send) },
         onFreshClip = { clips.fresh()?.let { paste(it.text) } },
         onUndoDelete = { undoDelete() },
+        onRevert = { revertCorrection() },
         onFeedback = { meant -> keyboard?.event("feedback", if (meant) "meant" else "mistake") },
         onDeleteEnded = { endSlide() },
     ).let { view ->
@@ -1175,9 +1197,9 @@ class HexInputMethod : InputMethodService() {
         keyboard?.heldText = ""
     }
 
-    /** Counts a word no dictionary has as kept, when learning is switched on. */
-    private fun learn(word: String, times: Int) {
-        if (!Dictionaries.preferences(this).getBoolean(Dictionaries.LEARNING, false)) return
+    /** Counts a word no dictionary has as kept, when learning is switched on or `always`. */
+    private fun learn(word: String, times: Int, always: Boolean = false) {
+        if (!always && !Dictionaries.preferences(this).getBoolean(Dictionaries.LEARNING, false)) return
         Core.words.execute {
             val count = Core.lexiconLearn(lexicon, word, times)
             mainExecutor.execute {

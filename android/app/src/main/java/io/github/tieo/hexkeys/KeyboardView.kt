@@ -44,6 +44,7 @@ class KeyboardView(
     private val onHeld: (send: Boolean) -> Unit = {},
     private val onFreshClip: () -> Unit = {},
     private val onUndoDelete: () -> Unit = {},
+    private val onRevert: () -> Unit = {},
     /** The answer to [feedbackText]: true when the slide was meant. */
     private val onFeedback: (Boolean) -> Unit = {},
     private val onDeleteEnded: () -> Unit = {},
@@ -128,6 +129,13 @@ class KeyboardView(
         while (levels.size > LEVELS) levels.removeFirst()
         invalidate()
     }
+
+    /** The text as typed before the last correction, offered in the strip's left slot to put back; empty for none. */
+    var revertText = ""
+        set(value) {
+            field = value
+            invalidate()
+        }
 
     /** What the delete slide that just ended took, offered in the strip to put back; empty for none. */
     var undoText = ""
@@ -799,8 +807,13 @@ class KeyboardView(
             return
         }
         if (chipsShown) return
-        val slotWidth = (width - 4f * stripSide) / 3f
+        val edges = slotEdges()
         for ((index, word) in slots.withIndex()) {
+            val slotWidth = edges[index + 1] - edges[index]
+            if (index == 0 && revertText.isNotEmpty()) {
+                drawRevert(canvas, edges[0] + slotWidth / 2, slotWidth, middle, iconSize)
+                continue
+            }
             if (word.isEmpty()) continue
             stripPaint.isFakeBoldText = index == 1
             stripPaint.textSize = 17 * resources.displayMetrics.scaledDensity
@@ -808,12 +821,40 @@ class KeyboardView(
             val measured = stripPaint.measureText(word)
             if (measured > room) stripPaint.textSize *= room / measured
             val baseline = middle - (stripPaint.descent() + stripPaint.ascent()) / 2
-            canvas.drawText(word, 2 * stripSide + slotWidth * (index + 0.5f), baseline, stripPaint)
+            canvas.drawText(word, edges[index] + slotWidth / 2, baseline, stripPaint)
         }
         for (index in 1..2) {
-            val x = 2 * stripSide + slotWidth * index
+            val x = edges[index]
             canvas.drawLine(x, headroom + stripHeight * 0.3f, x, headroom + stripHeight * 0.7f, dividerPaint)
         }
+    }
+
+    /** In the left slot, the text as typed before the last correction in a pill with the undo icon, to put back with a tap. */
+    private fun drawRevert(canvas: Canvas, centre: Float, slotWidth: Float, middle: Float, iconSize: Float) {
+        stripPaint.isFakeBoldText = false
+        val icon = iconSize * 0.6f
+        val pad = 7 * density
+        val gap = 4 * density
+        val room = slotWidth - 4 * density - 2 * pad - icon - gap
+        var shown = masked(revertText).replace('\n', ' ')
+        // As a word in a slot, the text shrinks to fit; only below a readable size is it cut.
+        stripPaint.textSize = 15 * resources.displayMetrics.scaledDensity
+        val least = 9 * resources.displayMetrics.scaledDensity
+        val measured = stripPaint.measureText(shown)
+        if (measured > room) stripPaint.textSize = maxOf(least, stripPaint.textSize * room / measured)
+        if (stripPaint.measureText(shown) > room) {
+            while (shown.length > 1 && stripPaint.measureText("$shown…") > room) shown = shown.dropLast(1)
+            shown = "$shown…"
+        }
+        val text = stripPaint.measureText(shown)
+        val width = 2 * pad + icon + gap + text
+        val start = centre - width / 2
+        val half = stripHeight * 0.32f
+        pillPaint.color = theme.other
+        canvas.drawRoundRect(start, middle - half, start + width, middle + half, half, half, pillPaint)
+        drawIcon(canvas, R.drawable.icon_undo, start + pad + icon / 2, middle, icon, theme.label)
+        stripPaint.color = theme.label
+        canvas.drawText(shown, start + pad + icon + gap + text / 2, middle - (stripPaint.descent() + stripPaint.ascent()) / 2, stripPaint)
     }
 
     /** In place of the words, a text just copied in a pill with the clipboard's icon, to paste with a tap. */
@@ -1051,7 +1092,20 @@ class KeyboardView(
         x < 2 * stripSide -> -1
         x >= width - stripSide -> 3
         x >= width - 2 * stripSide -> 4
-        else -> ((x - 2 * stripSide) / ((width - 4f * stripSide) / 3f)).toInt().coerceIn(0, 2)
+        else -> slotEdges().let { edges -> (1..2).count { x >= edges[it] } }
+    }
+
+    /**
+     * Where the three word slots start and end, left to right: equal thirds,
+     * but while the left slot offers a correction to put back it takes half,
+     * so the typed word shows whole where the other two slots' words shrink to fit.
+     */
+    private fun slotEdges(): FloatArray {
+        val start = 2f * stripSide
+        val all = width - 4f * stripSide
+        val first = if (revertText.isNotEmpty()) all * 0.5f else all / 3f
+        val rest = (all - first) / 2f
+        return floatArrayOf(start, start + first, start + first + rest, start + all)
     }
 
     /** Single characters large, words such as "space" smaller so they fit their key. */
@@ -1310,6 +1364,10 @@ class KeyboardView(
                             x < 3 * stripSide -> onHeld(false)
                             x >= width - 3 * stripSide -> onHeld(true)
                         }
+                        return true
+                    }
+                    if (slot == 0 && revertText.isNotEmpty() && !chipsShown) {
+                        onRevert()
                         return true
                     }
                     val word = slots.getOrElse(slot) { "" }
