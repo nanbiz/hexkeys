@@ -1576,8 +1576,11 @@ impl Keyboard {
             self.touch = Some(touch);
             return if changed { moved } else { Action::Nothing };
         }
-        // A sideways slide from the number row's middle moves the cursor at once.
+        // A sideways slide from the number row's middle moves the cursor at once,
+        // unless it goes towards the edge with slides before to put back, which
+        // it then puts back however quick its first step.
         if touch.deleting.is_none()
+            && !(self.restorable && self.inwards(&touch, at) < 0.0)
             && self.in_cursor_zone(touch.start)
             && (at.x - touch.start.x).abs() >= FLICK * w
             && (at.x - touch.start.x).abs() >= (at.y - touch.start.y).abs()
@@ -2653,6 +2656,21 @@ mod tests {
         keyboard.touch_down(at(start), 2000);
         keyboard.touch_move(at(start - 0.5 * w), 2200);
         assert!(amounts(&keyboard.touch_move(at(start + 0.3 * w), 2400)).0 < 0);
+    }
+
+    #[test]
+    fn a_quick_slide_from_the_number_rows_middle_towards_the_edge_puts_back() {
+        // The phone: guruueu slid down to guruu, then from the 6 key towards the
+        // edge, whose first step already went past a flick, moved the cursor.
+        let points = [(540, 104, 0), (597, 98, 68), (655, 96, 84), (704, 95, 101), (749, 95, 118), (783, 97, 134), (808, 100, 151), (842, 103, 184), (867, 101, 218), (890, 101, 301), (917, 106, 517)];
+        let mut keyboard = Keyboard::new(space_middle(), 1008.0, 1.0, 400);
+        keyboard.restorable = true;
+        let at = |(x, y, _): (i32, i32, u64)| Point { x: x as f32, y: y as f32 };
+        keyboard.touch_down(at(points[0]), 0);
+        let actions: Vec<Action> = points[1..].iter().map(|&p| keyboard.touch_move(at(p), p.2)).collect();
+        assert!(!actions.iter().any(|a| matches!(a, Action::Cursor { .. })), "{actions:?}");
+        assert!(matches!(actions[0], Action::Delete { started: true, .. }), "{actions:?}");
+        assert!(actions.iter().any(|a| amounts(a).0 < -1), "{actions:?}");
     }
 
     #[test]
