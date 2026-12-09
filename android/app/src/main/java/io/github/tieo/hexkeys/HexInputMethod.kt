@@ -386,8 +386,15 @@ class HexInputMethod : InputMethodService() {
      */
     private var sliding = false
 
-    /** Where the cursor was when the last slide ended, which its text goes back to. */
-    private var undoAt = -1
+    /**
+     * The text before the cursor when the last slide ended, which its text goes
+     * back after. The text, not the cursor's position: some apps, as web views,
+     * report the cursor at the field's start while text sits before it.
+     */
+    private var undoAfter: String? = null
+
+    /** The cursor's position as the app reported it when the last slide ended, for the debug log. */
+    private var undoAtReported = -1
 
     /**
      * What the slides right before the one under way took and it has not put
@@ -400,9 +407,9 @@ class HexInputMethod : InputMethodService() {
     /** What the undo puts back, as [deleted] has it: first taken first. */
     private var undoPieces: List<String> = emptyList()
 
-    /** Whether what the last slides took can still be put back: nothing else was done and the cursor stayed. */
+    /** Whether what the last slides took can still be put back: nothing else was done and the text before the cursor is as the slide left it. */
     private fun restorable(): Boolean =
-        keyboard?.undoText?.isNotEmpty() == true && frame?.searching != true && !editor.hasSelection && editor.selectionStart == undoAt
+        keyboard?.undoText?.isNotEmpty() == true && frame?.searching != true && !editor.hasSelection && editor.textBefore() == undoAfter
 
     private var slidePeakLetters = 0
     private var slideReachedWords = false
@@ -432,7 +439,8 @@ class HexInputMethod : InputMethodService() {
         carried.clear()
         if (undoPieces.isNotEmpty()) {
             keyboard?.undoText = undoPieces.reversed().joinToString("")
-            undoAt = editor.selectionStart
+            undoAfter = editor.textBefore()
+            undoAtReported = editor.selectionStart
         }
         val preferences = Dictionaries.preferences(this)
         // A flick takes one letter whatever its pace, so only slides that took more tell it.
@@ -802,11 +810,16 @@ class HexInputMethod : InputMethodService() {
         showLanguage(language)
         view.logContext = { if (suggesting && currentInputConnection != null) editor.textBefore() else null }
         view.restorable = { restorable() }
-        // The app reports the selection; a text read that fails comes back empty, so an
-        // empty read alone does not tell an empty field.
+        // Whether the app's cursor reports agree with the text, where a slide left something to put back.
+        view.restoreNote = {
+            if (keyboard?.undoText.isNullOrEmpty()) null
+            else "${restorable()} ${editor.selectionStart} $undoAtReported ${editor.textBefore().length} ${undoAfter?.length}"
+        }
+        // Neither tells an empty field alone: a text read that fails comes back empty,
+        // and some apps, as web views, report the cursor at the start while text sits before it.
         view.nothingToDelete = {
             if (frame?.searching == true) queryText.textBefore().isEmpty()
-            else editor.selectionStart == 0 && editor.selectionEnd == 0
+            else editor.selectionStart == 0 && editor.selectionEnd == 0 && editor.textBefore().isEmpty()
         }
         view.charBefore = {
             when {
