@@ -25,12 +25,13 @@ android {
         versionName = version
         // A phone and the emulator.
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
-        // Where crashes and errors go: the GlitchTip DSN of the build host, the
-        // public one first, which a phone reaches from anywhere, then the home
-        // one. A build without either (the release workflow) reports nothing.
-        val dsn = (findProperty("hexkeys.dsnFile") as String?)?.let(::listOf)
-            ?: listOf("hexkeys-public", "hexkeys").map { "${System.getProperty("user.home")}/.local/state/glitchtip/dsn/$it" }
-        buildConfigField("String", "SENTRY_DSN", "\"" + (dsn.map(::File).firstOrNull { it.canRead() }?.readText()?.trim() ?: "") + "\"")
+        // Where crashes and errors go: the build host's public GlitchTip DSN,
+        // which a phone reaches from anywhere (the home one is plain http,
+        // which Android refuses). A build without it, like the release
+        // workflow's, reports nothing.
+        val dsn = File((findProperty("hexkeys.dsnFile") as String?)
+            ?: "${System.getProperty("user.home")}/.local/state/glitchtip/dsn/hexkeys-public")
+        buildConfigField("String", "SENTRY_DSN", "\"" + (if (dsn.canRead()) dsn.readText().trim() else "") + "\"")
     }
 
     // Release builds are signed with the key the release workflow takes from
