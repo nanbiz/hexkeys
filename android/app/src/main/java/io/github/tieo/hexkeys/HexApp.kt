@@ -39,8 +39,14 @@ class HexApp : Application() {
         }
         // A debug build sends one test event when files/sentry-test exists,
         // so the whole path to the session that reads the reports can be tried.
+        // The file's text joins the title: the reports reach that session only
+        // for an issue new to GlitchTip, so each try can name its own.
         val test = File(filesDir, "sentry-test")
-        if (BuildConfig.DEBUG && test.delete()) Sentry.captureMessage("hexkeys test event", SentryLevel.INFO)
+        if (BuildConfig.DEBUG && test.exists()) {
+            val name = test.readText().trim()
+            test.delete()
+            Sentry.captureMessage(if (name.isEmpty()) "hexkeys test event" else "hexkeys test event $name", SentryLevel.INFO)
+        }
     }
 
     private companion object {
