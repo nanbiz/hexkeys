@@ -157,6 +157,7 @@ class KeyboardView(
 
     private val feedbackMeant = android.graphics.RectF()
     private val feedbackMistake = android.graphics.RectF()
+    private val feedbackClose = android.graphics.RectF()
 
     /** What the delete slide under way has taken, shown in the strip while it lasts. */
     var deletedText = ""
@@ -871,7 +872,9 @@ class KeyboardView(
      * In place of the words, the debug question about a slide that gave back
      * all it took: one bar with a dashed outline and a bug at its start, as
      * nothing a release build shows looks like it, the slide's text, and the
-     * two answers as equal halves of one control at its end.
+     * two answers as equal halves of one control, then a close button that
+     * drops the question unanswered. Mistake carries the error sign, so no
+     * answer looks like the close button.
      */
     private fun drawFeedback(canvas: Canvas, middle: Float, iconSize: Float) {
         val left = 2 * stripSide + 2 * density
@@ -893,7 +896,11 @@ class KeyboardView(
         val small = icon * 0.85f
         val pad = 6 * density
         val part = { label: String -> pad + small + 4 * density + stripPaint.measureText(label) + pad }
-        val segRight = right - 4 * density
+        val closeRight = right - 4 * density
+        val closeLeft = closeRight - 2 * half
+        feedbackClose.set(closeLeft, middle - half, right, middle + half)
+        drawIcon(canvas, R.drawable.icon_close, (closeLeft + closeRight) / 2, middle, small, theme.label)
+        val segRight = closeLeft - 2 * density
         val segLeft = segRight - part(meant) - part(mistake)
         val segHalf = half - 4 * density
         pillPaint.color = theme.other
@@ -902,7 +909,7 @@ class KeyboardView(
         canvas.drawLine(split, middle - segHalf, split, middle + segHalf, dividerPaint)
         feedbackMeant.set(segLeft, middle - half, split, middle + half)
         feedbackMistake.set(split, middle - half, segRight, middle + half)
-        listOf(Triple(segLeft, R.drawable.icon_check, meant), Triple(split, R.drawable.icon_close, mistake)).forEach { (x, id, label) ->
+        listOf(Triple(segLeft, R.drawable.icon_check, meant), Triple(split, R.drawable.icon_error, mistake)).forEach { (x, id, label) ->
             drawIcon(canvas, id, x + pad + small / 2, middle, small, theme.label)
             canvas.drawText(label, x + pad + small + 4 * density + stripPaint.measureText(label) / 2, baseline, stripPaint)
         }
@@ -1303,7 +1310,9 @@ class KeyboardView(
                     }
                     if (feedbackText.isNotEmpty() && heldText.isEmpty() && !listening && recognising == 0 && !chipsShown) {
                         val meant = feedbackMeant.contains(x, feedbackMeant.centerY())
-                        if (meant || feedbackMistake.contains(x, feedbackMistake.centerY())) {
+                        if (feedbackClose.contains(x, feedbackClose.centerY())) {
+                            feedbackText = ""
+                        } else if (meant || feedbackMistake.contains(x, feedbackMistake.centerY())) {
                             onFeedback(meant)
                             feedbackText = ""
                         }
