@@ -16,9 +16,13 @@
     </queries>
 
     <application
+        android:name=".HexApp"
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false">
+
+        <!-- Reporting starts in HexApp, with the DSN of the build and no breadcrumbs. -->
+        <meta-data android:name="io.sentry.auto-init" android:value="false" />
 
         <activity
             android:name=".SettingsActivity"
