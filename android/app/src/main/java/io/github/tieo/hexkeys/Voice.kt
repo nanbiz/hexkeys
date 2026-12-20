@@ -138,11 +138,15 @@ class Voice(private val context: Context) {
         var count = 0
         val loudness = ArrayList<Float>()
         var spoken = false
+        var handedOnSpeech = false
         var quietFor = 0
         var floor = 1f
         val until = startedAt + MAX_MINUTES * 60_000L
         fun handOn(end: Int) {
-            if (spoken) recognise(stretch.copyOf(end), dictation)
+            if (spoken) {
+                recognise(stretch.copyOf(end), dictation)
+                handedOnSpeech = true
+            }
             stretch.copyInto(stretch, 0, end, count)
             count -= end
             loudness.subList(0, minOf(loudness.size, end / CHUNK)).clear()
@@ -179,7 +183,11 @@ class Voice(private val context: Context) {
                     handOn(quietest * CHUNK)
                 }
             }
-            handOn(count)
+            // After a pause, a quiet ending can be above the room noise but
+            // below the minimum level used to decide when to split speech.
+            if (spoken || (handedOnSpeech && loudness.any { it > floor * 3f })) {
+                recognise(stretch.copyOf(count), dictation)
+            }
         } finally {
             listening = false
             main.post { dictation.changed() }
