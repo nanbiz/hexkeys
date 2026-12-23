@@ -9,7 +9,9 @@ import android.media.AudioRecord
 import android.media.MediaRecorder
 import android.os.Handler
 import android.os.Looper
+import java.io.BufferedOutputStream
 import java.io.File
+import java.io.FileOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
@@ -59,6 +61,9 @@ class Voice(private val context: Context) {
     var pending = 0
         private set
 
+    /** Text handed on so far in this dictation; the next stretch's overlap with it is taken back out. */
+    private var recognisedText = ""
+
     /** When listening started, as [android.os.SystemClock.uptimeMillis]. */
     var startedAt = 0L
         private set
@@ -84,6 +89,7 @@ class Voice(private val context: Context) {
             return false
         }
         listening = true
+        recognisedText = ""
         startedAt = android.os.SystemClock.uptimeMillis()
         // Loaded while the first words are spoken rather than after them.
         worker.execute { runCatching { load() } }
@@ -110,6 +116,7 @@ class Voice(private val context: Context) {
     fun dictate(audio: ShortArray, dictation: Dictation) {
         if (listening) return
         listening = true
+        recognisedText = ""
         startedAt = android.os.SystemClock.uptimeMillis()
         var position = 0
         Thread {
@@ -159,6 +166,41 @@ class Voice(private val context: Context) {
         var frameSum = 0f
         val until = startedAt + MAX_MINUTES * 60_000L
 
+        // Debug builds keep the raw microphone stream and a timing log of
+        // every read and stretch, so a dictation that lost words can be
+        // replayed whole and compared with what the stretches made of it:
+        // whether the audio itself is missing, cut wrongly, or recognised
+        // and then lost on its way into the field.
+        var dumpPcm: BufferedOutputStream? = null
+        var dumpLog: java.io.BufferedWriter? = null
+        var dumpSamples = 0L
+        var dumpReads = 0
+        if (BuildConfig.DEBUG) {
+            val dir = File(context.filesDir, "voice-dump").apply { mkdirs() }
+            // Every dictation keeps its own capture; only the last few
+            // stay, so a bad one is still there to pull after later ones.
+            val stamp = System.currentTimeMillis()
+            dir.listFiles()?.filter { it.name.startsWith("mic-") && it.name.endsWith(".pcm") }
+                ?.sortedBy { it.name }?.dropLast(9)?.forEach { old ->
+                    old.delete()
+                    File(dir, old.name.replace(".pcm", ".log")).delete()
+                }
+            File(dir, "mic.pcm").delete()
+            File(dir, "mic.log").delete()
+            dumpPcm = BufferedOutputStream(FileOutputStream(File(dir, "mic-$stamp.pcm")), 65_536)
+            dumpLog = File(dir, "mic-$stamp.log").bufferedWriter()
+            dumpLog?.write("session startedAt=$startedAt wall=${System.currentTimeMillis()}\n")
+            dumpLog?.flush()
+        }
+        fun dlog(message: String) {
+            // The capture is a witness, never a fault of its own.
+            runCatching {
+                val log = dumpLog ?: return
+                log.write("at=${android.os.SystemClock.uptimeMillis()} samples=$dumpSamples $message\n")
+                if (++dumpReads % 20 == 0) log.flush()
+            }
+        }
+
         fun hasSpeech(frames: List<Float>): Boolean {
             if (frames.isEmpty()) return false
             val peak = frames.max()
@@ -173,11 +215,16 @@ class Voice(private val context: Context) {
         /** Hands the stretch up to [recogniseEnd] on; [keepFrom] stays as the next stretch's start. */
         fun handOn(recogniseEnd: Int, keepFrom: Int) {
             val handed = loudness.subList(0, (recogniseEnd / CHUNK).coerceAtMost(loudness.size))
+            dlog("handOn end=$recogniseEnd keepFrom=$keepFrom count=$count peak=${handed.maxOrNull()} min=${handed.minOrNull()} speech=${hasSpeech(handed)}")
             if (hasSpeech(handed)) recognise(stretch.copyOf(recogniseEnd), dictation)
             stretch.copyInto(stretch, 0, keepFrom, count)
             count -= keepFrom
             loudness.subList(0, (keepFrom / CHUNK).coerceAtMost(loudness.size)).clear()
-            spoken = loudness.any { it > threshold(floor) }
+            // Only what follows the end handed on counts as new speech:
+            // the overlap kept for context must not trigger another cut
+            // of its own while the speaker is still pausing.
+            val afterEnd = ((recogniseEnd - keepFrom) / CHUNK).coerceIn(0, loudness.size)
+            spoken = loudness.drop(afterEnd).any { it > threshold(floor) }
             quietFor = 0
         }
 
@@ -199,22 +246,35 @@ class Voice(private val context: Context) {
                 // The pause is below the threshold, so no word is in it:
                 // handing it to both stretches gives the next one leading
                 // quiet to start in, instead of speech at its first sample.
-                handOn(count, count - RATE * PAUSE_MS / 1000)
+                handOn(count, maxOf(0, count - RATE * OVERLAP_MS / 1000))
             } else if (count >= limit) {
                 // Too long without a pause: cut at the quietest tenth of a
                 // second of the last few, that tenth of a second going to
                 // both sides as the quiet each cut speech needs.
                 val recent = loudness.size - CUT_SEARCH_CHUNKS
                 val quietest = (maxOf(1, recent) until loudness.size).minBy { loudness[it] }
-                handOn(minOf(count, (quietest + 1) * CHUNK), quietest * CHUNK)
+                handOn(minOf(count, (quietest + 1) * CHUNK), maxOf(0, quietest * CHUNK - RATE * OVERLAP_MS / 1000))
             }
         }
 
         try {
             while (listening && android.os.SystemClock.uptimeMillis() < until) {
                 val read = read(raw)
-                if (read < 0) break
+                if (read < 0) {
+                    dlog("read error $read")
+                    break
+                }
                 if (read == 0) continue
+                if (dumpPcm != null) {
+                    val bytes = ByteArray(read * 2)
+                    for (i in 0 until read) {
+                        bytes[i * 2] = (raw[i].toInt() and 0xff).toByte()
+                        bytes[i * 2 + 1] = (raw[i].toInt() shr 8 and 0xff).toByte()
+                    }
+                    runCatching { dumpPcm?.write(bytes) }
+                    dumpSamples += read
+                    dlog("read n=$read")
+                }
                 for (i in 0 until read) {
                     val value = raw[i] / 32768f
                     stretch[count++] = value
@@ -233,10 +293,17 @@ class Voice(private val context: Context) {
                 loudness += rms
                 if (rms > threshold(floor)) spoken = true
             }
+            dlog("final count=$count peak=${loudness.maxOrNull()} min=${loudness.minOrNull()} speech=${hasSpeech(loudness)}")
             if (count > 0 && hasSpeech(loudness)) {
                 recognise(stretch.copyOf(count), dictation)
             }
         } finally {
+            if (BuildConfig.DEBUG) {
+                runCatching { dumpLog?.flush() }
+                runCatching { dumpPcm?.flush() }
+                runCatching { dumpLog?.close() }
+                runCatching { dumpPcm?.close() }
+            }
             listening = false
             main.post { dictation.changed() }
         }
@@ -262,12 +329,33 @@ class Voice(private val context: Context) {
                 // A new line in the text would send the message in some apps.
                 load()?.transcribe(audio)?.replace(Regex("\\s+"), " ")?.trim().orEmpty()
             }.getOrDefault("")
+            if (BuildConfig.DEBUG) android.util.Log.i("hexkeys", "voice stretch recognised: $text")
             main.post {
                 pending -= 1
-                if (text.isNotBlank()) dictation.text(text.trim())
+                if (text.isNotBlank()) {
+                    // The stretch starts inside the one before it, for
+                    // context: the words already handed on are in its
+                    // text again, and come back out of it.
+                    val fresh = withoutOverlap(recognisedText, text)
+                    if (fresh.isNotBlank()) {
+                        recognisedText = if (recognisedText.isEmpty()) fresh else "$recognisedText $fresh"
+                        dictation.text(fresh)
+                    }
+                }
                 dictation.changed()
             }
         }
+    }
+
+    /** [next] without the longest run of its first words that [previous] already ended with. */
+    private fun withoutOverlap(previous: String, next: String): String {
+        fun cleaned(word: String) = word.lowercase().trim { !it.isLetterOrDigit() && it != '\'' }
+        val before = previous.split(Regex("\\s+")).filter { it.isNotEmpty() }.map(::cleaned).filter { it.isNotEmpty() }
+        val words = next.split(Regex("\\s+")).filter { cleaned(it).isNotEmpty() }
+        val upcoming = words.map(::cleaned)
+        var shared = minOf(before.size, upcoming.size)
+        while (shared > 0 && before.takeLast(shared) != upcoming.take(shared)) shared--
+        return words.drop(shared).joinToString(" ")
     }
 
     /** Loads the model unless it is loaded already; null when it is not downloaded. Runs on [worker]. */
@@ -290,7 +378,15 @@ class Voice(private val context: Context) {
         private const val CHUNK = RATE * CHUNK_MS / 1000
 
         /** A pause this long after speech ends a stretch: the breath between sentences. */
-        private const val PAUSE_MS = 500
+        private const val PAUSE_MS = 900
+
+        /**
+         * How much of the stretch just handed on stays at the start of the
+         * next one, so it is recognised with the speech before it as
+         * context; the words it already produced are taken back out of
+         * the next stretch's text (see recognise).
+         */
+        private const val OVERLAP_MS = 2000
 
         /** A stretch is at least this long, so a short breath does not split a sentence. */
         private const val MIN_STRETCH_MS = 4000
@@ -299,7 +395,7 @@ class Voice(private val context: Context) {
          * A stretch is at most this long, so speech without pauses still turns
          * into text every few seconds rather than once at the end.
          */
-        private const val MAX_STRETCH_MS = 12_000
+        private const val MAX_STRETCH_MS = 20_000
 
         /** Where a stretch too long for a pause is cut: its quietest tenth of a second within the last four seconds. */
         private const val CUT_SEARCH_CHUNKS = 40

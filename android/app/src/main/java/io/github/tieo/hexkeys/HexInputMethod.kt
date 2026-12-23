@@ -1167,6 +1167,10 @@ class HexInputMethod : InputMethodService() {
      */
     private fun dictated(text: String) {
         val same = isInputViewShown && currentInputConnection != null && fieldOf(currentInputEditorInfo) == dictationField
+        if (BuildConfig.DEBUG) android.util.Log.i(
+            "hexkeys",
+            "dictated same=$same shown=$isInputViewShown field=${fieldOf(currentInputEditorInfo)} dictationField=$dictationField held='$held' text='$text'",
+        )
         if (same) {
             // Held text for this same field goes in with this instead of
             // staying in the strip: while anything is held for it, every
