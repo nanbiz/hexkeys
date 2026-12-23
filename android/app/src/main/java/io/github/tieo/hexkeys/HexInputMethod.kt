@@ -1154,6 +1154,9 @@ class HexInputMethod : InputMethodService() {
      */
     private var held = ""
 
+    /** The field [held] was dictated for, as [fieldOf] names it; held text only rejoins a dictation of that field. */
+    private var heldField: String? = null
+
     /** A field by its app, its id and its kind, to tell whether it is still the same one. */
     private fun fieldOf(info: EditorInfo?) = info?.let { "${it.packageName}/${it.fieldId}/${it.inputType}" }
 
@@ -1164,9 +1167,21 @@ class HexInputMethod : InputMethodService() {
      */
     private fun dictated(text: String) {
         val same = isInputViewShown && currentInputConnection != null && fieldOf(currentInputEditorInfo) == dictationField
-        if (same && held.isEmpty()) {
-            put(text)
+        if (same) {
+            // Held text for this same field goes in with this instead of
+            // staying in the strip: while anything is held for it, every
+            // later stretch would be held too and vanish from the field.
+            // Held text for another field stays held for its chip.
+            val joins = heldField == dictationField
+            val all = if (joins && held.isNotEmpty()) "$held $text" else text
+            if (joins) {
+                held = ""
+                heldField = null
+                keyboard?.heldText = ""
+            }
+            put(all)
         } else {
+            if (held.isEmpty()) heldField = dictationField
             held = if (held.isEmpty()) text else "$held $text"
             keyboard?.heldText = held
         }
@@ -1183,6 +1198,7 @@ class HexInputMethod : InputMethodService() {
     private fun releaseHeld(send: Boolean) {
         if (send && currentInputConnection != null) put(held)
         held = ""
+        heldField = null
         keyboard?.heldText = ""
     }
 

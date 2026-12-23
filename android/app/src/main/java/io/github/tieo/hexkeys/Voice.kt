@@ -72,9 +72,12 @@ class Voice(private val context: Context) {
         if (listening) return false
         if (!ready(context)) return false
         val minimum = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+        // Four seconds of buffer, so a delayed reader (a stretch being
+        // recognised, the model loading) overruns into the buffer instead
+        // of dropping samples the microphone already captured.
         val record = AudioRecord(
             MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE,
-            AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(minimum, RATE),
+            AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(minimum, RATE * 4),
         )
         if (record.state != AudioRecord.STATE_INITIALIZED) {
             record.release()
@@ -86,6 +89,10 @@ class Voice(private val context: Context) {
         worker.execute { runCatching { load() } }
         record.startRecording()
         Thread {
+            // Recording outranks recognition, which runs four threads at
+            // background priority: a starved reader overruns the buffer
+            // above and loses the words it was too late for.
+            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO)
             try {
                 listen({ chunk -> record.read(chunk, 0, chunk.size) }, dictation)
             } finally {
@@ -110,8 +117,9 @@ class Voice(private val context: Context) {
                 Thread.sleep(CHUNK_MS.toLong())
                 val count = minOf(chunk.size, audio.size - position)
                 if (count <= 0) {
+                    // No more audio: -1 ends dictation (see listen).
                     listening = false
-                    return@listen 0
+                    return@listen -1
                 }
                 audio.copyInto(chunk, 0, position, position + count)
                 position += count
@@ -133,59 +141,99 @@ class Voice(private val context: Context) {
      * and can make up words.
      */
     private fun listen(read: (ShortArray) -> Int, dictation: Dictation) {
-        val chunk = ShortArray(CHUNK)
-        val stretch = FloatArray(RATE * MAX_STRETCH_MS / 1000)
+        // Loudness is measured per fixed 100 ms frame, however the reads
+        // arrive: a read is not a frame, and treating it as one shifted
+        // every later cut by the parts it fell short by.
+        val raw = ShortArray(CHUNK)
+        val limit = RATE * MAX_STRETCH_MS / 1000
+        val stretch = FloatArray(limit + CHUNK)
         var count = 0
         val loudness = ArrayList<Float>()
         var spoken = false
-        var handedOnSpeech = false
         var quietFor = 0
-        var floor = 1f
+        // Seeded low, not from the first frame: that frame may already be
+        // speech, and a floor taken from it puts the threshold above the
+        // speech that follows, so the first stretch is thrown away.
+        var floor = SPEECH_LEVEL / 3f
+        var frameCount = 0
+        var frameSum = 0f
         val until = startedAt + MAX_MINUTES * 60_000L
-        fun handOn(end: Int) {
-            if (spoken) {
-                recognise(stretch.copyOf(end), dictation)
-                handedOnSpeech = true
-            }
-            stretch.copyInto(stretch, 0, end, count)
-            count -= end
-            loudness.subList(0, minOf(loudness.size, end / CHUNK)).clear()
+
+        fun hasSpeech(frames: List<Float>): Boolean {
+            if (frames.isEmpty()) return false
+            val peak = frames.max()
+            // Above the absolute level, or clearly above the stretch's own
+            // quietest frame: a soft word after a pause, in a quiet room,
+            // is speech however far below the level it sits. Steady room
+            // noise is neither modulated nor loud, and is left alone.
+            return peak > SPEECH_LEVEL * 0.6f &&
+                (peak > frames.min() * 2f || peak > MAX_SPEECH_LEVEL)
+        }
+
+        /** Hands the stretch up to [recogniseEnd] on; [keepFrom] stays as the next stretch's start. */
+        fun handOn(recogniseEnd: Int, keepFrom: Int) {
+            val handed = loudness.subList(0, (recogniseEnd / CHUNK).coerceAtMost(loudness.size))
+            if (hasSpeech(handed)) recognise(stretch.copyOf(recogniseEnd), dictation)
+            stretch.copyInto(stretch, 0, keepFrom, count)
+            count -= keepFrom
+            loudness.subList(0, (keepFrom / CHUNK).coerceAtMost(loudness.size)).clear()
             spoken = loudness.any { it > threshold(floor) }
             quietFor = 0
         }
+
+        fun onFrame(rms: Float) {
+            loudness += rms
+            if (rms > threshold(floor)) {
+                spoken = true
+                quietFor = 0
+            } else {
+                quietFor += CHUNK_MS
+                // A quiet frame is the room's own noise: follow it down at
+                // once and up slowly, so a pause does not lift the
+                // threshold over the soft speech that resumes after it.
+                floor = if (rms < floor) rms.coerceAtLeast(MIN_FLOOR)
+                else floor + (rms - floor) * 0.02f
+            }
+            main.post { dictation.level(rms) }
+            if (spoken && quietFor >= PAUSE_MS && count >= RATE * MIN_STRETCH_MS / 1000) {
+                // The pause is below the threshold, so no word is in it:
+                // handing it to both stretches gives the next one leading
+                // quiet to start in, instead of speech at its first sample.
+                handOn(count, count - RATE * PAUSE_MS / 1000)
+            } else if (count >= limit) {
+                // Too long without a pause: cut at the quietest tenth of a
+                // second of the last few, that tenth of a second going to
+                // both sides as the quiet each cut speech needs.
+                val recent = loudness.size - CUT_SEARCH_CHUNKS
+                val quietest = (maxOf(1, recent) until loudness.size).minBy { loudness[it] }
+                handOn(minOf(count, (quietest + 1) * CHUNK), quietest * CHUNK)
+            }
+        }
+
         try {
             while (listening && android.os.SystemClock.uptimeMillis() < until) {
-                val read = read(chunk)
-                if (read <= 0) continue
-                var sum = 0f
+                val read = read(raw)
+                if (read < 0) break
+                if (read == 0) continue
                 for (i in 0 until read) {
-                    val value = chunk[i] / 32768f
+                    val value = raw[i] / 32768f
                     stretch[count++] = value
-                    sum += value * value
-                }
-                val rms = kotlin.math.sqrt(sum / read)
-                loudness += rms
-                // The quietest moment so far is the room's own noise.
-                floor = minOf(floor, rms.coerceAtLeast(0.001f))
-                if (rms > threshold(floor)) {
-                    spoken = true
-                    quietFor = 0
-                } else {
-                    quietFor += CHUNK_MS
-                }
-                main.post { dictation.level(rms) }
-                if (spoken && quietFor >= PAUSE_MS && count >= RATE * MIN_STRETCH_MS / 1000) {
-                    handOn(count)
-                } else if (count + CHUNK > stretch.size) {
-                    // Too long without a pause: cut at the quietest tenth of a second of the last few.
-                    val recent = loudness.size - CUT_SEARCH_CHUNKS
-                    val quietest = (maxOf(1, recent) until loudness.size).minBy { loudness[it] }
-                    handOn(quietest * CHUNK)
+                    frameSum += value * value
+                    if (++frameCount == CHUNK) {
+                        val rms = kotlin.math.sqrt(frameSum / frameCount)
+                        frameCount = 0
+                        frameSum = 0f
+                        onFrame(rms)
+                    }
                 }
             }
-            // After a pause, a quiet ending can be above the room noise but
-            // below the minimum level used to decide when to split speech.
-            if (spoken || (handedOnSpeech && loudness.any { it > floor * 3f })) {
+            // The last frame may be cut short by stopping; it still counts.
+            if (frameCount > 0) {
+                val rms = kotlin.math.sqrt(frameSum / frameCount)
+                loudness += rms
+                if (rms > threshold(floor)) spoken = true
+            }
+            if (count > 0 && hasSpeech(loudness)) {
                 recognise(stretch.copyOf(count), dictation)
             }
         } finally {
@@ -194,10 +242,17 @@ class Voice(private val context: Context) {
         }
     }
 
-    private fun threshold(floor: Float) = maxOf(SPEECH_LEVEL, floor * 3f)
+    /** The level a frame must pass to count as speech: the room's noise, three times over, but never so high that soft speech in a loud room falls under it. */
+    private fun threshold(floor: Float) = minOf(maxOf(SPEECH_LEVEL, floor * 3f), MAX_SPEECH_LEVEL)
 
     /** Recognises one stretch after those before it and hands on its text. */
-    private fun recognise(audio: FloatArray, dictation: Dictation) {
+    private fun recognise(stretch: FloatArray, dictation: Dictation) {
+        // Quiet before and after, whatever the stretch begins and ends
+        // with: speech starting at the first sample or cut off at the
+        // last loses its first or last words, at the start of a dictation
+        // and at every cut in the middle of one.
+        val audio = FloatArray(PAD_SAMPLES * 2 + stretch.size)
+        stretch.copyInto(audio, PAD_SAMPLES)
         main.post {
             pending += 1
             dictation.changed()
@@ -251,6 +306,15 @@ class Voice(private val context: Context) {
 
         /** Loudness below which nothing counts as speech, however quiet the room. */
         private const val SPEECH_LEVEL = 0.01f
+
+        /** The level speech counts at, however loud the room: soft speech under a louder floor is still speech. */
+        private const val MAX_SPEECH_LEVEL = 0.025f
+
+        /** The quietest room the floor can sink to. */
+        private const val MIN_FLOOR = 0.001f
+
+        /** Quiet padding at both ends of what the model hears, so no word sits at its first or last sample. */
+        private const val PAD_SAMPLES = RATE * 300 / 1000
 
         /** The longest dictation. */
         private const val MAX_MINUTES = 10
