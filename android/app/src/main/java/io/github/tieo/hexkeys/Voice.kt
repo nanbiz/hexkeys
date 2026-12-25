@@ -24,6 +24,8 @@ class Dictation(
     val text: (String) -> Unit,
     /** Listening stopped, or a stretch was handed on or finished recognising. */
     val changed: () -> Unit,
+    /** The whole dictation re-decoded, replacing what the stretches put in: used when a stretch recognised to nothing. */
+    val replace: (String) -> Unit = {},
 )
 
 /**
@@ -64,6 +66,9 @@ class Voice(private val context: Context) {
     /** Text handed on so far in this dictation; the next stretch's overlap with it is taken back out. */
     private var recognisedText = ""
 
+    /** Stretches of speech that recognised to nothing, even after retries: the dictation is re-decoded whole at the end for them. */
+    private var failedStretches = 0
+
     /** When listening started, as [android.os.SystemClock.uptimeMillis]. */
     var startedAt = 0L
         private set
@@ -90,6 +95,7 @@ class Voice(private val context: Context) {
         }
         listening = true
         recognisedText = ""
+        failedStretches = 0
         startedAt = android.os.SystemClock.uptimeMillis()
         // Loaded while the first words are spoken rather than after them.
         worker.execute { runCatching { load() } }
@@ -117,6 +123,7 @@ class Voice(private val context: Context) {
         if (listening) return
         listening = true
         recognisedText = ""
+        failedStretches = 0
         startedAt = android.os.SystemClock.uptimeMillis()
         var position = 0
         Thread {
@@ -175,6 +182,12 @@ class Voice(private val context: Context) {
         var dumpLog: java.io.BufferedWriter? = null
         var dumpSamples = 0L
         var dumpReads = 0
+        // The whole dictation's audio, kept in every build: if a stretch
+        // of speech recognises to nothing (some slices decode empty
+        // however they are padded), the dictation is decoded whole from
+        // this at the end instead of losing those sentences.
+        val sessionFile = File(context.cacheDir, "voice-session.pcm")
+        val sessionPcm = runCatching { BufferedOutputStream(FileOutputStream(sessionFile), 65_536) }.getOrNull()
         if (BuildConfig.DEBUG) {
             val dir = File(context.filesDir, "voice-dump").apply { mkdirs() }
             // Every dictation keeps its own capture; only the last few
@@ -265,13 +278,14 @@ class Voice(private val context: Context) {
                     break
                 }
                 if (read == 0) continue
-                if (dumpPcm != null) {
+                if (dumpPcm != null || sessionPcm != null) {
                     val bytes = ByteArray(read * 2)
                     for (i in 0 until read) {
                         bytes[i * 2] = (raw[i].toInt() and 0xff).toByte()
                         bytes[i * 2 + 1] = (raw[i].toInt() shr 8 and 0xff).toByte()
                     }
                     runCatching { dumpPcm?.write(bytes) }
+                    runCatching { sessionPcm?.write(bytes) }
                     dumpSamples += read
                     dlog("read n=$read")
                 }
@@ -304,6 +318,29 @@ class Voice(private val context: Context) {
                 runCatching { dumpLog?.close() }
                 runCatching { dumpPcm?.close() }
             }
+            runCatching { sessionPcm?.flush() }
+            runCatching { sessionPcm?.close() }
+            // A stretch of speech recognised to nothing, even retried:
+            // decode the whole dictation from the session audio and let
+            // it replace what the stretches put in.
+            if (failedStretches > 0 && dumpSamples in 1..(120L * RATE)) {
+                main.post {
+                    pending += 1
+                    dictation.changed()
+                }
+                worker.execute {
+                    val whole = runCatching { decodeWhole(sessionFile) }.getOrDefault("")
+                    if (BuildConfig.DEBUG) android.util.Log.i("hexkeys", "voice whole re-decoded: $whole")
+                    main.post {
+                        pending -= 1
+                        if (whole.isNotBlank()) dictation.replace(whole)
+                        dictation.changed()
+                    }
+                    runCatching { sessionFile.delete() }
+                }
+            } else {
+                runCatching { sessionFile.delete() }
+            }
             listening = false
             main.post { dictation.changed() }
         }
@@ -314,21 +351,23 @@ class Voice(private val context: Context) {
 
     /** Recognises one stretch after those before it and hands on its text. */
     private fun recognise(stretch: FloatArray, dictation: Dictation) {
-        // Quiet before and after, whatever the stretch begins and ends
-        // with: speech starting at the first sample or cut off at the
-        // last loses its first or last words, at the start of a dictation
-        // and at every cut in the middle of one.
-        val audio = FloatArray(PAD_SAMPLES * 2 + stretch.size)
-        stretch.copyInto(audio, PAD_SAMPLES)
         main.post {
             pending += 1
             dictation.changed()
         }
         worker.execute {
-            val text = runCatching {
-                // A new line in the text would send the message in some apps.
-                load()?.transcribe(audio)?.replace(Regex("\\s+"), " ")?.trim().orEmpty()
-            }.getOrDefault("")
+            var text = decodeSlice(stretch)
+            // Some slices decode to nothing however they are padded,
+            // speech throughout them: starting a little later into the
+            // slice often gives the decoder a footing it can use.
+            if (text.isBlank()) {
+                for (trim in listOf(RATE * 160 / 1000, RATE * 500 / 1000)) {
+                    if (stretch.size > trim + RATE) {
+                        text = decodeSlice(stretch.copyOfRange(trim, stretch.size))
+                        if (text.isNotBlank()) break
+                    }
+                }
+            }
             if (BuildConfig.DEBUG) android.util.Log.i("hexkeys", "voice stretch recognised: $text")
             main.post {
                 pending -= 1
@@ -341,21 +380,69 @@ class Voice(private val context: Context) {
                         recognisedText = if (recognisedText.isEmpty()) fresh else "$recognisedText $fresh"
                         dictation.text(fresh)
                     }
+                } else {
+                    failedStretches += 1
                 }
                 dictation.changed()
             }
         }
     }
 
-    /** [next] without the longest run of its first words that [previous] already ended with. */
+    /** Decodes one slice of audio, with quiet padding at both ends, however it begins and ends. */
+    private fun decodeSlice(slice: FloatArray): String {
+        // Quiet before and after, whatever the slice begins and ends
+        // with: speech starting at the first sample or cut off at the
+        // last loses its first or last words, at the start of a dictation
+        // and at every cut in the middle of one.
+        val audio = FloatArray(PAD_SAMPLES * 2 + slice.size)
+        slice.copyInto(audio, PAD_SAMPLES)
+        return runCatching {
+            // A new line in the text would send the message in some apps.
+            load()?.transcribe(audio)?.replace(Regex("\\s+"), " ")?.trim().orEmpty()
+        }.onFailure {
+            if (BuildConfig.DEBUG) android.util.Log.e("hexkeys", "transcribe failed", it)
+        }.getOrDefault("")
+    }
+
+    /** Decodes a whole dictation kept as 16 kHz s16le audio in [file]. */
+    private fun decodeWhole(file: File): String {
+        val bytes = file.readBytes()
+        val count = bytes.size / 2
+        if (count <= 0) return ""
+        val shorts = ShortArray(count)
+        java.nio.ByteBuffer.wrap(bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(shorts)
+        return decodeSlice(FloatArray(count) { shorts[it] / 32768f })
+    }
+
+    /**
+     * [next] without the words it shares with the end of [previous]: the
+     * stretch it came from starts inside the one before it, so its first
+     * words are that stretch's last ones again, recognised afresh and so
+     * not word for word, nor always at the very start of its text.
+     */
     private fun withoutOverlap(previous: String, next: String): String {
         fun cleaned(word: String) = word.lowercase().trim { !it.isLetterOrDigit() && it != '\'' }
-        val before = previous.split(Regex("\\s+")).filter { it.isNotEmpty() }.map(::cleaned).filter { it.isNotEmpty() }
+        val before = previous.split(Regex("\\s+")).filter { cleaned(it).isNotEmpty() }.map(::cleaned)
         val words = next.split(Regex("\\s+")).filter { cleaned(it).isNotEmpty() }
         val upcoming = words.map(::cleaned)
-        var shared = minOf(before.size, upcoming.size)
-        while (shared > 0 && before.takeLast(shared) != upcoming.take(shared)) shared--
-        return words.drop(shared).joinToString(" ")
+        for (length in minOf(before.size, upcoming.size) downTo 2) {
+            // The previous stretch may add a word or two of its own at
+            // the end that the next one does not have.
+            for (extra in 0..3) {
+                val end = before.size - extra
+                if (end - length < 0) continue
+                val shared = before.subList(end - length, end)
+                for (at in 0..6) {
+                    if (at + length > upcoming.size) continue
+                    val segment = upcoming.subList(at, at + length)
+                    val matches = shared.indices.count { shared[it] == segment[it] }
+                    if (matches >= maxOf(2, (7 * length + 9) / 10) && (shared[0] == segment[0] || matches == length)) {
+                        return words.drop(at + length).joinToString(" ")
+                    }
+                }
+            }
+        }
+        return next
     }
 
     /** Loads the model unless it is loaded already; null when it is not downloaded. Runs on [worker]. */

@@ -1116,6 +1116,7 @@ class HexInputMethod : InputMethodService() {
             return
         }
         dictationField = fieldOf(currentInputEditorInfo)
+        dictatedInserted = ""
         val started = voice.start(Dictation(
             level = { view.voiceLevel(it) },
             text = { text -> dictated(text) },
@@ -1123,6 +1124,7 @@ class HexInputMethod : InputMethodService() {
                 view.listening = voice.listening
                 view.recognising = voice.pending
             },
+            replace = { whole -> replaced(whole) },
         ))
         if (started) view.listening = true
     }
@@ -1157,6 +1159,9 @@ class HexInputMethod : InputMethodService() {
     /** The field [held] was dictated for, as [fieldOf] names it; held text only rejoins a dictation of that field. */
     private var heldField: String? = null
 
+    /** What this dictation has put into its field, exactly as committed; a whole re-decode replaces it while it is still intact there. */
+    private var dictatedInserted = ""
+
     /** A field by its app, its id and its kind, to tell whether it is still the same one. */
     private fun fieldOf(info: EditorInfo?) = info?.let { "${it.packageName}/${it.fieldId}/${it.inputType}" }
 
@@ -1183,7 +1188,7 @@ class HexInputMethod : InputMethodService() {
                 heldField = null
                 keyboard?.heldText = ""
             }
-            put(all)
+            dictatedInserted += put(all)
         } else {
             if (held.isEmpty()) heldField = dictationField
             held = if (held.isEmpty()) text else "$held $text"
@@ -1191,11 +1196,31 @@ class HexInputMethod : InputMethodService() {
         }
     }
 
-    /** Puts in dictated or pasted text, with a space before it where it follows a word. */
-    private fun put(text: String) {
+    /** Puts in dictated or pasted text, with a space before it where it follows a word; returns what was committed. */
+    private fun put(text: String): String {
         val last = editor.textBefore().lastOrNull()
         val space = last != null && !last.isWhitespace() && last !in OPENING
-        editor.commit((if (space) " " else "") + text)
+        val committed = (if (space) " " else "") + text
+        editor.commit(committed)
+        return committed
+    }
+
+    /**
+     * The dictation decoded whole, because a stretch of it recognised to
+     * nothing: takes the place of what the stretches put in, while that
+     * is still in the dictation's field untouched, the keyboard shown
+     * and nothing held back from it.
+     */
+    private fun replaced(whole: String) {
+        val same = isInputViewShown && currentInputConnection != null && fieldOf(currentInputEditorInfo) == dictationField
+        if (BuildConfig.DEBUG) android.util.Log.i("hexkeys", "dictated replace same=$same held='$held' inserted='${dictatedInserted.takeLast(64)}' whole='$whole'")
+        if (!same || held.isNotEmpty() || editor.hasSelection || whole.isBlank()) return
+        // The copy of the text before the cursor reaches back 64
+        // characters, so only the tail of what was put in can be checked
+        // for still being there untouched.
+        if (dictatedInserted.isNotEmpty() && !editor.textBefore().endsWith(dictatedInserted.takeLast(64))) return
+        if (dictatedInserted.isNotEmpty()) editor.deleteBefore(dictatedInserted.length)
+        dictatedInserted = put(whole)
     }
 
     /** The held text goes into the field open now, or away. */
