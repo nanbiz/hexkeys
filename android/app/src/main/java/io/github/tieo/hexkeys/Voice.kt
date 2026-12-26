@@ -207,7 +207,10 @@ class Voice(private val context: Context) {
             dumpPcm = BufferedOutputStream(FileOutputStream(File(dir, "mic-$stamp.pcm")), 65_536)
             val logFile = File(dir, "mic-$stamp.log")
             dumpLogFile = logFile
-            dumpLog = logFile.bufferedWriter()
+            // Append mode: recognised lines are appended through a second
+            // writer, and a writer holding a stale offset would overwrite
+            // them when it next flushes.
+            dumpLog = java.io.BufferedWriter(java.io.FileWriter(logFile, true))
             dumpLog?.write("session startedAt=$startedAt wall=${System.currentTimeMillis()}\n")
             dumpLog?.flush()
         }

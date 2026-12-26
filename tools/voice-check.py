@@ -40,6 +40,29 @@ def word_diff(a, b):
     return dp[len(B)]
 
 
+def strip_overlap(previous, nxt):
+    """next without the words it shares with the end of previous (fuzzy, as in the app)."""
+    def cleaned(w):
+        return re.sub(r"^[^a-z0-9']+|[^a-z0-9']+$", "", w.lower())
+    P = [cleaned(w) for w in previous.split() if cleaned(w)]
+    N = [cleaned(w) for w in nxt.split() if cleaned(w)]
+    orig = nxt.split()
+    for k in range(min(len(P), len(N)), 1, -1):
+        for trim in range(0, 4):
+            end = len(P) - trim
+            if end - k < 0:
+                continue
+            suf = P[end - k:end]
+            for j in range(0, 7):
+                if j + k > len(N):
+                    continue
+                seg = N[j:j + k]
+                m = sum(1 for a, b in zip(suf, seg) if a == b)
+                if m >= max(2, -(-7 * k // 10)) and (suf[0] == seg[0] or m == k):
+                    return " ".join(orig[j + k:])
+    return nxt
+
+
 def parse_log(path):
     slices = []
     recognised = []
@@ -117,29 +140,60 @@ def check_session(decoder, pcm_path):
             empty.append([s["start"], s["end"]])
     result["slice_texts"] = slice_texts
     result["empty_slices"] = empty
-    joined = " ".join(t for t in slice_texts if t)
+    # Slices overlap by design, so their texts are deduped before any
+    # comparison; the host's own slice decodes are only a cross-check of
+    # the chunking, since the phone retries dead slices on its own.
+    joined = ""
+    for t in slice_texts:
+        if t:
+            joined = (joined + " " + strip_overlap(joined, t)).strip()
     result["slices_vs_whole_diff"] = word_diff(joined, whole)
-    anomalies = []
+    result["notes"] = []
+    if len(samples) > 120 * 16000:
+        result["notes"].append("over 120 s: the whole-file reference may itself truncate")
+    if recognised and len(recognised) != len(speech_slices):
+        result["notes"].append("recognised log incomplete: %d lines for %d speech slices (pre-fix build?)" % (len(recognised), len(speech_slices)))
     if empty:
-        anomalies.append("empty speech slices: %s" % empty)
+        result["notes"].append("host slice decodes empty: %s" % empty)
     if result["slices_vs_whole_diff"] >= 2:
-        anomalies.append("slices differ from whole by %d words" % result["slices_vs_whole_diff"])
+        result["notes"].append("host slices differ from whole by %d words" % result["slices_vs_whole_diff"])
+    anomalies = []
+    blank = sum(1 for t in recognised if not t)
     if inserted:
         result["inserted"] = inserted
         result["inserted_vs_whole_diff"] = word_diff(" ".join(inserted), whole)
-        if result["inserted_vs_whole_diff"] >= 2:
+        if result["inserted_vs_whole_diff"] >= 2 and len(recognised) == len(speech_slices):
             anomalies.append("inserted text differs from whole recording by %d words" % result["inserted_vs_whole_diff"])
-    if recognised:
-        blank = sum(1 for t in recognised if not t)
+        if blank and whole_logged is None:
+            anomalies.append("%d recognised stretches empty and no whole re-decode" % blank)
+    elif recognised:
+        if len(recognised) != len(speech_slices):
+            result["status"] = "unverifiable"
+            result["why"] = "recognised log incomplete: %d lines for %d speech slices" % (len(recognised), len(speech_slices))
+            result["anomalies"] = anomalies
+            return result
         if blank:
             anomalies.append("%d recognised stretches empty" % blank)
         result["recognised"] = recognised
-        result["recognised_vs_whole_diff"] = word_diff(" ".join(recognised), whole)
-    elif not inserted:
+        deduped = ""
+        for t in recognised:
+            if t:
+                deduped = (deduped + " " + strip_overlap(deduped, t)).strip()
+        result["recognised_vs_whole_diff"] = word_diff(deduped, whole)
+        if result["recognised_vs_whole_diff"] >= 3 and not blank:
+            anomalies.append("recognised text differs from whole by %d words" % result["recognised_vs_whole_diff"])
+    else:
         result["status"] = "unverifiable"
-        result["why"] = "no recognised text recorded in the log (pre-instrumentation session)"
+        result["why"] = "no recognised or inserted text recorded in the log (pre-instrumentation session)"
         result["anomalies"] = anomalies
         return result
+    if recognised:
+        result.setdefault("recognised", recognised)
+        if len(recognised) != len(speech_slices):
+            result["status"] = "unverifiable"
+            result["why"] = "recognised log incomplete: %d lines for %d speech slices" % (len(recognised), len(speech_slices))
+            result["anomalies"] = anomalies
+            return result
     result["status"] = "anomaly" if anomalies else "clean"
     result["anomalies"] = anomalies
     return result
@@ -164,6 +218,8 @@ def main():
         print("%s: %s" % (r["session"], r["status"]))
         for a in r.get("anomalies", []):
             print("  !", a)
+        for a in r.get("notes", []):
+            print("  -", a)
         if r["status"] == "anomaly":
             worst = max(worst, 2)
         elif r["status"] == "unverifiable":
