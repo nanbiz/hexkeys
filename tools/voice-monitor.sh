@@ -38,7 +38,9 @@ done
 scp -q "$(dirname "$0")/voice-check.py" "$HOST:$REMOTE_DIR/" || exit 1
 rsync -aq sessions/ "$HOST:$REMOTE_DIR/sessions/" || exit 1
 bases=$(printf "sessions/%s.pcm " "${new[@]}")
-out=$(ssh -o BatchMode=yes "$HOST" "cd $REMOTE_DIR && .venv/bin/python voice-check.py $bases --json-out monitor-${new[0]}.json" 2>&1)
+# The checker decodes with 4 threads and peaks near 3 GiB; ask the
+# checker host's queue for exactly that, so hub governance sees it.
+out=$(ssh -o BatchMode=yes "$HOST" "cd $REMOTE_DIR && T3CODE_THREAD_ID=hexkeys-voice-monitor remote-run --cpu 4 --mem 4 --max-time 60 --label voice-check -- .venv/bin/python voice-check.py $bases --json-out monitor-${new[0]}.json" 2>&1)
 status=$?
 echo "$out" >> "$STATE/monitor.log"
 if [ "$status" -eq 2 ]; then
