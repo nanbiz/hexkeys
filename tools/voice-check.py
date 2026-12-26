@@ -43,6 +43,7 @@ def word_diff(a, b):
 def parse_log(path):
     slices = []
     recognised = []
+    inserted = []
     whole = None
     start = 0
     with open(path) as f:
@@ -64,9 +65,11 @@ def parse_log(path):
                 slices.append({"start": lo, "end": hi, "speech": speech})
             elif line.startswith("recognised:"):
                 recognised.append(line[len("recognised:"):].strip())
+            elif line.startswith("inserted:"):
+                inserted.append(line[len("inserted:"):].strip())
             elif line.startswith("whole:"):
                 whole = line[len("whole:"):].strip()
-    return slices, recognised, whole
+    return slices, recognised, inserted, whole
 
 
 class Decoder:
@@ -97,7 +100,7 @@ def check_session(decoder, pcm_path):
     if not os.path.exists(log_path):
         result.update(status="unverifiable", why="no log beside the recording")
         return result
-    slices, recognised, whole_logged = parse_log(log_path)
+    slices, recognised, inserted, whole_logged = parse_log(log_path)
     speech_slices = [s for s in slices if s["speech"]]
     result["slices"] = len(slices)
     result["speech_slices"] = len(speech_slices)
@@ -121,13 +124,18 @@ def check_session(decoder, pcm_path):
         anomalies.append("empty speech slices: %s" % empty)
     if result["slices_vs_whole_diff"] >= 2:
         anomalies.append("slices differ from whole by %d words" % result["slices_vs_whole_diff"])
+    if inserted:
+        result["inserted"] = inserted
+        result["inserted_vs_whole_diff"] = word_diff(" ".join(inserted), whole)
+        if result["inserted_vs_whole_diff"] >= 2:
+            anomalies.append("inserted text differs from whole recording by %d words" % result["inserted_vs_whole_diff"])
     if recognised:
         blank = sum(1 for t in recognised if not t)
         if blank:
             anomalies.append("%d recognised stretches empty" % blank)
         result["recognised"] = recognised
         result["recognised_vs_whole_diff"] = word_diff(" ".join(recognised), whole)
-    else:
+    elif not inserted:
         result["status"] = "unverifiable"
         result["why"] = "no recognised text recorded in the log (pre-instrumentation session)"
         result["anomalies"] = anomalies

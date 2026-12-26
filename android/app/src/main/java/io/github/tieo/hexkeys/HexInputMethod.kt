@@ -1188,7 +1188,9 @@ class HexInputMethod : InputMethodService() {
                 heldField = null
                 keyboard?.heldText = ""
             }
-            dictatedInserted += put(all)
+            val committed = put(all)
+            dictatedInserted += committed
+            logInserted(committed)
         } else {
             if (held.isEmpty()) heldField = dictationField
             held = if (held.isEmpty()) text else "$held $text"
@@ -1221,6 +1223,17 @@ class HexInputMethod : InputMethodService() {
         if (dictatedInserted.isNotEmpty() && !editor.textBefore().endsWith(dictatedInserted.takeLast(64))) return
         if (dictatedInserted.isNotEmpty()) editor.deleteBefore(dictatedInserted.length)
         dictatedInserted = put(whole)
+        logInserted(dictatedInserted)
+    }
+
+    /** Appends what was just put into the field to the current recording's log, for the monitor's diff against the recording. */
+    private fun logInserted(committed: String) {
+        if (!BuildConfig.DEBUG) return
+        runCatching {
+            val dir = java.io.File(filesDir, "voice-dump")
+            val log = dir.listFiles()?.filter { it.name.endsWith(".log") }?.maxByOrNull { it.lastModified() } ?: return
+            java.io.FileWriter(log, true).use { it.write("inserted: $committed\n") }
+        }
     }
 
     /** The held text goes into the field open now, or away. */
