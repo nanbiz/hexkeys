@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Check one captured dictation against itself.
+
+A debug session is a mic-<stamp>.pcm (the raw microphone stream) beside
+mic-<stamp>.log (read timings, stretch boundaries, recognised text).
+This decodes the recording whole and slice by slice with the same model
+and diffs them: slices that decode empty, or whose text the whole
+reading contradicts, are where words were lost, duplicated, or invented
+by the chunking rather than misheard in the audio.
+
+Usage: voice-check.py [--model-dir DIR] [--json-out FILE] SESSION...
+Each SESSION is a .pcm path, its .log beside it (or a directory of
+mic-*.pcm). Exit 0 when every session checks clean, 2 on anomaly,
+1 when a session cannot be checked (e.g. no recognised text recorded).
+"""
+import argparse
+import json
+import math
+import os
+import re
+import struct
+import sys
+
+PAD = 4800
+
+
+def words(text):
+    return re.findall(r"[a-z0-9']+", text.lower())
+
+
+def word_diff(a, b):
+    A, B = words(a), words(b)
+    dp = list(range(len(B) + 1))
+    for i in range(1, len(A) + 1):
+        prev, dp[0] = dp[0], i
+        for j in range(1, len(B) + 1):
+            cur = dp[j]
+            dp[j] = min(dp[j] + 1, dp[j - 1] + 1, prev + (A[i - 1] != B[j - 1]))
+            prev = cur
+    return dp[len(B)]
+
+
+def parse_log(path):
+    slices = []
+    recognised = []
+    whole = None
+    start = 0
+    with open(path) as f:
+        for line in f:
+            m = re.search(r"(handOn|final)\b(.*)", line)
+            if m:
+                rest = m.group(2)
+                abs_start = re.search(r"absStart=(\d+)", rest)
+                abs_end = re.search(r"absEnd=(\d+)", rest)
+                if abs_start and abs_end:
+                    lo, hi = int(abs_start.group(1)), int(abs_end.group(1))
+                else:
+                    end = int(re.search(r"end=(\d+)", rest).group(1)) if m.group(1) == "handOn" else int(re.search(r"count=(\d+)", rest).group(1))
+                    lo = start
+                    hi = start + end
+                    if m.group(1) == "handOn":
+                        start += int(re.search(r"keepFrom=(\d+)", rest).group(1))
+                speech = "speech=true" in rest
+                slices.append({"start": lo, "end": hi, "speech": speech})
+            elif line.startswith("recognised:"):
+                recognised.append(line[len("recognised:"):].strip())
+            elif line.startswith("whole:"):
+                whole = line[len("whole:"):].strip()
+    return slices, recognised, whole
+
+
+class Decoder:
+    def __init__(self, model_dir):
+        import sherpa_onnx
+        self.rec = sherpa_onnx.OfflineRecognizer.from_transducer(
+            encoder=os.path.join(model_dir, "encoder.int8.onnx"),
+            decoder=os.path.join(model_dir, "decoder.int8.onnx"),
+            joiner=os.path.join(model_dir, "joiner.int8.onnx"),
+            tokens=os.path.join(model_dir, "tokens.txt"),
+            num_threads=4, sample_rate=16000, feature_dim=80,
+            model_type="nemo_transducer")
+
+    def decode(self, samples):
+        audio = [0.0] * PAD + samples + [0.0] * PAD
+        stream = self.rec.create_stream()
+        stream.accept_waveform(16000, audio)
+        self.rec.decode_stream(stream)
+        return stream.result.text.strip()
+
+
+def check_session(decoder, pcm_path):
+    log_path = pcm_path[:-4] + ".log" if pcm_path.endswith(".pcm") else pcm_path + ".log"
+    with open(pcm_path, "rb") as f:
+        raw = f.read()
+    samples = [s / 32768.0 for s in struct.unpack("<%dh" % (len(raw) // 2), raw)]
+    result = {"session": os.path.basename(pcm_path), "samples": len(samples)}
+    if not os.path.exists(log_path):
+        result.update(status="unverifiable", why="no log beside the recording")
+        return result
+    slices, recognised, whole_logged = parse_log(log_path)
+    speech_slices = [s for s in slices if s["speech"]]
+    result["slices"] = len(slices)
+    result["speech_slices"] = len(speech_slices)
+    whole = decoder.decode(samples)
+    result["whole"] = whole
+    if whole_logged is not None:
+        result["whole_logged"] = whole_logged
+    slice_texts = []
+    empty = []
+    for s in speech_slices:
+        text = decoder.decode(samples[s["start"]:s["end"]])
+        slice_texts.append(text)
+        if not text:
+            empty.append([s["start"], s["end"]])
+    result["slice_texts"] = slice_texts
+    result["empty_slices"] = empty
+    joined = " ".join(t for t in slice_texts if t)
+    result["slices_vs_whole_diff"] = word_diff(joined, whole)
+    anomalies = []
+    if empty:
+        anomalies.append("empty speech slices: %s" % empty)
+    if result["slices_vs_whole_diff"] >= 2:
+        anomalies.append("slices differ from whole by %d words" % result["slices_vs_whole_diff"])
+    if recognised:
+        blank = sum(1 for t in recognised if not t)
+        if blank:
+            anomalies.append("%d recognised stretches empty" % blank)
+        result["recognised"] = recognised
+        result["recognised_vs_whole_diff"] = word_diff(" ".join(recognised), whole)
+    else:
+        result["status"] = "unverifiable"
+        result["why"] = "no recognised text recorded in the log (pre-instrumentation session)"
+        result["anomalies"] = anomalies
+        return result
+    result["status"] = "anomaly" if anomalies else "clean"
+    result["anomalies"] = anomalies
+    return result
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("sessions", nargs="+")
+    ap.add_argument("--model-dir", default=os.environ.get("VOICE_MODEL_DIR", "."))
+    ap.add_argument("--json-out")
+    args = ap.parse_args()
+    paths = []
+    for s in args.sessions:
+        if os.path.isdir(s):
+            paths += sorted(os.path.join(s, f) for f in os.listdir(s) if f.endswith(".pcm"))
+        else:
+            paths.append(s)
+    decoder = Decoder(args.model_dir)
+    results = [check_session(decoder, p) for p in sorted(paths)]
+    worst = 0
+    for r in results:
+        print("%s: %s" % (r["session"], r["status"]))
+        for a in r.get("anomalies", []):
+            print("  !", a)
+        if r["status"] == "anomaly":
+            worst = max(worst, 2)
+        elif r["status"] == "unverifiable":
+            worst = max(worst, 1)
+    if args.json_out:
+        with open(args.json_out, "w") as f:
+            json.dump(results, f, indent=1)
+    return worst
+
+
+if __name__ == "__main__":
+    sys.exit(main())

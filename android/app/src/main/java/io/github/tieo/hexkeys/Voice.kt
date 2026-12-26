@@ -69,6 +69,9 @@ class Voice(private val context: Context) {
     /** Stretches of speech that recognised to nothing, even after retries: the dictation is re-decoded whole at the end for them. */
     private var failedStretches = 0
 
+    /** The current session's debug log file, recognised text included: logcat rotates, this stays with the recording. */
+    private var dumpLogFile: File? = null
+
     /** When listening started, as [android.os.SystemClock.uptimeMillis]. */
     var startedAt = 0L
         private set
@@ -182,6 +185,7 @@ class Voice(private val context: Context) {
         var dumpLog: java.io.BufferedWriter? = null
         var dumpSamples = 0L
         var dumpReads = 0
+        var stretchAbsStart = 0L
         // The whole dictation's audio, kept in every build: if a stretch
         // of speech recognises to nothing (some slices decode empty
         // however they are padded), the dictation is decoded whole from
@@ -201,7 +205,9 @@ class Voice(private val context: Context) {
             File(dir, "mic.pcm").delete()
             File(dir, "mic.log").delete()
             dumpPcm = BufferedOutputStream(FileOutputStream(File(dir, "mic-$stamp.pcm")), 65_536)
-            dumpLog = File(dir, "mic-$stamp.log").bufferedWriter()
+            val logFile = File(dir, "mic-$stamp.log")
+            dumpLogFile = logFile
+            dumpLog = logFile.bufferedWriter()
             dumpLog?.write("session startedAt=$startedAt wall=${System.currentTimeMillis()}\n")
             dumpLog?.flush()
         }
@@ -228,7 +234,8 @@ class Voice(private val context: Context) {
         /** Hands the stretch up to [recogniseEnd] on; [keepFrom] stays as the next stretch's start. */
         fun handOn(recogniseEnd: Int, keepFrom: Int) {
             val handed = loudness.subList(0, (recogniseEnd / CHUNK).coerceAtMost(loudness.size))
-            dlog("handOn end=$recogniseEnd keepFrom=$keepFrom count=$count peak=${handed.maxOrNull()} min=${handed.minOrNull()} speech=${hasSpeech(handed)}")
+            dlog("handOn absStart=$stretchAbsStart absEnd=${stretchAbsStart + recogniseEnd} end=$recogniseEnd keepFrom=$keepFrom count=$count peak=${handed.maxOrNull()} min=${handed.minOrNull()} speech=${hasSpeech(handed)}")
+            stretchAbsStart += keepFrom
             if (hasSpeech(handed)) recognise(stretch.copyOf(recogniseEnd), dictation)
             stretch.copyInto(stretch, 0, keepFrom, count)
             count -= keepFrom
@@ -307,7 +314,7 @@ class Voice(private val context: Context) {
                 loudness += rms
                 if (rms > threshold(floor)) spoken = true
             }
-            dlog("final count=$count peak=${loudness.maxOrNull()} min=${loudness.minOrNull()} speech=${hasSpeech(loudness)}")
+            dlog("final absStart=$stretchAbsStart absEnd=${stretchAbsStart + count} count=$count peak=${loudness.maxOrNull()} min=${loudness.minOrNull()} speech=${hasSpeech(loudness)}")
             if (count > 0 && hasSpeech(loudness)) {
                 recognise(stretch.copyOf(count), dictation)
             }
@@ -331,6 +338,7 @@ class Voice(private val context: Context) {
                 worker.execute {
                     val whole = runCatching { decodeWhole(sessionFile) }.getOrDefault("")
                     if (BuildConfig.DEBUG) android.util.Log.i("hexkeys", "voice whole re-decoded: $whole")
+                    logLine("whole: $whole")
                     main.post {
                         pending -= 1
                         if (whole.isNotBlank()) dictation.replace(whole)
@@ -369,6 +377,7 @@ class Voice(private val context: Context) {
                 }
             }
             if (BuildConfig.DEBUG) android.util.Log.i("hexkeys", "voice stretch recognised: $text")
+            logLine("recognised: $text")
             main.post {
                 pending -= 1
                 if (text.isNotBlank()) {
@@ -386,6 +395,12 @@ class Voice(private val context: Context) {
                 dictation.changed()
             }
         }
+    }
+
+    /** Appends a line to the current session's debug log, next to its recording. */
+    private fun logLine(line: String) {
+        if (!BuildConfig.DEBUG) return
+        runCatching { java.io.FileWriter(dumpLogFile ?: return, true).use { it.write("$line\n") } }
     }
 
     /** Decodes one slice of audio, with quiet padding at both ends, however it begins and ends. */
