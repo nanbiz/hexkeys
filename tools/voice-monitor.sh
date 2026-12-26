@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Regular check-up for captured dictations: pull new sessions from the
 # phone, transcribe them whole on the checker host, and diff against
 # what the keyboard produced. Clean sessions are filed away silently;
