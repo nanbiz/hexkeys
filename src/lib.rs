@@ -1552,6 +1552,14 @@ impl Keyboard {
     /// Follows the finger. Only a delete swipe acts while the finger moves;
     /// everything else waits for it to lift.
     pub fn touch_move(&mut self, at: Point, time: u64) -> Action {
+        self.touch_move_as_of(at, time, time)
+    }
+
+    /// As [`Keyboard::touch_move`], but the flick clamp on delete letters
+    /// counts the stroke as lasting until `clamp_time`, not `time`: the
+    /// lift's own final move must not unclamp a flick that was still quick
+    /// at its last movement and happened to lift after flick time.
+    fn touch_move_as_of(&mut self, at: Point, time: u64, clamp_time: u64) -> Action {
         if self.popup.is_some() {
             self.popup_move(at);
             return Action::Nothing;
@@ -1588,7 +1596,7 @@ impl Keyboard {
             touch.acted = true;
             touch.cursor = Some(Cursor { origin: touch.start, dx: 0, dy: 0, edge_steps: 0 });
             self.touch = Some(touch);
-            return self.touch_move(at, time);
+            return self.touch_move_as_of(at, time, clamp_time);
         }
         touch.path.push(at);
         let from_start = distance(at, touch.start);
@@ -1623,7 +1631,7 @@ impl Keyboard {
         let reach = self.delete_reach(&touch, time);
         let back_reach = reach + RESTORE_SLACK * w;
         let letters = self.delete_progress(start, finger).0;
-        let letters = if time - touch.start_time < FAST_MS { letters.clamp(-1, 1) } else { letters };
+        let letters = if clamp_time - touch.start_time < FAST_MS { letters.clamp(-1, 1) } else { letters };
         let forwards = (letters, self.delete_progress(start, reach).1);
         let back = (self.delete_progress(start, finger + RESTORE_SLACK * w).0, self.delete_progress(start, back_reach).1);
         let in_endless = self.delete_zone(start, reach) == 2;
@@ -1661,7 +1669,8 @@ impl Keyboard {
             self.touch = None;
             return self.popup_release();
         }
-        let moved = self.touch_move(at, time);
+        let clamp_time = self.touch.as_ref().map_or(time, |touch| touch.last_time);
+        let moved = self.touch_move_as_of(at, time, clamp_time);
         let Some(touch) = self.touch.take() else { return moved };
         if touch.acted {
             return Action::Redraw;
@@ -3195,6 +3204,25 @@ mod tests {
         let first = keyboard.touch_move(Point { x: o.x - 0.7 * w, y: o.y }, 50);
         assert_eq!(first, Action::Delete { letters: 1, words: 0, endless: 0, started: true }, "a flick takes one");
         assert_eq!(keyboard.touch_up(Point { x: o.x - 1.4 * w, y: o.y + 0.1 * w }, 100), Action::Nothing, "and no more");
+    }
+
+    #[test]
+    fn a_flick_lifted_just_past_flick_time_still_takes_one_letter() {
+        // The phone, 2026-12-09: a flick across the number row took more
+        // than one letter. While the stroke is quicker than a flick the
+        // letters are clamped to one; lifting just past that time, far
+        // across the row, must not unclamp them all at once.
+        let mut keyboard = Keyboard::new(honeycomb(), 1008.0, 1.0, 400);
+        let w = keyboard.layout.cell_width;
+        let y = keyboard.layout.numbers_bottom / 2.0;
+        let at = |x: f32| Point { x, y };
+        keyboard.touch_down(at(1007.0), 0);
+        let first = keyboard.touch_move(at(1007.0 - 2.0 * w), 80);
+        assert_eq!(amounts(&first).0, 1, "clamped to one letter while quick: {first:?}");
+        let second = keyboard.touch_move(at(1007.0 - 3.2 * w), 140);
+        assert!(matches!(second, Action::Nothing | Action::Delete { letters: 1, .. }), "still quick: {second:?}");
+        let lifted = keyboard.touch_up(at(1007.0 - 3.2 * w), 200);
+        assert!(!matches!(lifted, Action::Delete { letters, .. } if letters > 1), "lifted just past flick time: one letter; first={first:?} second={second:?} lifted={lifted:?} w={w}");
     }
 
     #[test]
