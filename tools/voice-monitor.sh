@@ -1,55 +1,42 @@
 #!/usr/bin/env bash
-# Regular check-up for captured dictations: pull new sessions from the
-# phone, transcribe them whole on the checker host, and diff against
-# what the keyboard produced. Clean sessions are filed away silently;
-# anomalies land in the state directory's anomalies.log and update the
-# bug report. Run by cron every 30 minutes; safe to run by hand any
-# time. Local values (checker host, bug report id) come from the
-# environment or $STATE/monitor.env, never from this file.
-set -uo pipefail
+# The timer retries captured sessions offline. A verdict stays in the
+# outbox until the incident update and owner notification both succeed.
+set -euo pipefail
+umask 077
+here=$(dirname "$(realpath "$0")")
 STATE="${VOICE_MONITOR_STATE:-$HOME/.local/state/hexkeys-voice-monitor}"
-[ -f "$STATE/monitor.env" ] && . "$STATE/monitor.env"
+[ ! -f "$STATE/monitor.env" ] || . "$STATE/monitor.env"
 HOST="${VOICE_MONITOR_HOST:-}"
 REMOTE_DIR="${VOICE_MONITOR_REMOTE:-$HOME/voice-analysis}"
-mkdir -p "$STATE/sessions"
-cd "$STATE" || exit 1
+mkdir -p "$STATE"/{sessions,outbox}
+cd "$STATE"
+exec 9>monitor.lock
+flock -n 9 || exit 0
+touch checked.txt
 
-serial=$(adb-phone 2>/dev/null) || exit 0
-[ -n "$serial" ] || exit 0
-
-listing=$(adb -s "$serial" shell run-as io.github.tieo.hexkeys ls files/voice-dump/ 2>/dev/null) || exit 0
-new=()
-for name in $listing; do
-    case "$name" in mic-*.pcm) ;; *) continue;; esac
-    base=${name%.pcm}
-    if [ -e "sessions/$base.pcm" ] || grep -qx "$base" checked.txt 2>/dev/null; then
-        continue
+notify() {
+    local msg="$1. voice-monitor, owner \"Phone dictation failures\""
+    if [[ -n ${VOICE_MONITOR_THREAD:-} ]]; then
+        timeout 25 t3 thread send "$VOICE_MONITOR_THREAD" "$msg" >>monitor.log 2>&1
+    else
+        timeout 25 route-item "$msg" >>monitor.log 2>&1
     fi
-    if adb -s "$serial" exec-out run-as io.github.tieo.hexkeys cat files/voice-dump/$name > "sessions/$name" 2>/dev/null \
-        && adb -s "$serial" exec-out run-as io.github.tieo.hexkeys cat files/voice-dump/$base.log > "sessions/$base.log" 2>/dev/null \
-        && [ -s "sessions/$name" ]; then
-        echo "$base" >> checked.txt
-        new+=("$base")
-    fi
-done
-[ ${#new[@]} -eq 0 ] && exit 0
-[ -n "$HOST" ] || { echo "voice-monitor: VOICE_MONITOR_HOST unset" >> "$STATE/monitor.log"; exit 1; }
+}
 
-scp -q "$(dirname "$0")/voice-check.py" "$HOST:$REMOTE_DIR/" || exit 1
-rsync -aq sessions/ "$HOST:$REMOTE_DIR/sessions/" || exit 1
-bases=$(printf "sessions/%s.pcm " "${new[@]}")
-# The checker decodes with 4 threads and peaks near 3 GiB; ask the
-# checker host's queue for exactly that, so hub governance sees it.
-out=$(ssh -o BatchMode=yes "$HOST" "cd $REMOTE_DIR && T3CODE_THREAD_ID=hexkeys-voice-monitor remote-run --cpu 4 --mem 4 --max-time 60 --label voice-check -- .venv/bin/python voice-check.py $bases --json-out monitor-${new[0]}.json" 2>&1)
-status=$?
-echo "$out" >> "$STATE/monitor.log"
-if [ "$status" -eq 2 ]; then
-    {
-        echo "=== $(date -Is) anomaly in: ${new[*]}"
-        echo "$out"
-    } >> "$STATE/anomalies.log"
-    if [ -n "${VOICE_MONITOR_BUG_ID:-}" ]; then
-        python3 - "$STATE" "${new[*]}" "$VOICE_MONITOR_BUG_ID" "${VOICE_MONITOR_BUG_START:-}" <<'PY'
+fail() {
+    echo "$(date -Is) $1" >>monitor.log
+    if [[ $(cat last-error 2>/dev/null || :) != "$1" ]]; then
+        notify "HexKeys $1, see monitor.log" && echo "$1" >last-error
+    fi
+    exit 1
+}
+
+deliver() {
+    local base=$1 verdict
+    verdict=$(cat "outbox/$base")
+    if ! grep -Fxq "$base" checked.txt; then
+        if [[ $verdict == anomaly && -n ${VOICE_MONITOR_BUG_ID:-} ]]; then
+            python3 - "$STATE" "$base" "$VOICE_MONITOR_BUG_ID" "${VOICE_MONITOR_BUG_START:-}" <<'PY'
 import json, os, sys
 state, names, bug_id, bug_start = sys.argv[1:5]
 update = {
@@ -65,7 +52,77 @@ update = {
 with open(os.path.join(state, "bug-update.json"), "w") as f:
     json.dump(update, f)
 PY
-        bug-report "$STATE/bug-update.json" >> "$STATE/monitor.log" 2>&1 || true
+            timeout 20 bug-report "$STATE/bug-update.json" >>monitor.log 2>&1 || fail "incident update failed"
+        fi
+        if [[ $verdict != clean ]]; then
+            notify "HexKeys dictation $verdict $base, see anomalies.log" || exit 1
+        fi
+        echo "$base" >>checked.txt
     fi
+    rm "outbox/$base"
+}
+
+shopt -s nullglob
+for pending in outbox/mic-*; do deliver "${pending##*/}"; done
+if [[ ${1:-} == --deliver-only ]]; then exit 0; fi
+problem=""
+if serial=$(timeout 30 adb-phone 2>>monitor.log) && [[ -n $serial ]]; then
+    phone=(adb -s "$serial")
+    listing=$(timeout 20 "${phone[@]}" shell run-as io.github.tieo.hexkeys ls files/voice-dump/ 2>>monitor.log) || fail "capture listing failed"
+    for name in $listing; do
+        name=${name%$'\r'}
+        [[ $name =~ ^mic-[0-9]+[.]pcm$ ]] || continue
+        base=${name%.pcm}
+        if grep -Fxq "$base" checked.txt || [[ -f sessions/$name && -f sessions/$base.log ]]; then continue; fi
+        for ext in log pcm; do
+            timeout 45 "${phone[@]}" exec-out run-as io.github.tieo.hexkeys cat "files/voice-dump/$base.$ext" >"$ext.part" 2>>monitor.log || { problem="capture transfer failed"; continue 2; }
+        done
+        # A recording in progress has no final slice yet.
+        samples=$(sed -nE 's/^at=[0-9]+ samples=([0-9]+) final .*/\1/p' log.part)
+        if [[ -z $samples ]]; then
+            # Revisit unfinished captures on the next timer tick.
+            if [[ $(( $(date +%s) - ${base#mic-} / 1000 )) -gt 3600 ]]; then
+                problem="capture missing final slice"
+            fi
+            continue
+        fi
+        [[ $samples =~ ^[0-9]+$ ]] || { problem="invalid sample count"; continue; }
+        [[ -s pcm.part && $(stat -c%s pcm.part) == $((2 * samples)) ]] || { problem="incomplete audio"; continue; }
+        mv log.part "sessions/$base.log"
+        mv pcm.part "sessions/$name"
+    done
+else
+    problem="phone unavailable"
 fi
-exit 0
+
+for path in sessions/mic-*.pcm; do
+    base=${path##*/}
+    base=${base%.pcm}
+    [[ $base =~ ^mic-[0-9]+$ ]] || continue
+    grep -Fxq "$base" checked.txt && continue
+    [[ -s $path && -s sessions/$base.log ]] || { problem="incomplete capture"; continue; }
+    [[ -n $HOST && $REMOTE_DIR =~ ^/[a-zA-Z0-9_./-]+$ ]] || fail "checker configuration invalid"
+    timeout 60 scp -q -o BatchMode=yes "$here/voice-check.py" "$HOST:$REMOTE_DIR/" || fail "checker upload failed"
+    timeout 90 rsync -aq "$path" "sessions/$base.log" "$HOST:$REMOTE_DIR/sessions/" || fail "audio upload failed"
+    status=0
+    timeout 3300 ssh -o BatchMode=yes "$HOST" "cd $REMOTE_DIR && T3CODE_THREAD_ID=hexkeys-voice-monitor remote-run --cpu 4 --mem 4 --max-time 60 --label voice-check -- .venv/bin/python voice-check.py $path --json-out monitor-$base.json" >result.part 2>&1 || status=$?
+    cat result.part >>monitor.log
+    case $status in
+        0) verdict=clean;;
+        1) verdict=unverifiable;;
+        2) verdict=anomaly;;
+        *) problem="checker failed"; continue;;
+    esac
+    # SSH and the queue can return the checker's exit codes themselves.
+    [[ $(grep -F -c "$base.pcm: " result.part) == 1 ]] &&
+        grep -Fxq "$base.pcm: $verdict" result.part || { problem="checker returned no matching verdict"; continue; }
+    if [[ $verdict != clean ]]; then
+        echo "=== $(date -Is) $base" >>anomalies.log
+        cat result.part >>anomalies.log
+    fi
+    echo "$verdict" >verdict.part
+    mv verdict.part "outbox/$base"
+    deliver "$base"
+done
+[[ -z $problem ]] || fail "$problem"
+rm -f last-error
