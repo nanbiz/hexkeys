@@ -28,6 +28,26 @@ def words(text):
     return re.findall(r"[a-z0-9']+", text.lower())
 
 
+def missing_words(reference, text):
+    """Words in [reference] not matched in order in [text] (LCS-based).
+
+    Loss only runs one way: words the whole decode hears that never
+    reached the field. Extra words in the text (re-heard fragments,
+    a tail the whole decode's dead zone missed) are not loss.
+    """
+    R, T = words(reference), words(text)
+    if not R:
+        return 0
+    dp = [0] * (len(T) + 1)
+    for r in R:
+        prev = 0
+        for j, t in enumerate(T, 1):
+            cur = dp[j]
+            dp[j] = prev + 1 if r == t else max(dp[j], dp[j - 1])
+            prev = cur
+    return len(R) - dp[len(T)]
+
+
 def word_diff(a, b):
     A, B = words(a), words(b)
     dp = list(range(len(B) + 1))
@@ -178,8 +198,9 @@ def check_session(decoder, pcm_path):
     if inserted:
         result["inserted"] = inserted
         result["inserted_vs_whole_diff"] = word_diff(" ".join(inserted), whole)
-        if result["inserted_vs_whole_diff"] >= 2 and len(recognised) == len(speech_slices):
-            anomalies.append("inserted text differs from whole recording by %d words" % result["inserted_vs_whole_diff"])
+        result["whole_missing_from_inserted"] = missing_words(whole, " ".join(inserted))
+        if result["whole_missing_from_inserted"] >= 2 and len(recognised) == len(speech_slices):
+            anomalies.append("whole recording has %d words the field never got" % result["whole_missing_from_inserted"])
         if blank and whole_logged is None:
             anomalies.append("%d recognised stretches empty and no whole re-decode" % blank)
     elif recognised:
@@ -198,8 +219,9 @@ def check_session(decoder, pcm_path):
             if t:
                 deduped = (deduped + " " + strip_overlap(deduped, t)).strip()
         result["recognised_vs_whole_diff"] = word_diff(deduped, whole)
-        if result["recognised_vs_whole_diff"] >= 3 and not blank:
-            anomalies.append("recognised text differs from whole by %d words" % result["recognised_vs_whole_diff"])
+        result["whole_missing_from_recognised"] = missing_words(whole, deduped)
+        if result["whole_missing_from_recognised"] >= 3 and not blank:
+            anomalies.append("whole recording has %d words recognition never got" % result["whole_missing_from_recognised"])
     else:
         result["status"] = "unverifiable"
         result["why"] = "no recognised or inserted text recorded in the log (pre-instrumentation session)"

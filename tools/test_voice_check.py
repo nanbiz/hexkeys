@@ -13,6 +13,10 @@ Cases:
   windows (a single decode truncates). Fragment-level instability in
   both directions, quiet tail. Must stay anomaly under the diff rule,
   with the windowed note attached.
+- mic-1798476410452: inserted carries a tail sentence the host whole
+  decode never heard (its dead zone). Extras are not loss: must be clean.
+- mic-1798478087258: inserted-vs-whole diff was extra words only
+  (directed missing = 0). Must be clean.
 Exits 0 with a skip note where the venv or corpus is unavailable.
 """
 import os
@@ -29,6 +33,8 @@ CASES = {
     "mic-1798475884549": "clean",
     "mic-1798475856285": "anomaly",
     "mic-1798476239530": "anomaly",
+    "mic-1798476410452": "clean",
+    "mic-1798478087258": "clean",
 }
 
 if not (os.path.exists(python) and os.path.isdir(sessions)):
