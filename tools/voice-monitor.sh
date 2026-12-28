@@ -31,6 +31,16 @@ fail() {
     exit 1
 }
 
+# Expected transient states (the phone is simply away): notify once via
+# the same last-error dedup, but exit 0 so the timer unit does not read
+# as a service failure every offline run.
+softfail() {
+    echo "$(date -Is) $1" >>monitor.log
+    if [[ $(cat last-error 2>/dev/null || :) != "$1" ]]; then
+        notify "HexKeys $1, see monitor.log" && echo "$1" >last-error
+    fi
+}
+
 deliver() {
     local base=$1 verdict
     verdict=$(cat "outbox/$base")
@@ -143,5 +153,11 @@ for path in sessions/mic-*.pcm; do
     mv verdict.part "outbox/$base"
     deliver "$base"
 done
-[[ -z $problem ]] || fail "$problem"
+if [[ -n $problem ]]; then
+    if [[ $problem == "phone unavailable" ]]; then
+        softfail "$problem"
+        exit 0
+    fi
+    fail "$problem"
+fi
 rm -f last-error

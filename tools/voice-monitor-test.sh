@@ -73,7 +73,8 @@ check() {
 
 # A: more than ten dictations while the phone stays unreachable.
 for i in $(seq 1001 1015); do make_session "$i" 800; done
-run_monitor; run_monitor; run_monitor
+run_monitor; run_monitor; run_monitor; rc=$?
+check "offline: exit 0 so the timer unit is not a failure" "[[ $rc == 0 ]]"
 check "offline: all 15 phone pairs survive" \
     '[[ $(ls "$TMP/phone" | grep -c "\.pcm$") == 15 ]]'
 check "offline: nothing collected" \
