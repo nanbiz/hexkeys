@@ -172,7 +172,9 @@ def check_session(decoder, pcm_path):
             result["why"] = "recognised log incomplete: %d lines for %d speech slices" % (len(recognised), len(speech_slices))
             result["anomalies"] = anomalies
             return result
-        if blank:
+        if blank and whole.strip():
+            # Empty stretches lost nothing when the whole recording also
+            # decodes empty (a cough or handling noise, not speech).
             anomalies.append("%d recognised stretches empty" % blank)
         result["recognised"] = recognised
         deduped = ""

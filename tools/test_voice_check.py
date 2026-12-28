@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+# state:svc.data=current,missing-field
+"""Regression corpus for voice-check.py verdicts, replayed against real
+captured sessions on the checker host (needs its venv and sessions dir).
+
+Cases:
+- mic-1798475873099: short non-speech burst; slice and whole both decode
+  empty, nothing inserted. Must be clean (empty stretches lost nothing).
+- mic-1798475884549: ordinary clean dictation. Must stay clean.
+- mic-1798475856285: inserted text differs from whole by 18 words. Must
+  stay anomaly.
+Exits 0 with a skip note where the venv or corpus is unavailable.
+"""
+import os
+import subprocess
+import sys
+
+here = os.path.dirname(os.path.realpath(__file__))
+analysis = os.environ.get("VOICE_ANALYSIS_DIR", os.path.expanduser("~/voice-analysis"))
+python = os.environ.get("VOICE_CHECK_PYTHON", os.path.join(analysis, ".venv/bin/python"))
+sessions = os.path.join(analysis, "sessions")
+
+CASES = {
+    "mic-1798475873099": "clean",
+    "mic-1798475884549": "clean",
+    "mic-1798475856285": "anomaly",
+}
+
+if not (os.path.exists(python) and os.path.isdir(sessions)):
+    print("skip: checker venv or sessions corpus not available here")
+    sys.exit(0)
+
+failed = 0
+for base, want in CASES.items():
+    if not os.path.exists(os.path.join(sessions, base + ".pcm")):
+        print("skip: %s not in corpus" % base)
+        continue
+    out = subprocess.run(
+        [python, os.path.join(here, "voice-check.py"), "sessions/%s.pcm" % base],
+        cwd=analysis, capture_output=True, text=True, timeout=600,
+    ).stdout
+    got = None
+    for line in out.splitlines():
+        if line.startswith("%s.pcm: " % base):
+            got = line.split(": ", 1)[1].strip()
+    if got == want:
+        print("ok: %s -> %s" % (base, got))
+    else:
+        print("FAIL: %s -> %r, want %s\n%s" % (base, got, want, out))
+        failed += 1
+
+sys.exit(1 if failed else 0)
