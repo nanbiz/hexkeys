@@ -9,6 +9,10 @@ Cases:
 - mic-1798475884549: ordinary clean dictation. Must stay clean.
 - mic-1798475856285: inserted text differs from whole by 18 words. Must
   stay anomaly.
+- mic-1798476239530: 133 s dictation; whole reference comes from 60 s
+  windows (a single decode truncates). Fragment-level instability in
+  both directions, quiet tail. Must stay anomaly under the diff rule,
+  with the windowed note attached.
 Exits 0 with a skip note where the venv or corpus is unavailable.
 """
 import os
@@ -24,6 +28,7 @@ CASES = {
     "mic-1798475873099": "clean",
     "mic-1798475884549": "clean",
     "mic-1798475856285": "anomaly",
+    "mic-1798476239530": "anomaly",
 }
 
 if not (os.path.exists(python) and os.path.isdir(sessions)):

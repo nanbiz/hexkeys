@@ -113,6 +113,22 @@ class Decoder:
         self.rec.decode_stream(stream)
         return stream.result.text.strip()
 
+    def decode_whole(self, samples):
+        # One decode truncates on long recordings (observed past ~120 s),
+        # which would blame the keyboard for words the reference never
+        # reached. Over 120 s, decode 60 s windows stepped by 55 s and
+        # dedupe the overlaps into one reference text.
+        if len(samples) <= 120 * 16000:
+            return self.decode(samples)
+        joined = ""
+        start = 0
+        while start < len(samples):
+            text = self.decode(samples[start:start + 60 * 16000])
+            if text:
+                joined = (joined + " " + strip_overlap(joined, text)).strip()
+            start += 55 * 16000
+        return joined
+
 
 def check_session(decoder, pcm_path):
     log_path = pcm_path[:-4] + ".log" if pcm_path.endswith(".pcm") else pcm_path + ".log"
@@ -127,7 +143,7 @@ def check_session(decoder, pcm_path):
     speech_slices = [s for s in slices if s["speech"]]
     result["slices"] = len(slices)
     result["speech_slices"] = len(speech_slices)
-    whole = decoder.decode(samples)
+    whole = decoder.decode_whole(samples)
     result["whole"] = whole
     if whole_logged is not None:
         result["whole_logged"] = whole_logged
@@ -150,7 +166,7 @@ def check_session(decoder, pcm_path):
     result["slices_vs_whole_diff"] = word_diff(joined, whole)
     result["notes"] = []
     if len(samples) > 120 * 16000:
-        result["notes"].append("over 120 s: the whole-file reference may itself truncate")
+        result["notes"].append("over 120 s: whole reference decoded in 60 s windows")
     if recognised and len(recognised) != len(speech_slices):
         result["notes"].append("recognised log incomplete: %d lines for %d speech slices (pre-fix build?)" % (len(recognised), len(speech_slices)))
     if empty:
