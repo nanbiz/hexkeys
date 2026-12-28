@@ -107,4 +107,5 @@ dependencies {
     implementation("androidx.autofill:autofill:1.1.0")
     implementation(files(sherpa))
     implementation("io.sentry:sentry-android-core:8.66.0")
+    testImplementation("junit:junit:4.13.2")
 }

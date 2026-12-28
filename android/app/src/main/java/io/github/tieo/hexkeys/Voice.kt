@@ -36,6 +36,28 @@ class Dictation(
  * ends, and nothing said is lost to a length limit. Recording and
  * recognition run off the main thread.
  */
+/** Most the debug voice captures may hold on the phone before the oldest go. */
+internal const val VOICE_DUMP_CAP_BYTES = 256L * 1024 * 1024
+
+/**
+ * Which captures go when the dump is over [capBytes]: the oldest first
+ * (names are epoch stamps, so they sort chronologically), only until the
+ * rest fits. Under the cap nothing goes, however many dictations a phone
+ * has made offline: the monitor collects every pair and deletes it from
+ * the phone after a verified pull, so uncollected captures stay until
+ * they are collected or storage itself forces a drop.
+ */
+internal fun retentionDrops(sessions: List<Pair<String, Long>>, capBytes: Long): List<String> {
+    var total = sessions.sumOf { it.second }
+    val drops = mutableListOf<String>()
+    for ((name, size) in sessions) {
+        if (total <= capBytes) break
+        drops += name
+        total -= size
+    }
+    return drops
+}
+
 class Voice(private val context: Context) {
 
     private val main = Handler(Looper.getMainLooper())
@@ -194,14 +216,23 @@ class Voice(private val context: Context) {
         val sessionPcm = runCatching { BufferedOutputStream(FileOutputStream(sessionFile), 65_536) }.getOrNull()
         if (BuildConfig.DEBUG) {
             val dir = File(context.filesDir, "voice-dump").apply { mkdirs() }
-            // Every dictation keeps its own capture; only the last few
-            // stay, so a bad one is still there to pull after later ones.
+            // Every dictation keeps its own capture until the monitor has
+            // collected it (and deleted the phone's copy after a verified
+            // pull); only the storage cap drops uncollected captures, and
+            // every such drop is written into the new session's log below.
             val stamp = System.currentTimeMillis()
-            dir.listFiles()?.filter { it.name.startsWith("mic-") && it.name.endsWith(".pcm") }
-                ?.sortedBy { it.name }?.dropLast(9)?.forEach { old ->
-                    old.delete()
-                    File(dir, old.name.replace(".pcm", ".log")).delete()
-                }
+            val dumps = dir.listFiles()?.filter { it.name.startsWith("mic-") && it.name.endsWith(".pcm") }
+                ?.sortedBy { it.name } ?: emptyList()
+            val dropped = retentionDrops(dumps.map { it.name to it.length() }, VOICE_DUMP_CAP_BYTES)
+            for (name in dropped) {
+                File(dir, name).delete()
+                File(dir, name.replace(".pcm", ".log")).delete()
+            }
+            // Logs whose audio is already gone carry nothing to collect.
+            dir.listFiles()?.filter {
+                it.name.startsWith("mic-") && it.name.endsWith(".log") &&
+                    !File(dir, it.name.replace(".log", ".pcm")).exists()
+            }?.forEach { it.delete() }
             File(dir, "mic.pcm").delete()
             File(dir, "mic.log").delete()
             dumpPcm = BufferedOutputStream(FileOutputStream(File(dir, "mic-$stamp.pcm")), 65_536)
@@ -212,6 +243,9 @@ class Voice(private val context: Context) {
             // them when it next flushes.
             dumpLog = java.io.BufferedWriter(java.io.FileWriter(logFile, true))
             dumpLog?.write("session startedAt=$startedAt wall=${System.currentTimeMillis()}\n")
+            for (name in dropped) {
+                dumpLog?.write("retention: dropped uncollected $name over the $VOICE_DUMP_CAP_BYTES-byte storage cap\n")
+            }
             dumpLog?.flush()
         }
         fun dlog(message: String) {

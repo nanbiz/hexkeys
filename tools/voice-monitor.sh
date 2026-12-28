@@ -73,7 +73,15 @@ if serial=$(timeout 30 adb-phone 2>>monitor.log) && [[ -n $serial ]]; then
         name=${name%$'\r'}
         [[ $name =~ ^mic-[0-9]+[.]pcm$ ]] || continue
         base=${name%.pcm}
-        if grep -Fxq "$base" checked.txt || [[ -f sessions/$name && -f sessions/$base.log ]]; then continue; fi
+        if grep -Fxq "$base" checked.txt || [[ -f sessions/$name && -f sessions/$base.log ]]; then
+            # Already captured here (verified complete at capture time):
+            # the phone's pair can go, so uncollected captures are the
+            # only ones the keyboard's storage cap ever has to drop.
+            if [[ -s sessions/$name ]]; then
+                timeout 20 "${phone[@]}" shell run-as io.github.tieo.hexkeys rm "files/voice-dump/$name" "files/voice-dump/$base.log" >>monitor.log 2>&1 || true
+            fi
+            continue
+        fi
         for ext in log pcm; do
             timeout 45 "${phone[@]}" exec-out run-as io.github.tieo.hexkeys cat "files/voice-dump/$base.$ext" >"$ext.part" 2>>monitor.log || { problem="capture transfer failed"; continue 2; }
         done
@@ -90,6 +98,10 @@ if serial=$(timeout 30 adb-phone 2>>monitor.log) && [[ -n $serial ]]; then
         [[ -s pcm.part && $(stat -c%s pcm.part) == $((2 * samples)) ]] || { problem="incomplete audio"; continue; }
         mv log.part "sessions/$base.log"
         mv pcm.part "sessions/$name"
+        # Verified complete copy in hand: the phone's pair is collected,
+        # so delete it there instead of letting the keyboard's cap drop
+        # captures nobody has pulled yet.
+        timeout 20 "${phone[@]}" shell run-as io.github.tieo.hexkeys rm "files/voice-dump/$name" "files/voice-dump/$base.log" >>monitor.log 2>&1 || true
     done
 else
     problem="phone unavailable"
@@ -106,6 +118,13 @@ for path in sessions/mic-*.pcm; do
     timeout 90 rsync -aq "$path" "sessions/$base.log" "$HOST:$REMOTE_DIR/sessions/" || fail "audio upload failed"
     status=0
     timeout 3300 ssh -o BatchMode=yes "$HOST" "cd $REMOTE_DIR && T3CODE_THREAD_ID=hexkeys-voice-monitor remote-run --cpu 4 --mem 4 --max-time 60 --label voice-check -- .venv/bin/python voice-check.py $path --json-out monitor-$base.json" >result.part 2>&1 || status=$?
+    if [[ $(grep -F -c "$base.pcm: " result.part) != 1 ]]; then
+        # The queued run landed somewhere without the checker venv (or
+        # never ran): decode directly on the checker host instead of
+        # leaving this session unchecked forever.
+        status=0
+        timeout 600 ssh -o BatchMode=yes "$HOST" "cd $REMOTE_DIR && .venv/bin/python voice-check.py $path --json-out monitor-$base.json" >result.part 2>&1 || status=$?
+    fi
     cat result.part >>monitor.log
     case $status in
         0) verdict=clean;;
