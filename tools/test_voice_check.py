@@ -17,6 +17,8 @@ Cases:
   decode never heard (its dead zone). Extras are not loss: must be clean.
 - mic-1798478087258: inserted-vs-whole diff was extra words only
   (directed missing = 0). Must be clean.
+- mic-1798570259692: whole heard "three D", inserted has "3D", same
+  words in different formats. Must be clean after number folding.
 Exits 0 with a skip note where the venv or corpus is unavailable.
 """
 import os
@@ -35,6 +37,7 @@ CASES = {
     "mic-1798476239530": "anomaly",
     "mic-1798476410452": "clean",
     "mic-1798478087258": "clean",
+    "mic-1798570259692": "clean",
 }
 
 if not (os.path.exists(python) and os.path.isdir(sessions)):
