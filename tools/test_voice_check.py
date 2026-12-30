@@ -30,6 +30,8 @@ Cases:
 - mic-1798658642628: whole-vs-slice ASR variants (discuss/discussed,
   on/one) reproduced identically by host slices; directed missing 2.
   Must stay anomaly at the threshold (borderline decode variance).
+- mic-1798666498819: whole heard "want to", inserted has "wanna".
+  Must be clean after contraction expansion.
 Exits 0 with a skip note where the venv or corpus is unavailable.
 """
 import os
@@ -53,6 +55,7 @@ CASES = {
     "mic-1798642692475": "anomaly",
     "mic-1798658583346": "clean",
     "mic-1798658642628": "anomaly",
+    "mic-1798666498819": "clean",
 }
 
 if not (os.path.exists(python) and os.path.isdir(sessions)):
