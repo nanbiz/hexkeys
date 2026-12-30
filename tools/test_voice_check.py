@@ -19,6 +19,9 @@ Cases:
   (directed missing = 0). Must be clean.
 - mic-1798570259692: whole heard "three D", inserted has "3D", same
   words in different formats. Must be clean after number folding.
+- mic-1798602242427: the phone recognised "not" in a stretch but its
+  overlap dedupe dropped it from the field. Must stay anomaly (logged
+  inserted still lacks the word; the app fix is verified separately).
 Exits 0 with a skip note where the venv or corpus is unavailable.
 """
 import os
@@ -38,6 +41,7 @@ CASES = {
     "mic-1798476410452": "clean",
     "mic-1798478087258": "clean",
     "mic-1798570259692": "clean",
+    "mic-1798602242427": "anomaly",
 }
 
 if not (os.path.exists(python) and os.path.isdir(sessions)):

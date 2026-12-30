@@ -97,7 +97,10 @@ def strip_overlap(previous, nxt):
                 seg = N[j:j + k]
                 m = sum(1 for a, b in zip(suf, seg) if a == b)
                 if m >= max(2, -(-7 * k // 10)) and (suf[0] == seg[0] or m == k):
-                    return " ".join(orig[j + k:])
+                    # Keep unmatched words after the last matched one:
+                    # new speech inside the window, not overlap.
+                    last = max((i for i in range(k) if suf[i] == seg[i]), default=k - 1)
+                    return " ".join(orig[j + last + 1:])
     return nxt
 
 

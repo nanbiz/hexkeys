@@ -58,6 +58,41 @@ internal fun retentionDrops(sessions: List<Pair<String, Long>>, capBytes: Long):
     return drops
 }
 
+/**
+ * [next] without the words it shares with the end of [previous], fuzzy:
+ * the stretch [next] came from starts inside the one before it, so its
+ * first words are that stretch's last ones again, recognised afresh and
+ * so not word for word. Words of [next] inside the matched window that
+ * match nothing after the last matched word still come through: they are
+ * new speech the previous stretch misheard or dropped, and discarding
+ * them with the overlap loses recognised words.
+ */
+internal fun stripOverlap(previous: String, next: String): String {
+    fun cleaned(word: String) = word.lowercase().trim { !it.isLetterOrDigit() && it != '\'' }
+    val before = previous.split(Regex("\\s+")).filter { cleaned(it).isNotEmpty() }.map(::cleaned)
+    val words = next.split(Regex("\\s+")).filter { cleaned(it).isNotEmpty() }
+    val upcoming = words.map(::cleaned)
+    for (length in minOf(before.size, upcoming.size) downTo 2) {
+        // The previous stretch may add a word or two of its own at
+        // the end that the next one does not have.
+        for (extra in 0..3) {
+            val end = before.size - extra
+            if (end - length < 0) continue
+            val shared = before.subList(end - length, end)
+            for (at in 0..6) {
+                if (at + length > upcoming.size) continue
+                val segment = upcoming.subList(at, at + length)
+                val matches = shared.indices.count { shared[it] == segment[it] }
+                if (matches >= maxOf(2, (7 * length + 9) / 10) && (shared[0] == segment[0] || matches == length)) {
+                    val lastMatched = shared.indices.lastOrNull { shared[it] == segment[it] } ?: (length - 1)
+                    return words.drop(at + lastMatched + 1).joinToString(" ")
+                }
+            }
+        }
+    }
+    return next
+}
+
 class Voice(private val context: Context) {
 
     private val main = Handler(Looper.getMainLooper())
@@ -472,30 +507,7 @@ class Voice(private val context: Context) {
      * words are that stretch's last ones again, recognised afresh and so
      * not word for word, nor always at the very start of its text.
      */
-    private fun withoutOverlap(previous: String, next: String): String {
-        fun cleaned(word: String) = word.lowercase().trim { !it.isLetterOrDigit() && it != '\'' }
-        val before = previous.split(Regex("\\s+")).filter { cleaned(it).isNotEmpty() }.map(::cleaned)
-        val words = next.split(Regex("\\s+")).filter { cleaned(it).isNotEmpty() }
-        val upcoming = words.map(::cleaned)
-        for (length in minOf(before.size, upcoming.size) downTo 2) {
-            // The previous stretch may add a word or two of its own at
-            // the end that the next one does not have.
-            for (extra in 0..3) {
-                val end = before.size - extra
-                if (end - length < 0) continue
-                val shared = before.subList(end - length, end)
-                for (at in 0..6) {
-                    if (at + length > upcoming.size) continue
-                    val segment = upcoming.subList(at, at + length)
-                    val matches = shared.indices.count { shared[it] == segment[it] }
-                    if (matches >= maxOf(2, (7 * length + 9) / 10) && (shared[0] == segment[0] || matches == length)) {
-                        return words.drop(at + length).joinToString(" ")
-                    }
-                }
-            }
-        }
-        return next
-    }
+    private fun withoutOverlap(previous: String, next: String): String = stripOverlap(previous, next)
 
     /** Loads the model unless it is loaded already; null when it is not downloaded. Runs on [worker]. */
     private fun load(): Recognizer? {
