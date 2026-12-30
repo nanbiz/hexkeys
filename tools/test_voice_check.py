@@ -32,6 +32,8 @@ Cases:
   Must stay anomaly at the threshold (borderline decode variance).
 - mic-1798666498819: whole heard "want to", inserted has "wanna".
   Must be clean after contraction expansion.
+- mic-1798668264309: 1.2 s room tone, no speech slices, nothing
+  recognised or inserted. Must read clean, not unverifiable.
 Exits 0 with a skip note where the venv or corpus is unavailable.
 """
 import os
@@ -56,6 +58,7 @@ CASES = {
     "mic-1798658583346": "clean",
     "mic-1798658642628": "anomaly",
     "mic-1798666498819": "clean",
+    "mic-1798668264309": "clean",
 }
 
 if not (os.path.exists(python) and os.path.isdir(sessions)):

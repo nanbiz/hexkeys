@@ -258,6 +258,9 @@ def check_session(decoder, pcm_path):
         result["whole_missing_from_recognised"] = missing_words(whole, deduped)
         if result["whole_missing_from_recognised"] >= 3 and not blank:
             anomalies.append("whole recording has %d words recognition never got" % result["whole_missing_from_recognised"])
+    elif not speech_slices:
+        # Nothing was handed to recognition: correctly, nothing to lose.
+        result["notes"].append("no speech slices recorded")
     else:
         result["status"] = "unverifiable"
         result["why"] = "no recognised or inserted text recorded in the log (pre-instrumentation session)"
