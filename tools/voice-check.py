@@ -35,14 +35,21 @@ NUMBER_WORDS = {
 }
 
 
+FILLERS = {"um", "uh", "uhm", "umm", "uhh", "hmm"}
+
+
 def words(text):
     # Split letter/digit boundaries ("3d" -> "3", "d") and fold number
     # words to digits ("three" -> "3"), so the same words heard in
-    # different formats do not count as missing.
+    # different formats do not count as missing. Hesitation fillers are
+    # dropped: whole and slice decodes hear them inconsistently, and
+    # they carry no content whose loss would matter.
     out = []
     for token in re.findall(r"[a-z0-9']+", text.lower()):
         for part in re.findall(r"[a-z']+|[0-9]+", token):
-            out.append(NUMBER_WORDS.get(part, part))
+            part = NUMBER_WORDS.get(part, part)
+            if part not in FILLERS:
+                out.append(part)
     return out
 
 

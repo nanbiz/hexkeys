@@ -25,6 +25,11 @@ Cases:
 - mic-1798642692475: whole decode stutters "I want" twice where the
   field has it once, plus a garble variant; final slice is silent tail.
   Must stay anomaly at directed missing 3, with no blank-stretch flag.
+- mic-1798658583346: the 3 differing words are hesitation fillers the
+  whole decode heard and slices did not. Must be clean.
+- mic-1798658642628: whole-vs-slice ASR variants (discuss/discussed,
+  on/one) reproduced identically by host slices; directed missing 2.
+  Must stay anomaly at the threshold (borderline decode variance).
 Exits 0 with a skip note where the venv or corpus is unavailable.
 """
 import os
@@ -46,6 +51,8 @@ CASES = {
     "mic-1798570259692": "clean",
     "mic-1798602242427": "anomaly",
     "mic-1798642692475": "anomaly",
+    "mic-1798658583346": "clean",
+    "mic-1798658642628": "anomaly",
 }
 
 if not (os.path.exists(python) and os.path.isdir(sessions)):
