@@ -22,6 +22,9 @@ Cases:
 - mic-1798602242427: the phone recognised "not" in a stretch but its
   overlap dedupe dropped it from the field. Must stay anomaly (logged
   inserted still lacks the word; the app fix is verified separately).
+- mic-1798642692475: whole decode stutters "I want" twice where the
+  field has it once, plus a garble variant; final slice is silent tail.
+  Must stay anomaly at directed missing 3, with no blank-stretch flag.
 Exits 0 with a skip note where the venv or corpus is unavailable.
 """
 import os
@@ -42,6 +45,7 @@ CASES = {
     "mic-1798478087258": "clean",
     "mic-1798570259692": "clean",
     "mic-1798602242427": "anomaly",
+    "mic-1798642692475": "anomaly",
 }
 
 if not (os.path.exists(python) and os.path.isdir(sessions)):

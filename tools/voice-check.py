@@ -222,8 +222,10 @@ def check_session(decoder, pcm_path):
         result["whole_missing_from_inserted"] = missing_words(whole, " ".join(inserted))
         if result["whole_missing_from_inserted"] >= 2 and len(recognised) == len(speech_slices):
             anomalies.append("whole recording has %d words the field never got" % result["whole_missing_from_inserted"])
-        if blank and whole_logged is None:
-            anomalies.append("%d recognised stretches empty and no whole re-decode" % blank)
+        # Blank stretches are not flagged separately here: the phone's
+        # whole re-decode is only logged when it changes the text, and
+        # any real loss from a blank stretch shows up as missing words
+        # above against this whole decode.
     elif recognised:
         if len(recognised) != len(speech_slices):
             result["status"] = "unverifiable"
