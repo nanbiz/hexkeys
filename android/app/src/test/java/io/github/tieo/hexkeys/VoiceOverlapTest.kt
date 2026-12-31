@@ -36,6 +36,31 @@ class VoiceOverlapTest {
     }
 
     @Test
+    fun newWordsBeforeTheAnchorSurvive() {
+        // The previous stretch missed the run-up words; this one heard
+        // them before the overlap anchor. Discarding everything before
+        // the anchor loses recognised words.
+        assertEquals(
+            "possible to drop to not and to drop all the relevant cards immediately.",
+            stripOverlap(
+                "And properly. Don't don't just drop cards that are still relevant, of course.",
+                "possible to drop to not drop cards that are still relevant and to drop all the relevant cards immediately.",
+            ),
+        )
+    }
+
+    @Test
+    fun alreadyHandedRunUpBeforeTheAnchorIsRemoved() {
+        assertEquals(
+            "and more words here",
+            stripOverlap(
+                "it has to be possible to drop cards that are still relevant",
+                "possible to drop cards that are still relevant and more words here",
+            ),
+        )
+    }
+
+    @Test
     fun noOverlapReturnsNextUnchanged() {
         assertEquals(
             "completely different words here",

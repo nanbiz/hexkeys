@@ -111,9 +111,16 @@ def strip_overlap(previous, nxt):
                 m = sum(1 for a, b in zip(suf, seg) if a == b)
                 if m >= max(2, -(-7 * k // 10)) and (suf[0] == seg[0] or m == k):
                     # Keep unmatched words after the last matched one:
-                    # new speech inside the window, not overlap.
+                    # new speech inside the window, not overlap. Words
+                    # before the segment are kept too unless they are
+                    # exactly the previous text's run-up to the anchor
+                    # (already handed on); otherwise this stretch heard
+                    # them first and discarding loses recognised words.
                     last = max((i for i in range(k) if suf[i] == seg[i]), default=k - 1)
-                    return " ".join(orig[j + last + 1:])
+                    anchor = end - k
+                    already = j <= anchor and P[anchor - j:anchor] == N[:j]
+                    kept = ([] if already else orig[:j]) + orig[j + last + 1:]
+                    return " ".join(kept)
     return nxt
 
 

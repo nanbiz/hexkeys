@@ -85,7 +85,19 @@ internal fun stripOverlap(previous: String, next: String): String {
                 val matches = shared.indices.count { shared[it] == segment[it] }
                 if (matches >= maxOf(2, (7 * length + 9) / 10) && (shared[0] == segment[0] || matches == length)) {
                     val lastMatched = shared.indices.lastOrNull { shared[it] == segment[it] } ?: (length - 1)
-                    return words.drop(at + lastMatched + 1).joinToString(" ")
+                    // Words before the matched segment are usually the
+                    // overlap re-heard, already handed on as the previous
+                    // text's run-up to the anchor. When they are not that
+                    // run-up, the previous stretch missed them and this
+                    // one heard them first: keep them rather than
+                    // discarding everything before the anchor.
+                    val anchorStart = end - length
+                    val beforeSegment = upcoming.subList(0, at)
+                    val alreadyHanded = beforeSegment.size <= anchorStart &&
+                        before.subList(anchorStart - beforeSegment.size, anchorStart) == beforeSegment
+                    val kept = (if (alreadyHanded) emptyList() else words.subList(0, at)) +
+                        words.drop(at + lastMatched + 1)
+                    return kept.joinToString(" ")
                 }
             }
         }

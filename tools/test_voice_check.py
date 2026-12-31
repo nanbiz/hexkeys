@@ -34,6 +34,10 @@ Cases:
   Must be clean after contraction expansion.
 - mic-1798668264309: 1.2 s room tone, no speech slices, nothing
   recognised or inserted. Must read clean, not unverifiable.
+- mic-1798677661516: third slice recognised words before the overlap
+  anchor that dedupe discarded (15 words lost from the field). Must
+  stay anomaly on the logged inserted text; the app fix is verified
+  separately.
 Exits 0 with a skip note where the venv or corpus is unavailable.
 """
 import os
@@ -59,6 +63,7 @@ CASES = {
     "mic-1798658642628": "anomaly",
     "mic-1798666498819": "clean",
     "mic-1798668264309": "clean",
+    "mic-1798677661516": "anomaly",
 }
 
 if not (os.path.exists(python) and os.path.isdir(sessions)):
