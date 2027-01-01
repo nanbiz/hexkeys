@@ -38,6 +38,8 @@ Cases:
   anchor that dedupe discarded (15 words lost from the field). Must
   stay anomaly on the logged inserted text; the app fix is verified
   separately.
+- mic-1798822487993: whole heard "200"/"100", inserted has "two
+  hundred"/"one hundred". Must be clean after number-phrase folding.
 Exits 0 with a skip note where the venv or corpus is unavailable.
 """
 import os
@@ -64,6 +66,7 @@ CASES = {
     "mic-1798666498819": "clean",
     "mic-1798668264309": "clean",
     "mic-1798677661516": "anomaly",
+    "mic-1798822487993": "clean",
 }
 
 if not (os.path.exists(python) and os.path.isdir(sessions)):

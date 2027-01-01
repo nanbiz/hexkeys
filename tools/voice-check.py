@@ -40,22 +40,63 @@ FILLERS = {"um", "uh", "uhm", "umm", "uhh", "hmm"}
 CONTRACTIONS = {"wanna": ["want", "to"], "gonna": ["going", "to"], "gotta": ["got", "to"]}
 
 
+NUMBER_VALUES = {w: int(v) for w, v in NUMBER_WORDS.items()}
+
+
+def _number_phrase(parts, i):
+    """(value, next index) for a number phrase at parts[i], else None.
+
+    Handles digit tokens and word quantities ("two hundred" -> 200,
+    "fifty nine" -> 59), stopping at the first non-number part.
+    """
+    total = 0
+    current = 0
+    j = i
+    seen = False
+    while j < len(parts):
+        part = parts[j]
+        if part.isdigit():
+            current += int(part)
+        elif part in NUMBER_VALUES:
+            current += NUMBER_VALUES[part]
+        elif part == "hundred":
+            current = (current or 1) * 100
+        elif part in ("thousand", "million"):
+            total += (current or 1) * (1000 if part == "thousand" else 1000000)
+            current = 0
+        else:
+            break
+        seen = True
+        j += 1
+    if not seen:
+        return None
+    return str(total + current), j
+
+
 def words(text):
     # Split letter/digit boundaries ("3d" -> "3", "d"), fold number
-    # words to digits ("three" -> "3") and expand contractions
-    # ("wanna" -> "want", "to"), so the same words heard in
-    # different formats do not count as missing. Hesitation fillers are
-    # dropped: whole and slice decodes hear them inconsistently, and
-    # they carry no content whose loss would matter.
-    out = []
+    # phrases to their value ("two hundred" -> "200") and expand
+    # contractions ("wanna" -> "want", "to"), so the same words heard
+    # in different formats do not count as missing. Hesitation fillers
+    # are dropped: whole and slice decodes hear them inconsistently,
+    # and they carry no content whose loss would matter.
+    parts = []
     for token in re.findall(r"[a-z0-9']+", text.lower()):
         for part in re.findall(r"[a-z']+|[0-9]+", token):
             if part in CONTRACTIONS:
-                out.extend(CONTRACTIONS[part])
-                continue
-            part = NUMBER_WORDS.get(part, part)
-            if part not in FILLERS:
-                out.append(part)
+                parts.extend(CONTRACTIONS[part])
+            elif part not in FILLERS:
+                parts.append(part)
+    out = []
+    i = 0
+    while i < len(parts):
+        parsed = _number_phrase(parts, i)
+        if parsed is None:
+            out.append(parts[i])
+            i += 1
+        else:
+            value, i = parsed
+            out.append(value)
     return out
 
 
