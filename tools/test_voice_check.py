@@ -43,6 +43,9 @@ Cases:
 - mic-1798850471464: final slice recognised empty on phone and host;
   whole decode hears the tail words. Must stay anomaly on the logged
   inserted text (backstop race fixed in app, verified separately).
+- mic-1798850582373: middle slice recognised empty on phone and host;
+  extending it by a second hears its words. Must stay anomaly on the
+  logged inserted text (extended-context slice retry fixed in app).
 Exits 0 with a skip note where the venv or corpus is unavailable.
 """
 import os
@@ -71,6 +74,7 @@ CASES = {
     "mic-1798677661516": "anomaly",
     "mic-1798822487993": "clean",
     "mic-1798850471464": "anomaly",
+    "mic-1798850582373": "anomaly",
 }
 
 if not (os.path.exists(python) and os.path.isdir(sessions)):

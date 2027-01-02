@@ -105,6 +105,13 @@ internal fun stripOverlap(previous: String, next: String): String {
     return next
 }
 
+/** Samples [from]..[to] of [samples], clamped to what is there. */
+internal fun sliceRange(samples: FloatArray, from: Long, to: Long): FloatArray {
+    val start = from.coerceIn(0, samples.size.toLong()).toInt()
+    val end = to.coerceIn(start.toLong(), samples.size.toLong()).toInt()
+    return samples.copyOfRange(start, end)
+}
+
 class Voice(private val context: Context) {
 
     private val main = Handler(Looper.getMainLooper())
@@ -138,6 +145,10 @@ class Voice(private val context: Context) {
     /** Stretches of speech that recognised to nothing, even after retries: the dictation is re-decoded whole at the end for them. */
     @Volatile
     private var failedStretches = 0
+
+    /** The running dictation's kept audio file, for extended-context slice retries. */
+    @Volatile
+    private var activeSessionFile: File? = null
 
     /** The current session's debug log file, recognised text included: logcat rotates, this stays with the recording. */
     private var dumpLogFile: File? = null
@@ -261,6 +272,7 @@ class Voice(private val context: Context) {
         // however they are padded), the dictation is decoded whole from
         // this at the end instead of losing those sentences.
         val sessionFile = File(context.cacheDir, "voice-session.pcm")
+        activeSessionFile = sessionFile
         val sessionPcm = runCatching { BufferedOutputStream(FileOutputStream(sessionFile), 65_536) }.getOrNull()
         if (BuildConfig.DEBUG) {
             val dir = File(context.filesDir, "voice-dump").apply { mkdirs() }
@@ -320,8 +332,9 @@ class Voice(private val context: Context) {
         fun handOn(recogniseEnd: Int, keepFrom: Int) {
             val handed = loudness.subList(0, (recogniseEnd / CHUNK).coerceAtMost(loudness.size))
             dlog("handOn absStart=$stretchAbsStart absEnd=${stretchAbsStart + recogniseEnd} end=$recogniseEnd keepFrom=$keepFrom count=$count peak=${handed.maxOrNull()} min=${handed.minOrNull()} speech=${hasSpeech(handed)}")
+            val start = stretchAbsStart
             stretchAbsStart += keepFrom
-            if (hasSpeech(handed)) recognise(stretch.copyOf(recogniseEnd), dictation)
+            if (hasSpeech(handed)) recognise(stretch.copyOf(recogniseEnd), dictation, start)
             stretch.copyInto(stretch, 0, keepFrom, count)
             count -= keepFrom
             loudness.subList(0, (keepFrom / CHUNK).coerceAtMost(loudness.size)).clear()
@@ -401,7 +414,7 @@ class Voice(private val context: Context) {
             }
             dlog("final absStart=$stretchAbsStart absEnd=${stretchAbsStart + count} count=$count peak=${loudness.maxOrNull()} min=${loudness.minOrNull()} speech=${hasSpeech(loudness)}")
             if (count > 0 && hasSpeech(loudness)) {
-                recognise(stretch.copyOf(count), dictation)
+                recognise(stretch.copyOf(count), dictation, stretchAbsStart)
             }
         } finally {
             // The last stretch is still decoding on the worker when
@@ -451,7 +464,7 @@ class Voice(private val context: Context) {
     private fun threshold(floor: Float) = minOf(maxOf(SPEECH_LEVEL, floor * 3f), MAX_SPEECH_LEVEL)
 
     /** Recognises one stretch after those before it and hands on its text. */
-    private fun recognise(stretch: FloatArray, dictation: Dictation) {
+    private fun recognise(stretch: FloatArray, dictation: Dictation, absStart: Long) {
         main.post {
             pending += 1
             dictation.changed()
@@ -467,6 +480,17 @@ class Voice(private val context: Context) {
                         text = decodeSlice(stretch.copyOfRange(trim, stretch.size))
                         if (text.isNotBlank()) break
                     }
+                }
+            }
+            if (text.isBlank()) {
+                // Still nothing: decode the slice with its neighbours
+                // from the kept session audio. The decoder sometimes
+                // needs the speech after the slice to find a footing in
+                // it; words before or after come back out through the
+                // overlap handling when their own slices are handed on.
+                val file = activeSessionFile
+                if (file != null) {
+                    text = decodeRange(file, absStart - RATE / 2, absStart + stretch.size + RATE)
                 }
             }
             if (BuildConfig.DEBUG) android.util.Log.i("hexkeys", "voice stretch recognised: $text")
@@ -515,13 +539,17 @@ class Voice(private val context: Context) {
     }
 
     /** Decodes a whole dictation kept as 16 kHz s16le audio in [file]. */
-    private fun decodeWhole(file: File): String {
-        val bytes = file.readBytes()
+    private fun decodeWhole(file: File): String = decodeRange(file, 0, Long.MAX_VALUE)
+
+    /** Decodes samples [from]..[to] of the kept session audio in [file], clamped to what is written so far. */
+    private fun decodeRange(file: File, from: Long, to: Long): String {
+        val bytes = runCatching { file.readBytes() }.getOrDefault(ByteArray(0))
         val count = bytes.size / 2
         if (count <= 0) return ""
         val shorts = ShortArray(count)
         java.nio.ByteBuffer.wrap(bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(shorts)
-        return decodeSlice(FloatArray(count) { shorts[it] / 32768f })
+        val samples = FloatArray(count) { shorts[it] / 32768f }
+        return decodeSlice(sliceRange(samples, from, to))
     }
 
     /**
