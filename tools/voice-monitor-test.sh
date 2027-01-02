@@ -43,9 +43,17 @@ case "$mode" in
   *) echo "stub adb mode: $mode" >&2; exit 1 ;;
 esac
 EOF
-for tool in scp rsync route-item t3; do
+for tool in scp rsync t3; do
     printf '#!/usr/bin/env bash\nexit 0\n' >"$TMP/bin/$tool"
 done
+cat >"$TMP/bin/route-item" <<'EOF'
+#!/usr/bin/env bash
+echo "$*" >>"$STUB_STATE/route-calls"
+if [ -f "$STUB_STATE/fail-route" ] && grep -q "$(cat "$STUB_STATE/fail-route")" <<<"$*"; then
+    exit 1
+fi
+exit 0
+EOF
 cat >"$TMP/bin/ssh" <<'EOF'
 #!/usr/bin/env bash
 base=$(printf '%s' "$*" | grep -oE 'mic-[0-9]+' | head -1)
@@ -108,6 +116,24 @@ make_session 1003 800
 run_monitor
 check "sweep: already-collected phone pair deleted" \
     '[[ ! -e "$TMP/phone/mic-1003.pcm" ]]'
+
+# E: a failed delivery stays pending without blocking the run or the
+# items behind it, and retries under the same route-item id.
+echo anomaly >"$TMP/state/outbox/mic-2001"
+echo unverifiable >"$TMP/state/outbox/mic-2002"
+echo mic-2001 >"$STUB_STATE/fail-route"
+run_monitor --deliver-only; rc=$?
+check "delivery-failure: exit 0, not a service failure" "[[ $rc == 0 ]]"
+check "delivery-failure: failed verdict stays in the outbox" \
+    '[[ -f "$TMP/state/outbox/mic-2001" && ! -f "$TMP/state/outbox/mic-2002" ]]'
+check "delivery-failure: later verdict still delivered and checked" \
+    'grep -Fxq mic-2002 "$TMP/state/checked.txt" && ! grep -Fxq mic-2001 "$TMP/state/checked.txt"'
+check "delivery-failure: stable route-item id used" \
+    'grep -q -- "--id vm-mic-2001" "$STUB_STATE/route-calls"'
+rm -f "$STUB_STATE/fail-route"
+run_monitor --deliver-only
+check "delivery-retry: pending verdict delivered under the same id" \
+    '[[ ! -e "$TMP/state/outbox/mic-2001" ]] && grep -Fxq mic-2001 "$TMP/state/checked.txt" && [[ $(grep -c -- "--id vm-mic-2001" "$STUB_STATE/route-calls") == 2 ]]'
 
 if [ "$failures" -gt 0 ]; then
     echo "$failures check(s) failed; last run log:"

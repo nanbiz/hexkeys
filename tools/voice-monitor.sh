@@ -14,12 +14,19 @@ exec 9>monitor.lock
 flock -n 9 || exit 0
 touch checked.txt
 
+# route-item works to a 40 s budget of its own and retries a timed-out
+# send for minutes on a busy T3; the old 25 s wrapper killed it mid-retry
+# (2027-01-02: every tick failed at the same outbox item). Give it 90 s
+# and, for verdicts, a stable --id so a retry dedups by read-back instead
+# of sending the same anomaly twice.
 notify() {
-    local msg="$1. voice-monitor, owner \"Phone dictation failures\""
+    local msg="$1. voice-monitor, owner \"Phone dictation failures\"" id=${2:-}
     if [[ -n ${VOICE_MONITOR_THREAD:-} ]]; then
-        timeout 25 t3 thread send "$VOICE_MONITOR_THREAD" "$msg" >>monitor.log 2>&1
+        timeout 90 t3 thread send "$VOICE_MONITOR_THREAD" "$msg" >>monitor.log 2>&1
+    elif [[ -n $id ]]; then
+        timeout 90 route-item --id "$id" "$msg" >>monitor.log 2>&1
     else
-        timeout 25 route-item "$msg" >>monitor.log 2>&1
+        timeout 90 route-item "$msg" >>monitor.log 2>&1
     fi
 }
 
@@ -62,10 +69,20 @@ update = {
 with open(os.path.join(state, "bug-update.json"), "w") as f:
     json.dump(update, f)
 PY
-            timeout 20 bug-report "$STATE/bug-update.json" >>monitor.log 2>&1 || fail "incident update failed"
+            timeout 20 bug-report "$STATE/bug-update.json" >>monitor.log 2>&1 || {
+                echo "$(date -Is) delivery pending for $base: incident update failed" >>monitor.log
+                return 1
+            }
         fi
         if [[ $verdict != clean ]]; then
-            notify "HexKeys dictation $verdict $base, see anomalies.log" || exit 1
+            # A busy T3 is transient: the verdict stays in the outbox for
+            # the next tick, but this run must go on collecting and
+            # checking (2027-01-02: exit 1 here blocked every later tick
+            # at the same undelivered item).
+            if ! notify "HexKeys dictation $verdict $base, see anomalies.log" "vm-$base"; then
+                echo "$(date -Is) delivery pending for $base: notification failed, stays in outbox" >>monitor.log
+                return 1
+            fi
         fi
         echo "$base" >>checked.txt
     fi
@@ -73,7 +90,7 @@ PY
 }
 
 shopt -s nullglob
-for pending in outbox/mic-*; do deliver "${pending##*/}"; done
+for pending in outbox/mic-*; do deliver "${pending##*/}" || true; done
 if [[ ${1:-} == --deliver-only ]]; then exit 0; fi
 problem=""
 if serial=$(timeout 30 adb-phone 2>>monitor.log) && [[ -n $serial ]]; then
@@ -151,7 +168,7 @@ for path in sessions/mic-*.pcm; do
     fi
     echo "$verdict" >verdict.part
     mv verdict.part "outbox/$base"
-    deliver "$base"
+    deliver "$base" || true
 done
 if [[ -n $problem ]]; then
     if [[ $problem == "phone unavailable" ]]; then

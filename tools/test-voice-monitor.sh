@@ -30,11 +30,13 @@ run && exit 1
 test "$(wc -l < sent)" = 1
 echo 'mic-123.pcm: anomaly' > result
 touch reject
-run && exit 1
+run || exit 1
+test -f outbox/mic-123
+! grep -qs mic-123 checked.txt || exit 1
 rm reject
 run
 run
-test "$(wc -l < calls)" = 3
+test "$(wc -l < calls)" = 5
 test "$(wc -l < sent)" = 2
 grep -q 'mic-123' sent
 grep -qx mic-123 checked.txt
