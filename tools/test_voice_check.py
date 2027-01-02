@@ -50,6 +50,16 @@ Cases:
   "auto"/"bull should"; directed missing 2 but recognised == inserted
   apart from overlap repeats, nothing dropped. Must stay anomaly at
   the threshold (borderline decode variance).
+- mic-1798852101323: phone slice 3 missed "to your render." and slice 4
+  heard them before the overlap anchor; kept per dcdc740 but landed
+  after the already-inserted anchor text, so the words are in the field
+  out of order. Directed missing 2, nothing dropped. Must stay anomaly
+  at the threshold.
+- mic-1798852193822: whole heard "figure this out"/"What the what" where
+  phone and host slices heard "figure that out"/"What the but"; directed
+  missing 2 but recognised == inserted apart from overlap repeats,
+  nothing dropped. Must stay anomaly at the threshold (borderline
+  decode variance).
 Exits 0 with a skip note where the venv or corpus is unavailable.
 """
 import os
@@ -80,6 +90,8 @@ CASES = {
     "mic-1798850471464": "anomaly",
     "mic-1798850582373": "anomaly",
     "mic-1798851898411": "anomaly",
+    "mic-1798852101323": "anomaly",
+    "mic-1798852193822": "anomaly",
 }
 
 if not (os.path.exists(python) and os.path.isdir(sessions)):
