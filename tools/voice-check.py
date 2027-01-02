@@ -165,6 +165,58 @@ def strip_overlap(previous, nxt):
     return nxt
 
 
+def overlap_merge(previous, nxt):
+    """Previous with nxt's kept words spliced in at speech order (the app's merged text)."""
+    def cleaned(w):
+        return re.sub(r"^[^a-z0-9']+|[^a-z0-9']+$", "", w.lower())
+    praw = [w for w in previous.split() if cleaned(w)]
+    P = [cleaned(w) for w in praw]
+    orig = [w for w in nxt.split() if cleaned(w)]
+    N = [cleaned(w) for w in orig]
+    for k in range(min(len(P), len(N)), 1, -1):
+        for trim in range(0, 4):
+            end = len(P) - trim
+            if end - k < 0:
+                continue
+            suf = P[end - k:end]
+            for j in range(0, 7):
+                if j + k > len(N):
+                    continue
+                seg = N[j:j + k]
+                m = sum(1 for a, b in zip(suf, seg) if a == b)
+                if m >= max(2, -(-7 * k // 10)) and (suf[0] == seg[0] or m == k):
+                    last = max((i for i in range(k) if suf[i] == seg[i]), default=k - 1)
+                    anchor = end - k
+                    already = j <= anchor and P[anchor - j:anchor] == N[:j]
+                    kept_before = [] if already else orig[:j]
+                    post = orig[j + last + 1:]
+                    return " ".join(praw[:anchor] + kept_before + praw[anchor:] + post)
+    return (previous + " " + nxt).strip()
+
+
+def anchor_char_offset(inserted, anchor_word):
+    """Char index in inserted where its word number anchor_word starts; None when absent."""
+    def cleaned(w):
+        return re.sub(r"^[^a-z0-9']+|[^a-z0-9']+$", "", w.lower())
+    if anchor_word < 0:
+        return None
+    word = -1
+    at = 0
+    while at < len(inserted):
+        while at < len(inserted) and inserted[at].isspace():
+            at += 1
+        if at >= len(inserted):
+            break
+        start = at
+        while at < len(inserted) and not inserted[at].isspace():
+            at += 1
+        if cleaned(inserted[start:at]):
+            word += 1
+            if word == anchor_word:
+                return start
+    return None
+
+
 def parse_log(path):
     slices = []
     recognised = []
@@ -190,6 +242,18 @@ def parse_log(path):
                 slices.append({"start": lo, "end": hi, "speech": speech})
             elif line.startswith("recognised:"):
                 recognised.append(line[len("recognised:"):].strip())
+            elif line.startswith("inserted-before-anchor:"):
+                m2 = re.match(r"inserted-before-anchor: (\d+) (.*)", line.strip())
+                if m2:
+                    before_text = m2.group(2).strip()
+                    joined = " ".join(inserted)
+                    off = anchor_char_offset(joined, int(m2.group(1)))
+                    if off is None:
+                        inserted.append(before_text)
+                    elif joined[:off].strip():
+                        inserted = [(joined[:off].rstrip() + " " + before_text + " " + joined[off:].strip()).strip()]
+                    else:
+                        inserted = [(before_text + " " + joined[off:].strip()).strip()]
             elif line.startswith("inserted:"):
                 inserted.append(line[len("inserted:"):].strip())
             elif line.startswith("whole:"):
@@ -227,7 +291,7 @@ class Decoder:
         while start < len(samples):
             text = self.decode(samples[start:start + 60 * 16000])
             if text:
-                joined = (joined + " " + strip_overlap(joined, text)).strip()
+                joined = overlap_merge(joined, text)
             start += 55 * 16000
         return joined
 
@@ -264,7 +328,7 @@ def check_session(decoder, pcm_path):
     joined = ""
     for t in slice_texts:
         if t:
-            joined = (joined + " " + strip_overlap(joined, t)).strip()
+            joined = overlap_merge(joined, t)
     result["slices_vs_whole_diff"] = word_diff(joined, whole)
     result["notes"] = []
     if len(samples) > 120 * 16000:
@@ -301,7 +365,7 @@ def check_session(decoder, pcm_path):
         deduped = ""
         for t in recognised:
             if t:
-                deduped = (deduped + " " + strip_overlap(deduped, t)).strip()
+                deduped = overlap_merge(deduped, t)
         result["recognised_vs_whole_diff"] = word_diff(deduped, whole)
         result["whole_missing_from_recognised"] = missing_words(whole, deduped)
         if result["whole_missing_from_recognised"] >= 3 and not blank:

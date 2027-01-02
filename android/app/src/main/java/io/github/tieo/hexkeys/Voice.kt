@@ -20,8 +20,13 @@ import java.util.concurrent.Executors
 class Dictation(
     /** The loudness of the last tenth of a second, 0 to 1. */
     val level: (Float) -> Unit,
-    /** Text recognised from one stretch of speech, in the order it was said. */
-    val text: (String) -> Unit,
+    /**
+     * Text recognised from one stretch of speech, in the order it was said:
+     * the fresh text to put in, the words of it heard before the overlap
+     * anchor the previous stretches already put in, and that anchor's word
+     * index in the handed-on text (-1 when there are no such words).
+     */
+    val text: (String, String, Int) -> Unit,
     /** Listening stopped, or a stretch was handed on or finished recognising. */
     val changed: () -> Unit,
     /** The whole dictation re-decoded, replacing what the stretches put in: used when a stretch recognised to nothing. */
@@ -58,6 +63,22 @@ internal fun retentionDrops(sessions: List<Pair<String, Long>>, capBytes: Long):
     return drops
 }
 
+/** [word] lowercased with marks around it taken off, for comparing words across stretches. */
+internal fun cleanedWord(word: String): String =
+    word.lowercase().trim { !it.isLetterOrDigit() && it != '\'' }
+
+/** What taking the overlap out of one stretch leaves, and where its kept-before-the-anchor words belong. */
+internal class OverlapResult(
+    /** The stretch's fresh text: the kept words before the anchor, then the words after the matched segment. */
+    val text: String,
+    /** The kept words heard before the anchor segment; empty when there are none or they were already handed on. */
+    val beforeAnchor: String,
+    /** Word index in the previous text where the matched anchor segment starts; -1 when [beforeAnchor] is empty. */
+    val anchorWord: Int,
+    /** The previous text with this stretch's kept words spliced in where they were said. */
+    val merged: String,
+)
+
 /**
  * [next] without the words it shares with the end of [previous], fuzzy:
  * the stretch [next] came from starts inside the one before it, so its
@@ -67,11 +88,11 @@ internal fun retentionDrops(sessions: List<Pair<String, Long>>, capBytes: Long):
  * new speech the previous stretch misheard or dropped, and discarding
  * them with the overlap loses recognised words.
  */
-internal fun stripOverlap(previous: String, next: String): String {
-    fun cleaned(word: String) = word.lowercase().trim { !it.isLetterOrDigit() && it != '\'' }
-    val before = previous.split(Regex("\\s+")).filter { cleaned(it).isNotEmpty() }.map(::cleaned)
-    val words = next.split(Regex("\\s+")).filter { cleaned(it).isNotEmpty() }
-    val upcoming = words.map(::cleaned)
+internal fun overlapOf(previous: String, next: String): OverlapResult {
+    val beforeRaw = previous.split(Regex("\\s+")).filter { cleanedWord(it).isNotEmpty() }
+    val before = beforeRaw.map(::cleanedWord)
+    val words = next.split(Regex("\\s+")).filter { cleanedWord(it).isNotEmpty() }
+    val upcoming = words.map(::cleanedWord)
     for (length in minOf(before.size, upcoming.size) downTo 2) {
         // The previous stretch may add a word or two of its own at
         // the end that the next one does not have.
@@ -90,19 +111,52 @@ internal fun stripOverlap(previous: String, next: String): String {
                     // text's run-up to the anchor. When they are not that
                     // run-up, the previous stretch missed them and this
                     // one heard them first: keep them rather than
-                    // discarding everything before the anchor.
+                    // discarding everything before the anchor, and put
+                    // them where they were said, before the anchor's
+                    // words, not after everything handed on so far.
                     val anchorStart = end - length
                     val beforeSegment = upcoming.subList(0, at)
                     val alreadyHanded = beforeSegment.size <= anchorStart &&
                         before.subList(anchorStart - beforeSegment.size, anchorStart) == beforeSegment
-                    val kept = (if (alreadyHanded) emptyList() else words.subList(0, at)) +
-                        words.drop(at + lastMatched + 1)
-                    return kept.joinToString(" ")
+                    val post = words.drop(at + lastMatched + 1)
+                    val keptBefore = if (alreadyHanded) emptyList() else words.subList(0, at)
+                    val merged = (beforeRaw.subList(0, anchorStart) + keptBefore +
+                        beforeRaw.subList(anchorStart, beforeRaw.size) + post).joinToString(" ")
+                    return OverlapResult(
+                        text = (keptBefore + post).joinToString(" "),
+                        beforeAnchor = keptBefore.joinToString(" "),
+                        anchorWord = if (alreadyHanded) -1 else anchorStart,
+                        merged = merged,
+                    )
                 }
             }
         }
     }
-    return next
+    return OverlapResult(next, "", -1, if (previous.isEmpty()) next else "$previous $next")
+}
+
+/** [next] without the words it shares with the end of [previous]; see [overlapOf]. */
+internal fun stripOverlap(previous: String, next: String): String = overlapOf(previous, next).text
+
+/**
+ * The character index in [inserted] where its word number [anchorWord]
+ * starts, counting words as [overlapOf] does; null when there is no such word.
+ */
+internal fun anchorCharOffset(inserted: String, anchorWord: Int): Int? {
+    if (anchorWord < 0) return null
+    var word = -1
+    var at = 0
+    while (at < inserted.length) {
+        while (at < inserted.length && inserted[at].isWhitespace()) at++
+        if (at >= inserted.length) break
+        val start = at
+        while (at < inserted.length && !inserted[at].isWhitespace()) at++
+        if (cleanedWord(inserted.substring(start, at)).isNotEmpty()) {
+            word++
+            if (word == anchorWord) return start
+        }
+    }
+    return null
 }
 
 /** Samples [from]..[to] of [samples], clamped to what is there. */
@@ -505,10 +559,10 @@ class Voice(private val context: Context) {
                     // The stretch starts inside the one before it, for
                     // context: the words already handed on are in its
                     // text again, and come back out of it.
-                    val fresh = withoutOverlap(recognisedText, text)
-                    if (fresh.isNotBlank()) {
-                        recognisedText = if (recognisedText.isEmpty()) fresh else "$recognisedText $fresh"
-                        dictation.text(fresh)
+                    val overlap = overlapOf(recognisedText, text)
+                    if (overlap.text.isNotBlank()) {
+                        recognisedText = overlap.merged
+                        dictation.text(overlap.text, overlap.beforeAnchor, overlap.anchorWord)
                     }
                 }
                 dictation.changed()
@@ -551,14 +605,6 @@ class Voice(private val context: Context) {
         val samples = FloatArray(count) { shorts[it] / 32768f }
         return decodeSlice(sliceRange(samples, from, to))
     }
-
-    /**
-     * [next] without the words it shares with the end of [previous]: the
-     * stretch it came from starts inside the one before it, so its first
-     * words are that stretch's last ones again, recognised afresh and so
-     * not word for word, nor always at the very start of its text.
-     */
-    private fun withoutOverlap(previous: String, next: String): String = stripOverlap(previous, next)
 
     /** Loads the model unless it is loaded already; null when it is not downloaded. Runs on [worker]. */
     private fun load(): Recognizer? {

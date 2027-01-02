@@ -1119,7 +1119,7 @@ class HexInputMethod : InputMethodService() {
         dictatedInserted = ""
         val started = voice.start(Dictation(
             level = { view.voiceLevel(it) },
-            text = { text -> dictated(text) },
+            text = { text, beforeAnchor, anchorWord -> dictated(text, beforeAnchor, anchorWord) },
             changed = {
                 view.listening = voice.listening
                 view.recognising = voice.pending
@@ -1170,7 +1170,7 @@ class HexInputMethod : InputMethodService() {
      * in is still open with the keyboard shown; anywhere else it could land
      * in another app, so it is held instead.
      */
-    private fun dictated(text: String) {
+    private fun dictated(text: String, beforeAnchor: String = "", anchorWord: Int = -1) {
         val same = isInputViewShown && currentInputConnection != null && fieldOf(currentInputEditorInfo) == dictationField
         if (BuildConfig.DEBUG) android.util.Log.i(
             "hexkeys",
@@ -1182,20 +1182,57 @@ class HexInputMethod : InputMethodService() {
             // later stretch would be held too and vanish from the field.
             // Held text for another field stays held for its chip.
             val joins = heldField == dictationField
-            val all = if (joins && held.isNotEmpty()) "$held $text" else text
+            val heldText = if (joins) held else ""
             if (joins) {
                 held = ""
                 heldField = null
                 keyboard?.heldText = ""
             }
-            val committed = put(all)
-            dictatedInserted += committed
-            logInserted(committed)
+            if (heldText.isEmpty() && insertBeforeAnchor(text, beforeAnchor, anchorWord)) {
+                // Put in before the anchor, not at the end; mirror and log already updated.
+            } else {
+                val all = if (heldText.isNotEmpty()) "$heldText $text" else text
+                val committed = put(all)
+                dictatedInserted += committed
+                logInserted(committed)
+            }
         } else {
             if (held.isEmpty()) heldField = dictationField
             held = if (held.isEmpty()) text else "$held $text"
             keyboard?.heldText = held
         }
+    }
+
+    /**
+     * Puts in a stretch whose first words were heard before text this
+     * dictation already put in: those words belong before the anchor
+     * words, not after everything so far. The anchor tail of what was put
+     * in comes out and goes back in behind them, in one batch edit, so
+     * the field reads in the order it was said. Only while that tail is
+     * still intact at the cursor and nothing is selected; false falls
+     * back to appending at the cursor.
+     */
+    private fun insertBeforeAnchor(text: String, beforeAnchor: String, anchorWord: Int): Boolean {
+        val mirror = dictatedInserted
+        if (mirror.isEmpty() || beforeAnchor.isBlank() || anchorWord < 0 || editor.hasSelection) return false
+        val at = anchorCharOffset(mirror, anchorWord) ?: return false
+        if (!editor.textBefore().endsWith(mirror.takeLast(64))) return false
+        val post = text.removePrefix(beforeAnchor).trimStart()
+        val tail = mirror.substring(at)
+        val prefix = mirror.substring(0, at)
+        editor.beginBatch()
+        editor.deleteBefore(tail.length)
+        val last = editor.textBefore().lastOrNull()
+        val space = last != null && !last.isWhitespace() && last !in OPENING
+        val pre = (if (space) " " else "") + beforeAnchor + if (tail.isNotEmpty()) " " else ""
+        editor.commit(pre)
+        editor.commit(tail)
+        editor.endBatch()
+        val postCommitted = if (post.isEmpty()) "" else put(post)
+        dictatedInserted = prefix + pre + tail + postCommitted
+        logInsertedBeforeAnchor(anchorWord, beforeAnchor)
+        if (postCommitted.isNotEmpty()) logInserted(postCommitted)
+        return true
     }
 
     /** Puts in dictated or pasted text, with a space before it where it follows a word; returns what was committed. */
@@ -1224,6 +1261,16 @@ class HexInputMethod : InputMethodService() {
         if (dictatedInserted.isNotEmpty()) editor.deleteBefore(dictatedInserted.length)
         dictatedInserted = put(whole)
         logInserted(dictatedInserted)
+    }
+
+    /** Appends words put in before the anchor to the current recording's log, with the anchor's word index, for the monitor's diff. */
+    private fun logInsertedBeforeAnchor(anchorWord: Int, beforeAnchor: String) {
+        if (!BuildConfig.DEBUG) return
+        runCatching {
+            val dir = java.io.File(filesDir, "voice-dump")
+            val log = dir.listFiles()?.filter { it.name.endsWith(".log") }?.maxByOrNull { it.lastModified() } ?: return
+            java.io.FileWriter(log, true).use { it.write("inserted-before-anchor: $anchorWord $beforeAnchor\n") }
+        }
     }
 
     /** Appends what was just put into the field to the current recording's log, for the monitor's diff against the recording. */

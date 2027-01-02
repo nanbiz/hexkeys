@@ -29,7 +29,7 @@ class VoiceTestReceiver : BroadcastReceiver() {
             val started = System.currentTimeMillis()
             voice.dictate(audio, Dictation(
                 level = {},
-                text = { Log.i("hexkeys", "voice test: stretch at ${System.currentTimeMillis() - started} ms: $it") },
+                text = { text, _, _ -> Log.i("hexkeys", "voice test: stretch at ${System.currentTimeMillis() - started} ms: $text") },
                 changed = {
                     if (!voice.listening && voice.pending == 0) {
                         Log.i("hexkeys", "voice test: done at ${System.currentTimeMillis() - started} ms for ${audio.size / 16} ms of audio")

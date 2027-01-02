@@ -2,6 +2,8 @@
 package io.github.tieo.hexkeys
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class VoiceOverlapTest {
@@ -57,6 +59,49 @@ class VoiceOverlapTest {
                 "it has to be possible to drop cards that are still relevant",
                 "possible to drop cards that are still relevant and more words here",
             ),
+        )
+    }
+
+    @Test
+    fun recoveredWordsBeforeTheAnchorAreLocated() {
+        // Mic-1798852101323, slice 4: the words before the anchor were
+        // recovered but appended after the anchor's text in the field.
+        // They belong before it, at word 9 of the handed-on text.
+        val result = overlapOf(
+            "Clearly the photo is showing something very different. to I don't know how you don't",
+            "Your render. I don't know how you don't even notice this. What the fuck.",
+        )
+        assertEquals("Your render.", result.beforeAnchor)
+        assertEquals(9, result.anchorWord)
+        assertEquals("Your render. even notice this. What the fuck.", result.text)
+        assertEquals(
+            "Clearly the photo is showing something very different. to Your render. " +
+                "I don't know how you don't even notice this. What the fuck.",
+            result.merged,
+        )
+    }
+
+    @Test
+    fun anchorCharOffsetPointsAtTheAnchorWord() {
+        val inserted = "Clearly the photo is showing something very different. to I don't know how you don't"
+        val at = anchorCharOffset(inserted, 9)
+        assertEquals("I don't know how you don't", inserted.substring(at!!))
+        assertTrue(anchorCharOffset(inserted, 0) == 0)
+        assertNull(anchorCharOffset(inserted, 99))
+        assertNull(anchorCharOffset(inserted, -1))
+    }
+
+    @Test
+    fun alreadyHandedRunUpHasNoAnchor() {
+        val result = overlapOf(
+            "it has to be possible to drop cards that are still relevant",
+            "possible to drop cards that are still relevant and more words here",
+        )
+        assertEquals("", result.beforeAnchor)
+        assertEquals(-1, result.anchorWord)
+        assertEquals(
+            "it has to be possible to drop cards that are still relevant and more words here",
+            result.merged,
         )
     }
 
