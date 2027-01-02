@@ -136,6 +136,7 @@ class Voice(private val context: Context) {
     private var recognisedText = ""
 
     /** Stretches of speech that recognised to nothing, even after retries: the dictation is re-decoded whole at the end for them. */
+    @Volatile
     private var failedStretches = 0
 
     /** The current session's debug log file, recognised text included: logcat rotates, this stays with the recording. */
@@ -403,6 +404,14 @@ class Voice(private val context: Context) {
                 recognise(stretch.copyOf(count), dictation)
             }
         } finally {
+            // The last stretch is still decoding on the worker when
+            // stopping ends the loop: wait for every queued decode (and
+            // its failure count) before deciding on the whole re-decode
+            // below, or a final stretch that recognises to nothing is
+            // counted only after the session audio it needs is deleted.
+            val drained = java.util.concurrent.CountDownLatch(1)
+            worker.execute { drained.countDown() }
+            drained.await(120, java.util.concurrent.TimeUnit.SECONDS)
             if (BuildConfig.DEBUG) {
                 runCatching { dumpLog?.flush() }
                 runCatching { dumpPcm?.flush() }
@@ -462,6 +471,10 @@ class Voice(private val context: Context) {
             }
             if (BuildConfig.DEBUG) android.util.Log.i("hexkeys", "voice stretch recognised: $text")
             logLine("recognised: $text")
+            // Counted here, on the worker, so the listen loop's finally
+            // sees it once the queue has drained: the main-thread post
+            // below can run after that decision.
+            if (text.isBlank()) failedStretches += 1
             main.post {
                 pending -= 1
                 if (text.isNotBlank()) {
@@ -473,8 +486,6 @@ class Voice(private val context: Context) {
                         recognisedText = if (recognisedText.isEmpty()) fresh else "$recognisedText $fresh"
                         dictation.text(fresh)
                     }
-                } else {
-                    failedStretches += 1
                 }
                 dictation.changed()
             }

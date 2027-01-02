@@ -40,6 +40,9 @@ Cases:
   separately.
 - mic-1798822487993: whole heard "200"/"100", inserted has "two
   hundred"/"one hundred". Must be clean after number-phrase folding.
+- mic-1798850471464: final slice recognised empty on phone and host;
+  whole decode hears the tail words. Must stay anomaly on the logged
+  inserted text (backstop race fixed in app, verified separately).
 Exits 0 with a skip note where the venv or corpus is unavailable.
 """
 import os
@@ -67,6 +70,7 @@ CASES = {
     "mic-1798668264309": "clean",
     "mic-1798677661516": "anomaly",
     "mic-1798822487993": "clean",
+    "mic-1798850471464": "anomaly",
 }
 
 if not (os.path.exists(python) and os.path.isdir(sessions)):
